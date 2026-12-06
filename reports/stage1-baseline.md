@@ -113,14 +113,120 @@ does. This does not show that symmetry is the weakest sufficient condition. The 
 meta-level: a proof there would abstract over the module's postulates to a proof of the
 parameterized implication. That step is not itself checked in Lean.
 
+## Stage 2, second batch: 30 of the 35 refuted statements
+
+The source records 35 statements as refuted by Nitpick. Each is an anonymous `example`
+closed by `sorry`, with no checked witness. 30 of them now have a checked countermodel in Lean:
+
+| upstream module(s) | statements | witness | module |
+|---|---|---|---|
+| ScottVariantHOMLinK, ...inS4 | T3, MC | `Scott.twoWorld` (S4, not symmetric) | `Scott` |
+| ScottVariantHOMLpossInS4 | T3, MC | `Scott.twoWorld`, possibilist axioms | `ScottPoss` |
+| ScottVariantHOML, ScottVariantHOMLposs | UniqueEss2 | `Scott.idWorlds` (two worlds, R the identity: S5) | `Scott`, `ScottPoss` |
+| TestsHOML, TestsHOMLinS4 | BarcanAct, ConvBarcanAct, ExImActualist(1-3), EQBoolExt2, ModalCollapse, EmptyProperty4/5 | `univ2` (two worlds, universal R, varying domains) | `BaseTests` |
+| TestsHOMLinS4 | axB, ax5 | `Scott.twoWorld` | `BaseTests` |
+
+Possibilist Scott is its own theory version (`ScottPoss`), not a flag on the actualist one.
+Every countermodel depends on at most `propext`, and most on no axiom at all. `bridge/` now
+covers seven upstream modules, and further mutants (possibilist for actualist quantifier,
+UniqueEss1 for UniqueEss2) are rejected. `ScottPoss.T3_of_symm`, instantiated, re-derives the
+upstream S5 theorem `T3` (`Bridge.ScottPoss.upstream_T3`); the same holds for the actualist one.
+
+**Notes on the witnesses.** For actualist UniqueEss2 the source's Nitpick model has one world. The
+witness here has two: the two essences differ at a world outside w₀'s cluster. Both kinds of model
+refute the statement; they are not the same model.
+
+## Stage 2, third batch: all 35
+
+The remaining five are all `UniqueEss2`. Each needed its theory written as a hypothesis bundle
+first, as a separate theory version:
+
+| upstream module | equality in `UniqueEss2` | theory (namespace) | Nitpick |
+|---|---|---|---|
+| GoedelVariantHOML2 | Leibniz `≡ᵐ` | `GoedelV2` (actualist) | card i=1 |
+| GoedelVariantHOML2AndersonQuant | Leibniz `≡ᵐ` | `GoedelV2AQ` (possibilist `PInc`, actualist `E`) | card i=2 |
+| GoedelVariantHOML2poss | Leibniz `≡ᵐ` | `GoedelV2Poss` | card i=2 |
+| EvilDerivable | primitive `=ᵐ` | `Evil` | card i=2 |
+| ScottVariantHOMLAndersonQuant | primitive `=ᵐ` | `ScottAQ` (possibilist `A2`/`Ess`, actualist `NE`) | card i=2 |
+
+One witness serves all five: `Scott.idWorlds`, with "positive" read as "had by the individual
+at this world". For `Evil`, it is read as "not had there". Each theory's axioms are checked on it,
+which also shows each axiom set is satisfiable over S5 (`S5_axioms_satisfiable`). `HOML` gains
+`mor`, `mconpred` and `mexclor` for `Ax1` and `Ax2a`.
+
+The Gödel and Evil witnesses depend on `propext`, `Classical.choice` and `Quot.sound`, Lean's
+three standard axioms. `Ax2a` states that `P φ` or `P ~φ` holds, exclusively, for every
+proposition, and checking it on the witness needs excluded middle. The Evil `A4` needs it too.
+The Scott witnesses still use no axiom. `bridge/` covers the five new modules: the axioms
+and `UniqueEss2` hold by `Iff.rfl`. Mutants that swap `≡ᵐ` and `=ᵐ`, swap the order of `A3` and
+`A4` in Evil, or give the mixed version the actualist axioms are all rejected.
+
+As for actualist Scott, the source's Nitpick model for actualist `GoedelVariantHOML2` has one
+world, while this witness has two. Both refute the statement; they are not the same model.
+
+## Companion checks (arXiv:2609.36279v5)
+
+`companion/` is a separate lake package. It builds against the companion paper's Lean package,
+which stays local like the rest of `upstream/`. Its modules contain only our proofs.
+`scripts/companion_check.sh` builds it, prints the axioms of every theorem, and runs v5's own
+hybrid-witness detector (`anc/OpenQuestions/audit/HybridAudit.lean`, witness and whole-term
+modes) on each module. A nominal-witness control (`CtrlOneV2`) is flagged as it should be.
+Every other module has 0 flags. A detector pass is evidence, not a proof of hybrid-freeness.
+
+**The six `openproblem` examples of v5.** Each is proved against its module's postulates. The
+theorem statements repeat the `example` statements verbatim, in the same module.
+
+| module | statement | file |
+|---|---|---|
+| Ax1GenOneVariant2 (×2) | `Ax1GenOne` gives `Ax1Gen`, and the `Ax1GenBox` premiss form | `OneV2` |
+| Ax1GenTwoVariant2Poss | `Ax1GenTwo` gives `Ax1Gen` | `TwoV2Poss` |
+| Ax1GenTwoVariant2AndersonQuant | `Ax1GenTwo` gives `Ax1Gen` | `TwoV2AQ` |
+| Ax1GenTwoVariant3PlainPoss | `Ax1GenTwo` gives `Ax1Gen` | `TwoV3PlainPoss` |
+| Ax1GenTwoVariant3PlainAndersonQuant | `Ax1GenTwo` gives `Ax1Gen` | `TwoV3PlainAQ` |
+
+The proofs are short case splits on how many members `Φ` has at the world. Lindheim's deposits
+prove the actualist variants 2 and 3′ (checks K1, K2), not these quantifier copies. v5 proves
+`One_gives_S` for variant 3 only, through its nominal one-world route. These are results inside
+the upstream postulates; they are not yet restated with explicit hypotheses or reviewed.
+
+**`Ax1GenBoxTwo` in variant 3′.** v5 (main.tex, Sect. `sec:boxtwo`, line 1456) leaves open whether
+`G_ex` follows hybrid-free under the combined reading, Nitpick finding no countermodel. It
+derives the collapse there only with a nominal and reflexivity.
+`PhilosophyPilot.GoedelV3Plain` proves both over arbitrary frames (logic K):
+
+- **Hypotheses:** `Ax2a`, `Ax2b`, `Ax3`, `Ax4`, `Ax1GenBoxTwo` and a nonempty type of individuals.
+- **Not used:** `Ax1`, `Ax1GenTwo` and any frame condition.
+- **Results:** `g_ex` and `mc`. The key lemma `const` says every world-lifted proposition has one
+  truth value at all worlds. Applied to "this is world w", it gives `one_world`: every model of
+  the hypotheses has exactly one world.
+- **Non-vacuity:** `axioms_satisfiable` gives such a model.
+- **Fidelity:** `Companion.BoxTwoParam` checks that, at the upstream constants, the bundle,
+  `Ax1GenBoxTwo` and the conclusion are the upstream ones (`Iff.rfl`). It derives the upstream
+  statements, and their axioms show no `Ax1GenTwo` and no `Ax1`. Three mutants are rejected:
+  `∃ᵐ` for `∃ᴱ`, the box premiss dropped, and `Ax4` with the clause.
+
+**Framing.** `one_world` is what the result amounts to. Under this reading of the
+conjunction axiom there is no real possibility, and `G_ex` and the collapse follow almost at
+once. v5 already derives a single world for variant 3′, but only with a nominal and
+reflexivity (`OneWorld_abs`). The only possible gain is that this proof needs neither: it is a
+nominal-free route to a known collapse, not a substantive answer to the open question.
+
+The proof is short. It combines v5's `L_BoxTwo`, `Serial` and `PTop` arguments with the `const`
+lemma of Lindheim's checks K3 and K7 (Zenodo 23795772, for `Ax1GenBoxVariant3` and
+`Ax1GenTwoVariant3`). None of Lindheim's four deposits mentions `Ax1GenBoxTwo`. The registry
+records it as a candidate result (`goedel-v3plain-boxtwo-g-ex`, `goedel-v3plain-boxtwo-mc`).
+Novelty, source fidelity and hybrid-freeness are still unreviewed, and v5 itself counts the
+combined reading as a weaker reading that "answers less". The result is a statement about
+those axioms, not a philosophical answer.
+
 ## Registry
 
 `registry/tasks.json` is now schema v2. It adds theory and premise ids, source locations,
 dependency readings (sufficient vs. not sufficient relative to retained assumptions), evidence
 and typed relations. `scripts/check_registry.py --lean` re-runs `#print axioms` on every
 machine-checked result. It rejects `sorryAx` or nonstandard axioms, and requires the reported set
-to match the recorded one. Eight unfrozen candidate targets are listed with their literature
-status.
+to match the recorded one. Five unfrozen candidate targets are listed with their literature
+status (the countermodel candidates are now done).
 
 ## Not done yet
 

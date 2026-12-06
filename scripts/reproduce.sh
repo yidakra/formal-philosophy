@@ -35,3 +35,6 @@ python3 -m unittest discover -s tests
 
 echo "== source-fidelity bridge"
 (cd bridge && lake build 2>&1 | tail -1)
+
+echo "== companion checks (axioms and v5 hybrid-witness detector)"
+bash scripts/companion_check.sh

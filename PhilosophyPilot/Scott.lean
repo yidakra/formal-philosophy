@@ -164,6 +164,58 @@ theorem MC_not_derivable_S4 :
     ¬ ∀ (F : Frame) (P : F.Property → F.Prop'), F.Nonempty → F.S4 → Axioms P → MC F :=
   fun h => twoWorld_not_MC (h twoWorld twoWorldP twoWorld_nonempty twoWorld_S4 twoWorld_axioms)
 
+/-! ## `UniqueEss2` in S5
+
+Upstream `Notes.ScottVariantHOML` (S5) proves `UniqueEss1` (essences of `x` are necessarily
+coextensive on actual individuals) and records a Nitpick countermodel to the stronger
+`UniqueEss2 : ⌊Ess φ x ∧ᵐ Ess ψ x →ᵐ □(φ ≡ᵐ ψ)⌋` (Leibniz identity of the two properties). -/
+
+/-- `UniqueEss2`: two essences of the same individual are necessarily identical. It mentions
+no positivity, so, like `MC`, it is stated of the frame. -/
+def UniqueEss2 (F : Frame) : Prop :=
+  ∀ (φ ψ : F.Property) (x : F.Entity), valid (mimp (mand (Ess φ x) (Ess ψ x)) (mbox (mleibeq φ ψ)))
+
+/-- Two worlds, each accessible only from itself (an equivalence relation, so S5); one
+individual, actual at both. -/
+def idWorlds : Frame := Frame.unitOver (· = ·)
+
+/-- A property is positive at a world iff the individual has it there. -/
+def idWorldsP : idWorlds.Property → idWorlds.Prop' := fun φ w => φ () w
+
+theorem idWorlds_nonempty : idWorlds.Nonempty := ⟨⟨false⟩, ⟨()⟩⟩
+
+theorem idWorlds_S5 : idWorlds.S5 :=
+  ⟨fun _ => rfl, fun _ _ h => h.symm, fun _ _ _ ⟨h₁, h₂⟩ => h₁.trans h₂⟩
+
+theorem idWorlds_axioms : Axioms idWorldsP where
+  A1 := fun _ _ => Iff.rfl
+  A2 := fun _ _ w ⟨hφ, hinc⟩ => hinc w rfl () trivial hφ
+  A3 := fun _ _ hφ => hφ
+  A4 := fun _ _ hφ _ hv => hv ▸ hφ
+  A5 := fun _ _ hEss _ hv => ⟨(), trivial, hv ▸ hEss.1⟩
+
+/-- At w₀, "being anything" and "being at w₀" are both essences of the individual (they agree
+on every world w₀ sees), but they differ at w₁, so they are not identical. -/
+theorem idWorlds_not_UniqueEss2 : ¬ UniqueEss2 idWorlds := by
+  intro h
+  let φ : idWorlds.Property := fun _ _ => True
+  let ψ : idWorlds.Property := fun _ v => v = false
+  have hφ : Ess φ () false := ⟨trivial, fun χ hχ v hv y _ _ => by cases y; exact hv ▸ hχ⟩
+  have hψ : Ess ψ () false := ⟨rfl, fun χ hχ v hv y _ _ => by cases y; exact hv ▸ hχ⟩
+  have heq : ψ = φ := h φ ψ () false ⟨hφ, hψ⟩ false rfl (fun χ _ => χ = φ) rfl
+  have h₁ : (true = false) = True := congrFun (congrFun heq ()) true
+  exact Bool.noConfusion (cast h₁.symm trivial)
+
+/-- Scott's axioms with the S5 frame conditions and nonemptiness are jointly satisfiable. -/
+theorem S5_axioms_satisfiable :
+    ∃ (F : Frame) (P : F.Property → F.Prop'), F.Nonempty ∧ F.S5 ∧ Axioms P :=
+  ⟨idWorlds, idWorldsP, idWorlds_nonempty, idWorlds_S5, idWorlds_axioms⟩
+
+/-- `UniqueEss2` is not a consequence of Scott's axioms over S5 frames. -/
+theorem UniqueEss2_not_derivable_S5 :
+    ¬ ∀ (F : Frame) (P : F.Property → F.Prop'), F.Nonempty → F.S5 → Axioms P → UniqueEss2 F :=
+  fun h => idWorlds_not_UniqueEss2 (h idWorlds idWorldsP idWorlds_nonempty idWorlds_S5 idWorlds_axioms)
+
 /-- Modal collapse is not a consequence of Scott's axioms over arbitrary frames (logic K). -/
 theorem MC_not_derivable_K :
     ¬ ∀ (F : Frame) (P : F.Property → F.Prop'), F.Nonempty → Axioms P → MC F :=

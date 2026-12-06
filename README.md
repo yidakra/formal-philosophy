@@ -25,6 +25,11 @@ Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1
 
 - `PhilosophyPilot/HOML.lean`: parameterized embedding of higher-order modal logic. Frame, domains and frame conditions are hypotheses, never postulates.
 - `PhilosophyPilot/Scott.lean`: Scott's variant. `T3` is proved on symmetric frames and refuted over S4 and K by a checked two-world witness.
+- `PhilosophyPilot/ScottPoss.lean`: the possibilist version of Scott's variant, a separate theory version.
+- `PhilosophyPilot/BaseTests.lean`: countermodels for the base-logic tests (Barcan formulas, existential import, B and 5 in S4, ...).
+- `PhilosophyPilot/ScottAQ.lean`, `GoedelV2.lean`, `Evil.lean`: the mixed-quantifier Scott version, Gödel variant 2 (actualist, mixed, possibilist) and the Evil variant, each with a checked S5 countermodel to `UniqueEss2`.
+- `PhilosophyPilot/GoedelV3Plain.lean`: variant 3′ under `Ax1GenBoxTwo`, a hypothesis bundle over arbitrary frames. It proves `G_ex` and modal collapse in K without a nominal. arXiv:2609.36279v5 states that `G_ex` there is open hybrid-free, and derives the collapse only with a nominal. The proof also shows that every model has a single world (`one_world`). It is a nominal-free route to a known collapse, not a substantive answer. Not yet reviewed.
+- `companion/`: checks against the companion paper's Lean package (arXiv:2609.36279v5). It has proofs of its six `openproblem` examples, the upstream-setting copy of the `Ax1GenBoxTwo` result, and a fidelity bridge for `GoedelV3Plain`. Run `scripts/companion_check.sh`; it needs the local upstream copy.
 - `bridge/`: a separate lake package that checks our statements are definitionally the upstream ones. Needs `upstream/`.
 - `provenance/upstream.lock.json`: pinned upstream archives (URL, version, sha256, license status).
 - `scripts/fetch_upstream.py`: downloads and verifies the archives into `upstream/` (gitignored, never committed).
@@ -32,7 +37,7 @@ Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1
 - `tools/DeclIndex.lean`, `scripts/index_upstream.py`: declaration index with `collectAxioms` closures. `index/*.json` holds the redistributable view: names, axiom sets, hashes, no upstream text.
 - `registry/tasks.json`: results (schema v2) and unfrozen candidate targets.
 
-`scripts/check_registry.py --lean` rejects `sorryAx` and nonstandard axioms for machine-checked results. Still missing from a production checker: freezing reviewed statement types against solver edits, sandboxed builds, and the hybrid-witness audit the companion paper uses.
+`scripts/check_registry.py --lean` rejects `sorryAx` and nonstandard axioms for machine-checked results. Still missing from a production checker: freezing reviewed statement types against solver edits, sandboxed builds, and the hybrid-witness audit the companion paper uses for anything outside `companion/` (`scripts/companion_check.sh` runs it there).
 
 ## Sources
 

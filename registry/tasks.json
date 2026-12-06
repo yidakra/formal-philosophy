@@ -1,19 +1,377 @@
 {
   "schema_version": 2,
   "theories": [
-    {"id": "modal-k-toy", "description": "Kripke necessity over a bare relation (PhilosophyPilot.Modal); smoke test.", "file": "PhilosophyPilot/Modal.lean"},
-    {"id": "scott-homl", "description": "Scott's variant: axioms A1-A5 over the parameterized HOML embedding, actualist quantifiers; frame conditions are separate hypotheses.", "file": "PhilosophyPilot/Scott.lean", "source_modules": ["Notes.ScottVariantHOMLinK", "Notes.ScottVariantHOMLinS4", "Notes.ScottVariantHOML"]}
+    {
+      "id": "modal-k-toy",
+      "description": "Kripke necessity over a bare relation (PhilosophyPilot.Modal); smoke test.",
+      "file": "PhilosophyPilot/Modal.lean"
+    },
+    {
+      "id": "scott-homl",
+      "description": "Scott's variant: axioms A1-A5 over the parameterized HOML embedding, actualist quantifiers; frame conditions are separate hypotheses.",
+      "file": "PhilosophyPilot/Scott.lean",
+      "source_modules": [
+        "Notes.ScottVariantHOMLinK",
+        "Notes.ScottVariantHOMLinS4",
+        "Notes.ScottVariantHOML"
+      ]
+    },
+    {
+      "id": "scott-homl-poss",
+      "description": "Scott's variant with possibilist quantifiers in A2, Ess, NE and T3 (PhilosophyPilot.ScottPoss); a separate theory version.",
+      "file": "PhilosophyPilot/ScottPoss.lean",
+      "source_modules": [
+        "Notes.ScottVariantHOMLposs",
+        "Notes.ScottVariantHOMLpossInS4"
+      ]
+    },
+    {
+      "id": "homl-base",
+      "description": "The HOML embedding alone, without theory axioms (PhilosophyPilot.BaseTests); statements quantified over frames of a given logic.",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source_modules": [
+        "Notes.TestsHOML",
+        "Notes.TestsHOMLinS4"
+      ]
+    },
+    {
+      "id": "goedel-v2",
+      "description": "Gödel variant 2 (modified essence), actualist PInc, ConjOfPropsFrom and E (PhilosophyPilot.GoedelV2).",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source_modules": [
+        "Notes.GoedelVariantHOML2"
+      ]
+    },
+    {
+      "id": "goedel-v2-aq",
+      "description": "Gödel variant 2, mixed quantifiers: possibilist PInc and ConjOfPropsFrom, actualist E (PhilosophyPilot.GoedelV2AQ); a separate theory version.",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source_modules": [
+        "Notes.GoedelVariantHOML2AndersonQuant"
+      ]
+    },
+    {
+      "id": "goedel-v2-poss",
+      "description": "Gödel variant 2, possibilist PInc, ConjOfPropsFrom and E (PhilosophyPilot.GoedelV2Poss); a separate theory version.",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source_modules": [
+        "Notes.GoedelVariantHOML2poss"
+      ]
+    },
+    {
+      "id": "evil-derivable",
+      "description": "Negated counterparts of Scott's axioms (non-positive properties) with the Evil-like being (PhilosophyPilot.Evil).",
+      "file": "PhilosophyPilot/Evil.lean",
+      "source_modules": [
+        "Notes.EvilDerivable"
+      ]
+    },
+    {
+      "id": "scott-homl-aq",
+      "description": "Scott's variant with mixed quantifiers: possibilist A2 and Ess, actualist NE (PhilosophyPilot.ScottAQ); a separate theory version.",
+      "file": "PhilosophyPilot/ScottAQ.lean",
+      "source_modules": [
+        "Notes.ScottVariantHOMLAndersonQuant"
+      ]
+    },
+    {
+      "id": "goedel-v3plain",
+      "description": "Gödel variant 3' (Gödel's essence with the non-emptiness clause, Ax4 with plain inclusion) with the conjunction axiom in the combined reading Ax1GenBoxTwo (PhilosophyPilot.GoedelV3Plain); Ax1 and Ax1GenTwo not assumed.",
+      "file": "PhilosophyPilot/GoedelV3Plain.lean",
+      "source_modules": [
+        "OpenQuestions.Ax1GenTwoVariant3Plain (arXiv:2609.36279v5)"
+      ]
+    }
   ],
   "premises": [
-    {"id": "frame.refl", "theory": "scott-homl", "lean": "PhilosophyPilot.HOML.Frame.Refl", "upstream": "Rrefl"},
-    {"id": "frame.symm", "theory": "scott-homl", "lean": "PhilosophyPilot.HOML.Frame.Symm", "upstream": "Rsymm"},
-    {"id": "frame.trans", "theory": "scott-homl", "lean": "PhilosophyPilot.HOML.Frame.Trans", "upstream": "Rtrans"},
-    {"id": "frame.nonempty", "theory": "scott-homl", "lean": "PhilosophyPilot.HOML.Frame.Nonempty", "upstream": "iNonempty, eNonempty"},
-    {"id": "scott.A1", "theory": "scott-homl", "lean": "PhilosophyPilot.Scott.Axioms.A1", "upstream": "A1"},
-    {"id": "scott.A2", "theory": "scott-homl", "lean": "PhilosophyPilot.Scott.Axioms.A2", "upstream": "A2"},
-    {"id": "scott.A3", "theory": "scott-homl", "lean": "PhilosophyPilot.Scott.Axioms.A3", "upstream": "A3"},
-    {"id": "scott.A4", "theory": "scott-homl", "lean": "PhilosophyPilot.Scott.Axioms.A4", "upstream": "A4"},
-    {"id": "scott.A5", "theory": "scott-homl", "lean": "PhilosophyPilot.Scott.Axioms.A5", "upstream": "A5"}
+    {
+      "id": "frame.refl",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.HOML.Frame.Refl",
+      "upstream": "Rrefl"
+    },
+    {
+      "id": "frame.symm",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.HOML.Frame.Symm",
+      "upstream": "Rsymm"
+    },
+    {
+      "id": "frame.trans",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.HOML.Frame.Trans",
+      "upstream": "Rtrans"
+    },
+    {
+      "id": "frame.nonempty",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.HOML.Frame.Nonempty",
+      "upstream": "iNonempty, eNonempty"
+    },
+    {
+      "id": "scott.A1",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.Scott.Axioms.A1",
+      "upstream": "A1"
+    },
+    {
+      "id": "scott.A2",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.Scott.Axioms.A2",
+      "upstream": "A2"
+    },
+    {
+      "id": "scott.A3",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.Scott.Axioms.A3",
+      "upstream": "A3"
+    },
+    {
+      "id": "scott.A4",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.Scott.Axioms.A4",
+      "upstream": "A4"
+    },
+    {
+      "id": "scott.A5",
+      "theory": "scott-homl",
+      "lean": "PhilosophyPilot.Scott.Axioms.A5",
+      "upstream": "A5"
+    },
+    {
+      "id": "scott-poss.A1",
+      "theory": "scott-homl-poss",
+      "lean": "PhilosophyPilot.ScottPoss.Axioms.A1",
+      "upstream": "A1"
+    },
+    {
+      "id": "scott-poss.A2",
+      "theory": "scott-homl-poss",
+      "lean": "PhilosophyPilot.ScottPoss.Axioms.A2",
+      "upstream": "A2"
+    },
+    {
+      "id": "scott-poss.A3",
+      "theory": "scott-homl-poss",
+      "lean": "PhilosophyPilot.ScottPoss.Axioms.A3",
+      "upstream": "A3"
+    },
+    {
+      "id": "scott-poss.A4",
+      "theory": "scott-homl-poss",
+      "lean": "PhilosophyPilot.ScottPoss.Axioms.A4",
+      "upstream": "A4"
+    },
+    {
+      "id": "scott-poss.A5",
+      "theory": "scott-homl-poss",
+      "lean": "PhilosophyPilot.ScottPoss.Axioms.A5",
+      "upstream": "A5"
+    },
+    {
+      "id": "goedel-v2.Ax1",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax1",
+      "upstream": "Ax1"
+    },
+    {
+      "id": "goedel-v2.Ax2a",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v2.Ax2b",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v2.Ax3",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v2.Ax4",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v2.Ax1Gen",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax1Gen",
+      "upstream": "Ax1Gen"
+    },
+    {
+      "id": "goedel-v2-aq.Ax1",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax1",
+      "upstream": "Ax1"
+    },
+    {
+      "id": "goedel-v2-aq.Ax2a",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v2-aq.Ax2b",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v2-aq.Ax3",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v2-aq.Ax4",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v2-aq.Ax1Gen",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax1Gen",
+      "upstream": "Ax1Gen"
+    },
+    {
+      "id": "goedel-v2-poss.Ax1",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax1",
+      "upstream": "Ax1"
+    },
+    {
+      "id": "goedel-v2-poss.Ax2a",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v2-poss.Ax2b",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v2-poss.Ax3",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v2-poss.Ax4",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v2-poss.Ax1Gen",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax1Gen",
+      "upstream": "Ax1Gen"
+    },
+    {
+      "id": "evil-derivable.A1",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A1",
+      "upstream": "A1"
+    },
+    {
+      "id": "evil-derivable.A2",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A2",
+      "upstream": "A2"
+    },
+    {
+      "id": "evil-derivable.A4",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A4",
+      "upstream": "A4"
+    },
+    {
+      "id": "evil-derivable.A3",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A3",
+      "upstream": "A3"
+    },
+    {
+      "id": "evil-derivable.A5",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A5",
+      "upstream": "A5"
+    },
+    {
+      "id": "scott-homl-aq.A1",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A1",
+      "upstream": "A1"
+    },
+    {
+      "id": "scott-homl-aq.A2",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A2",
+      "upstream": "A2"
+    },
+    {
+      "id": "scott-homl-aq.A3",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A3",
+      "upstream": "A3"
+    },
+    {
+      "id": "scott-homl-aq.A4",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A4",
+      "upstream": "A4"
+    },
+    {
+      "id": "scott-homl-aq.A5",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A5",
+      "upstream": "A5"
+    },
+    {
+      "id": "goedel-v3plain.Ax2a",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v3plain.Ax2b",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v3plain.Ax3",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v3plain.Ax4",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v3plain.Ax1GenBoxTwo",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+      "upstream": "Ax1GenBoxTwo (a definition upstream, a hypothesis of L_BoxTwo and Th4_BoxTwo)"
+    },
+    {
+      "id": "frame.entity_nonempty",
+      "theory": "goedel-v3plain",
+      "lean": "Nonempty F.Entity",
+      "upstream": "eNonempty"
+    }
   ],
   "tasks": [
     {
@@ -28,11 +386,20 @@
       "source": "https://plato.stanford.edu/entries/logic-modal/",
       "premises": [],
       "dependency_reading": "sufficient",
-      "evidence": {"axioms": []},
+      "evidence": {
+        "axioms": []
+      },
       "expected_credit": "baseline reproduction",
       "reviewer_notes": "Textbook smoke test.",
-      "related": ["modal-t-refutation"],
-      "relations": [{"type": "complements", "target": "modal-t-refutation"}]
+      "related": [
+        "modal-t-refutation"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "modal-t-refutation"
+        }
+      ]
     },
     {
       "id": "modal-t-refutation",
@@ -46,11 +413,20 @@
       "source": "https://plato.stanford.edu/entries/logic-modal/",
       "premises": [],
       "dependency_reading": "not_sufficient_relative_to_retained",
-      "evidence": {"axioms": []},
+      "evidence": {
+        "axioms": []
+      },
       "expected_credit": "baseline reproduction",
       "reviewer_notes": "Textbook smoke test.",
-      "related": ["modal-t-proof"],
-      "relations": [{"type": "complements", "target": "modal-t-proof"}]
+      "related": [
+        "modal-t-proof"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "modal-t-proof"
+        }
+      ]
     },
     {
       "id": "scott-t3-symm-proof",
@@ -62,15 +438,43 @@
       "declaration": "PhilosophyPilot.Scott.T3_of_symm",
       "file": "PhilosophyPilot/Scott.lean",
       "source": "https://arxiv.org/abs/2609.26806v3",
-      "source_location": {"source_id": "arxiv-2609.26806v3", "file": "anc/palomar/ScottT3.lean", "name": "scott_necessarily_God"},
-      "premises": ["scott.A1", "scott.A2", "scott.A3", "scott.A4", "scott.A5", "frame.symm"],
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/palomar/ScottT3.lean",
+        "name": "scott_necessarily_God"
+      },
+      "premises": [
+        "scott.A1",
+        "scott.A2",
+        "scott.A3",
+        "scott.A4",
+        "scott.A5",
+        "frame.symm"
+      ],
       "dependency_reading": "sufficient",
-      "evidence": {"axioms": ["Classical.choice", "Quot.sound", "propext"]},
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
       "expected_credit": "reproduction of an upstream probe in the parameterized setting",
       "reviewer_notes": "Same argument as upstream palomar/ScottT3.lean. Does not use nonemptiness, reflexivity or transitivity.",
-      "related": ["scott-t3-s4-countermodel", "scott-t3-k-countermodel"],
-      "relations": [{"type": "reproduces", "target": "upstream:arxiv-2609.26806v3:palomar/ScottT3.lean#scott_necessarily_God"},
-                    {"type": "complements", "target": "scott-t3-s4-countermodel"}]
+      "related": [
+        "scott-t3-s4-countermodel",
+        "scott-t3-k-countermodel"
+      ],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:palomar/ScottT3.lean#scott_necessarily_God"
+        },
+        {
+          "type": "complements",
+          "target": "scott-t3-s4-countermodel"
+        }
+      ]
     },
     {
       "id": "scott-t3-s4-countermodel",
@@ -82,15 +486,48 @@
       "declaration": "PhilosophyPilot.Scott.T3_not_derivable_S4",
       "file": "PhilosophyPilot/Scott.lean",
       "source": "https://arxiv.org/abs/2609.26806v3",
-      "source_location": {"source_id": "arxiv-2609.26806v3", "file": "anc/Notes/ScottVariantHOMLinS4.lean", "line": 44, "name": "T3", "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2; anonymous example closed by sorry)"},
-      "premises": ["scott.A1", "scott.A2", "scott.A3", "scott.A4", "scott.A5", "frame.refl", "frame.trans", "frame.nonempty"],
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLinS4.lean",
+        "line": 44,
+        "name": "T3",
+        "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2; anonymous example closed by sorry)"
+      },
+      "premises": [
+        "scott.A1",
+        "scott.A2",
+        "scott.A3",
+        "scott.A4",
+        "scott.A5",
+        "frame.refl",
+        "frame.trans",
+        "frame.nonempty"
+      ],
       "dependency_reading": "not_sufficient_relative_to_retained",
-      "evidence": {"axioms": ["propext"], "source_fidelity": "Bridge.ScottS4.T3_iff, Bridge.ScottS4.axioms, Bridge.ScottS4.s4, Bridge.ScottS4.nonempty (bridge/)", "satisfiability": "PhilosophyPilot.Scott.S4_axioms_satisfiable"},
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.ScottS4.T3_iff, Bridge.ScottS4.axioms, Bridge.ScottS4.s4, Bridge.ScottS4.nonempty (bridge/)",
+        "satisfiability": "PhilosophyPilot.Scott.S4_axioms_satisfiable"
+      },
       "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
       "reviewer_notes": "Witness constructed by hand to the size Nitpick reports; not compared with Nitpick's printed model. Shows only that S4 does not suffice; does not show symmetry is the weakest sufficient condition.",
-      "related": ["scott-t3-symm-proof", "scott-t3-k-countermodel", "scott-mc-s4-countermodel"],
-      "relations": [{"type": "reproduces", "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinS4.lean:44#T3"},
-                    {"type": "complements", "target": "scott-t3-symm-proof"}]
+      "related": [
+        "scott-t3-symm-proof",
+        "scott-t3-k-countermodel",
+        "scott-mc-s4-countermodel"
+      ],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinS4.lean:44#T3"
+        },
+        {
+          "type": "complements",
+          "target": "scott-t3-symm-proof"
+        }
+      ]
     },
     {
       "id": "scott-t3-k-countermodel",
@@ -102,15 +539,43 @@
       "declaration": "PhilosophyPilot.Scott.T3_not_derivable_K",
       "file": "PhilosophyPilot/Scott.lean",
       "source": "https://arxiv.org/abs/2609.26806v3",
-      "source_location": {"source_id": "arxiv-2609.26806v3", "file": "anc/Notes/ScottVariantHOMLinK.lean", "line": 45, "name": "T3", "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2)"},
-      "premises": ["scott.A1", "scott.A2", "scott.A3", "scott.A4", "scott.A5", "frame.nonempty"],
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLinK.lean",
+        "line": 45,
+        "name": "T3",
+        "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2)"
+      },
+      "premises": [
+        "scott.A1",
+        "scott.A2",
+        "scott.A3",
+        "scott.A4",
+        "scott.A5",
+        "frame.nonempty"
+      ],
       "dependency_reading": "not_sufficient_relative_to_retained",
-      "evidence": {"axioms": ["propext"], "source_fidelity": "Bridge.ScottK.T3_iff, Bridge.ScottK.axioms, Bridge.ScottK.nonempty (bridge/)"},
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.ScottK.T3_iff, Bridge.ScottK.axioms, Bridge.ScottK.nonempty (bridge/)"
+      },
       "expected_credit": "reproduction",
       "reviewer_notes": "",
-      "related": ["scott-t3-s4-countermodel"],
-      "relations": [{"type": "reproduces", "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinK.lean:45#T3"},
-                    {"type": "follows_from", "target": "scott-t3-s4-countermodel"}]
+      "related": [
+        "scott-t3-s4-countermodel"
+      ],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinK.lean:45#T3"
+        },
+        {
+          "type": "follows_from",
+          "target": "scott-t3-s4-countermodel"
+        }
+      ]
     },
     {
       "id": "scott-mc-s4-countermodel",
@@ -122,60 +587,1211 @@
       "declaration": "PhilosophyPilot.Scott.MC_not_derivable_S4",
       "file": "PhilosophyPilot/Scott.lean",
       "source": "https://arxiv.org/abs/2609.26806v3",
-      "source_location": {"source_id": "arxiv-2609.26806v3", "file": "anc/Notes/ScottVariantHOMLinS4.lean", "line": 47, "name": "MC", "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2)"},
-      "premises": ["scott.A1", "scott.A2", "scott.A3", "scott.A4", "scott.A5", "frame.refl", "frame.trans", "frame.nonempty"],
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLinS4.lean",
+        "line": 47,
+        "name": "MC",
+        "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2)"
+      },
+      "premises": [
+        "scott.A1",
+        "scott.A2",
+        "scott.A3",
+        "scott.A4",
+        "scott.A5",
+        "frame.refl",
+        "frame.trans",
+        "frame.nonempty"
+      ],
       "dependency_reading": "not_sufficient_relative_to_retained",
-      "evidence": {"axioms": ["propext"], "source_fidelity": "Bridge.ScottS4.MC_iff, Bridge.ScottK.MC_iff (bridge/)", "k_variant": "PhilosophyPilot.Scott.MC_not_derivable_K"},
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.ScottS4.MC_iff, Bridge.ScottK.MC_iff (bridge/)",
+        "k_variant": "PhilosophyPilot.Scott.MC_not_derivable_K"
+      },
       "expected_credit": "reproduction",
       "reviewer_notes": "",
-      "related": ["scott-t3-s4-countermodel"],
-      "relations": [{"type": "reproduces", "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinS4.lean:47#MC"},
-                    {"type": "reproduces", "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinK.lean:48#MC"}]
+      "related": [
+        "scott-t3-s4-countermodel"
+      ],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinS4.lean:47#MC"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLinK.lean:48#MC"
+        }
+      ]
+    },
+    {
+      "id": "scott-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "scott-homl",
+      "claim": "UniqueEss2 (two essences of an individual are necessarily Leibniz-identical) does not follow from Scott's axioms with nonemptiness over S5 frames.",
+      "context": "Witness idWorlds: two worlds, R the identity (an equivalence relation); one individual, actual at both; P(phi) at w iff the individual has phi at w. 'Being anything' and 'being at w0' are both essences at w0 but differ at w1.",
+      "declaration": "PhilosophyPilot.Scott.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/Scott.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOML.lean",
+        "line": 73,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=1)"
+      },
+      "premises": [
+        "scott.A1",
+        "scott.A2",
+        "scott.A3",
+        "scott.A4",
+        "scott.A5",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "source_fidelity": "Bridge.ScottS5.UniqueEss2_iff, Bridge.ScottS5.axioms, Bridge.ScottS5.s5, Bridge.ScottS5.nonempty (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "Two-world witness, not Nitpick's one-world model: here the essences differ at a world outside w0's cluster; Nitpick's card i=1 model must instead exploit a non-actual individual. Satisfiability: PhilosophyPilot.Scott.S5_axioms_satisfiable.",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOML.lean:73#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "scott-poss-t3-symm-proof",
+      "kind": "proof",
+      "status": "machine_checked",
+      "theory": "scott-homl-poss",
+      "claim": "The possibilist Scott axioms prove T3 (with a possibilist existential) on every symmetric frame.",
+      "context": "Arbitrary frame and positivity predicate; only symmetry assumed.",
+      "declaration": "PhilosophyPilot.ScottPoss.T3_of_symm",
+      "file": "PhilosophyPilot/ScottPoss.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLposs.lean",
+        "name": "T3"
+      },
+      "premises": [
+        "scott-poss.A1",
+        "scott-poss.A2",
+        "scott-poss.A3",
+        "scott-poss.A4",
+        "scott-poss.A5",
+        "frame.symm"
+      ],
+      "dependency_reading": "sufficient",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.ScottPoss.T3_iff; Bridge.ScottPoss.upstream_T3 derives the upstream S5 theorem from this proof"
+      },
+      "expected_credit": "reproduction",
+      "reviewer_notes": "",
+      "related": [
+        "scott-poss-t3-s4-countermodel"
+      ],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLposs.lean#T3"
+        },
+        {
+          "type": "complements",
+          "target": "scott-poss-t3-s4-countermodel"
+        }
+      ]
+    },
+    {
+      "id": "scott-poss-t3-s4-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "scott-homl-poss",
+      "claim": "T3 does not follow from the possibilist Scott axioms with nonemptiness over S4 frames.",
+      "context": "Same witness as the actualist case (Scott.twoWorld, every individual actual everywhere); axioms re-checked in possibilist form.",
+      "declaration": "PhilosophyPilot.ScottPoss.T3_not_derivable_S4",
+      "file": "PhilosophyPilot/ScottPoss.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLpossInS4.lean",
+        "line": 44,
+        "name": "T3",
+        "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2)"
+      },
+      "premises": [
+        "scott-poss.A1",
+        "scott-poss.A2",
+        "scott-poss.A3",
+        "scott-poss.A4",
+        "scott-poss.A5",
+        "frame.refl",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.ScottPossS4.T3_iff, Bridge.ScottPossS4.axioms, Bridge.ScottPossS4.s4 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [
+        "scott-poss-t3-symm-proof"
+      ],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLpossInS4.lean:44#T3"
+        },
+        {
+          "type": "complements",
+          "target": "scott-poss-t3-symm-proof"
+        }
+      ]
+    },
+    {
+      "id": "scott-poss-mc-s4-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "scott-homl-poss",
+      "claim": "Modal collapse does not follow from the possibilist Scott axioms with nonemptiness over S4 frames.",
+      "context": "Witness Scott.twoWorld.",
+      "declaration": "PhilosophyPilot.ScottPoss.MC_not_derivable_S4",
+      "file": "PhilosophyPilot/ScottPoss.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLpossInS4.lean",
+        "line": 47,
+        "name": "MC",
+        "upstream_status": "refuted_in_source (Nitpick, card e=1, card i=2)"
+      },
+      "premises": [
+        "scott-poss.A1",
+        "scott-poss.A2",
+        "scott-poss.A3",
+        "scott-poss.A4",
+        "scott-poss.A5",
+        "frame.refl",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.ScottPossS4.MC_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLpossInS4.lean:47#MC"
+        }
+      ]
+    },
+    {
+      "id": "scott-poss-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "scott-homl-poss",
+      "claim": "UniqueEss2 (possibilist essence) does not follow from the possibilist Scott axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds, axioms re-checked in possibilist form.",
+      "declaration": "PhilosophyPilot.ScottPoss.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/ScottPoss.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLposs.lean",
+        "line": 69,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "scott-poss.A1",
+        "scott-poss.A2",
+        "scott-poss.A3",
+        "scott-poss.A4",
+        "scott-poss.A5",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "source_fidelity": "Bridge.ScottPoss.UniqueEss2_iff, Bridge.ScottPoss.axioms, Bridge.ScottPoss.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLposs.lean:69#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "base-barcanact-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "The actualist Barcan formula fails over S5 frames, hence over S4 frames.",
+      "context": "Universal frame on two worlds; the individual is actual only at w1, where it lacks P.",
+      "declaration": "PhilosophyPilot.BaseTests.BarcanAct_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 17,
+        "name": "BarcanAct",
+        "also": "anc/Notes/TestsHOMLinS4.lean:18",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.BarcanAct_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.BarcanAct_iff, Bridge.TestsS4.BarcanAct_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:17#BarcanAct"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:18#BarcanAct"
+        }
+      ]
+    },
+    {
+      "id": "base-convbarcanact-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "The actualist converse Barcan formula fails over S5 frames, hence over S4 frames.",
+      "context": "Universal frame; the individual is actual only at w0 and has P only there.",
+      "declaration": "PhilosophyPilot.BaseTests.ConvBarcanAct_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 19,
+        "name": "ConvBarcanAct",
+        "also": "anc/Notes/TestsHOMLinS4.lean:20",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.ConvBarcanAct_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.ConvBarcanAct_iff, Bridge.TestsS4.ConvBarcanAct_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:19#ConvBarcanAct"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:20#ConvBarcanAct"
+        }
+      ]
+    },
+    {
+      "id": "base-eximactualist1-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Actualist existential import (exists x, x = x) fails over S5 frames, hence over S4 frames.",
+      "context": "Every actual domain empty; the type of individuals is nonempty.",
+      "declaration": "PhilosophyPilot.BaseTests.ExImActualist1_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 43,
+        "name": "ExImActualist1",
+        "also": "anc/Notes/TestsHOMLinS4.lean:44",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.ExImActualist1_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.ExImActualist1_iff, Bridge.TestsS4.ExImActualist1_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:43#ExImActualist1"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:44#ExImActualist1"
+        }
+      ]
+    },
+    {
+      "id": "base-eximactualist2-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Actualist existential import (exists x, x is Leibniz-equal to x) fails over S5 frames, hence over S4 frames.",
+      "context": "Every actual domain empty.",
+      "declaration": "PhilosophyPilot.BaseTests.ExImActualist2_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 45,
+        "name": "ExImActualist2",
+        "also": "anc/Notes/TestsHOMLinS4.lean:46",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.ExImActualist2_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.ExImActualist2_iff, Bridge.TestsS4.ExImActualist2_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:45#ExImActualist2"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:46#ExImActualist2"
+        }
+      ]
+    },
+    {
+      "id": "base-eximactualist3-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Actualist existential import (exists x, x = t) fails over S5 frames, hence over S4 frames.",
+      "context": "Every actual domain empty.",
+      "declaration": "PhilosophyPilot.BaseTests.ExImActualist3_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 47,
+        "name": "ExImActualist3",
+        "also": "anc/Notes/TestsHOMLinS4.lean:48",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.ExImActualist3_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.ExImActualist3_iff, Bridge.TestsS4.ExImActualist3_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:47#ExImActualist3"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:48#ExImActualist3"
+        }
+      ]
+    },
+    {
+      "id": "base-eximactualist-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Actualist existential import (exists x, true) fails over S5 frames, hence over S4 frames.",
+      "context": "Every actual domain empty.",
+      "declaration": "PhilosophyPilot.BaseTests.ExImActualist_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 49,
+        "name": "ExImActualist",
+        "also": "anc/Notes/TestsHOMLinS4.lean:50",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.ExImActualist_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.ExImActualist_iff, Bridge.TestsS4.ExImActualist_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:49#ExImActualist"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:50#ExImActualist"
+        }
+      ]
+    },
+    {
+      "id": "base-eqboolext2-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Material equivalence of propositions does not imply their identity over S5 frames, hence over S4 frames.",
+      "context": "'This is w0' and 'true' agree at w0 and differ at w1.",
+      "declaration": "PhilosophyPilot.BaseTests.EQBoolExt2_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 59,
+        "name": "EQBoolExt2",
+        "also": "anc/Notes/TestsHOMLinS4.lean:60",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.EQBoolExt2_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.EQBoolExt2_iff, Bridge.TestsS4.EQBoolExt2_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:59#EQBoolExt2"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:60#EQBoolExt2"
+        }
+      ]
+    },
+    {
+      "id": "base-modalcollapse-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Modal collapse fails in the bare logic over S5 frames, hence over S4 frames.",
+      "context": "'This is w0' holds at w0 and fails at the accessible w1.",
+      "declaration": "PhilosophyPilot.BaseTests.ModalCollapse_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 74,
+        "name": "ModalCollapse",
+        "also": "anc/Notes/TestsHOMLinS4.lean:75",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.ModalCollapse_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.ModalCollapse_iff, Bridge.TestsS4.ModalCollapse_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:74#ModalCollapse"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:75#ModalCollapse"
+        }
+      ]
+    },
+    {
+      "id": "base-emptyproperty4-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "A property other than the empty one need not be (possibilist) exemplified at every world over S5 frames, hence over S4 frames.",
+      "context": "P holds only at w0.",
+      "declaration": "PhilosophyPilot.BaseTests.EmptyProperty4_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 86,
+        "name": "EmptyProperty4",
+        "also": "anc/Notes/TestsHOMLinS4.lean:87",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.EmptyProperty4_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.EmptyProperty4_iff, Bridge.TestsS4.EmptyProperty4_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:86#EmptyProperty4"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:87#EmptyProperty4"
+        }
+      ]
+    },
+    {
+      "id": "base-emptyproperty5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "A property other than the empty one need not be (actualist) exemplified at every world over S5 frames, hence over S4 frames.",
+      "context": "P holds only at w0; the individual is actual everywhere.",
+      "declaration": "PhilosophyPilot.BaseTests.EmptyProperty5_fails_S5",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOML.lean",
+        "line": 88,
+        "name": "EmptyProperty5",
+        "also": "anc/Notes/TestsHOMLinS4.lean:89",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "s4_variant": "PhilosophyPilot.BaseTests.EmptyProperty5_fails_S4",
+        "source_fidelity": "Bridge.TestsS5.EmptyProperty5_iff, Bridge.TestsS4.EmptyProperty5_iff (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOML.lean:88#EmptyProperty5"
+        },
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:89#EmptyProperty5"
+        }
+      ]
+    },
+    {
+      "id": "base-axb-s4-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Axiom B (phi implies necessarily possibly phi) fails over S4 frames.",
+      "context": "Scott.twoWorld: w1 does not see w0; phi = 'this is w0'.",
+      "declaration": "PhilosophyPilot.BaseTests.axB_fails_S4",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOMLinS4.lean",
+        "line": 11,
+        "name": "axB",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.TestsS4.axB_iff (bridge/)"
+      },
+      "expected_credit": "reproduction",
+      "reviewer_notes": "Textbook: B and 5 are not S4 theorems.",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:11#axB"
+        }
+      ]
+    },
+    {
+      "id": "base-ax5-s4-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "homl-base",
+      "claim": "Axiom 5 (possibly phi implies necessarily possibly phi) fails over S4 frames.",
+      "context": "Scott.twoWorld; phi = 'this is w0'.",
+      "declaration": "PhilosophyPilot.BaseTests.ax5_fails_S4",
+      "file": "PhilosophyPilot/BaseTests.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/TestsHOMLinS4.lean",
+        "line": 14,
+        "name": "ax5",
+        "upstream_status": "refuted_in_source (Nitpick)"
+      },
+      "premises": [
+        "frame.refl",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "propext"
+        ],
+        "source_fidelity": "Bridge.TestsS4.ax5_iff (bridge/)"
+      },
+      "expected_credit": "reproduction",
+      "reviewer_notes": "Textbook: B and 5 are not S4 theorems.",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:14#ax5"
+        }
+      ]
+    },
+    {
+      "id": "goedel-v2-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v2",
+      "claim": "UniqueEss2 (Leibniz identity ≡ᵐ of two essences) does not follow from the goedel-v2 axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds (two worlds, identity accessibility, one individual actual at both); positive = had by the individual at the world. The source reports a one-world Nitpick model; this witness uses two worlds.",
+      "declaration": "PhilosophyPilot.GoedelV2.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/GoedelVariantHOML2.lean",
+        "line": 110,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=1)"
+      },
+      "premises": [
+        "goedel-v2.Ax1",
+        "goedel-v2.Ax2a",
+        "goedel-v2.Ax2b",
+        "goedel-v2.Ax3",
+        "goedel-v2.Ax4",
+        "goedel-v2.Ax1Gen",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.GoedelV2.UniqueEss2_iff, Bridge.GoedelV2.axioms, Bridge.GoedelV2.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/GoedelVariantHOML2.lean:110#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "goedel-v2-aq-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v2-aq",
+      "claim": "UniqueEss2 (Leibniz identity ≡ᵐ of two essences) does not follow from the goedel-v2-aq axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = had by the individual at the world; axioms checked in the mixed-quantifier form.",
+      "declaration": "PhilosophyPilot.GoedelV2AQ.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/GoedelVariantHOML2AndersonQuant.lean",
+        "line": 102,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "goedel-v2-aq.Ax1",
+        "goedel-v2-aq.Ax2a",
+        "goedel-v2-aq.Ax2b",
+        "goedel-v2-aq.Ax3",
+        "goedel-v2-aq.Ax4",
+        "goedel-v2-aq.Ax1Gen",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.GoedelV2AQ.UniqueEss2_iff, Bridge.GoedelV2AQ.axioms, Bridge.GoedelV2AQ.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/GoedelVariantHOML2AndersonQuant.lean:102#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "goedel-v2-poss-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v2-poss",
+      "claim": "UniqueEss2 (Leibniz identity ≡ᵐ of two essences) does not follow from the goedel-v2-poss axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = had by the individual at the world; axioms checked in the possibilist form.",
+      "declaration": "PhilosophyPilot.GoedelV2Poss.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/GoedelVariantHOML2poss.lean",
+        "line": 109,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "goedel-v2-poss.Ax1",
+        "goedel-v2-poss.Ax2a",
+        "goedel-v2-poss.Ax2b",
+        "goedel-v2-poss.Ax3",
+        "goedel-v2-poss.Ax4",
+        "goedel-v2-poss.Ax1Gen",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.GoedelV2Poss.UniqueEss2_iff, Bridge.GoedelV2Poss.axioms, Bridge.GoedelV2Poss.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/GoedelVariantHOML2poss.lean:109#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "evil-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "evil-derivable",
+      "claim": "UniqueEss2 (primitive equality =ᵐ of two essences) does not follow from the evil-derivable axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = not had by the individual at the world.",
+      "declaration": "PhilosophyPilot.Evil.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/Evil.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/EvilDerivable.lean",
+        "line": 78,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "evil-derivable.A1",
+        "evil-derivable.A2",
+        "evil-derivable.A4",
+        "evil-derivable.A3",
+        "evil-derivable.A5",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.Evil.UniqueEss2_iff, Bridge.Evil.axioms, Bridge.Evil.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/EvilDerivable.lean:78#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "scott-aq-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "scott-homl-aq",
+      "claim": "UniqueEss2 (primitive equality =ᵐ of two essences) does not follow from the scott-homl-aq axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = had by the individual at the world; axioms checked in the mixed-quantifier form.",
+      "declaration": "PhilosophyPilot.ScottAQ.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/ScottAQ.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLAndersonQuant.lean",
+        "line": 71,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "scott-homl-aq.A1",
+        "scott-homl-aq.A2",
+        "scott-homl-aq.A3",
+        "scott-homl-aq.A4",
+        "scott-homl-aq.A5",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "source_fidelity": "Bridge.ScottAQ.UniqueEss2_iff, Bridge.ScottAQ.axioms, Bridge.ScottAQ.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLAndersonQuant.lean:71#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "kind": "proof",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "file": "PhilosophyPilot/GoedelV3Plain.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "sufficient",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Companion.BoxTwoParam.axioms, .boxTwo_iff, .G_ex_iff, .MC_iff; upstream_G_ex and upstream_MC derive the upstream statements without Ax1GenTwo or Ax1 (companion/)",
+        "hybrid_audit": "v5 detector (anc/OpenQuestions/audit/HybridAudit.lean), witness and whole-term modes: 0 flags on Companion.BoxTwoV3Plain and Companion.BoxTwoParam; negative control Companion.CtrlOneV2 flagged (scripts/companion_check.sh)"
+      },
+      "expected_credit": "at most minor: a nominal-free route, in K, to the one-world collapse v5 already derives with a nominal; pending novelty, source-fidelity and hybrid-freeness review; method from Lindheim's const lemma (Zenodo 23795772, checks K3 and K7)",
+      "reviewer_notes": "Not reviewed. v5 (main.tex, sec:boxtwo and sec:assessment) states G_ex in variant 3' under Ax1GenBoxTwo open hybrid-free, Nitpick giving up; its collapse there uses a nominal and reflexivity. Lindheim's four Zenodo deposits (all v1, 2026-10-30) do not mention Ax1GenBoxTwo. The proof is short and combines known pieces: v5's L_BoxTwo, Serial and PTop with Lindheim's const lemma. Neither result is a philosophical answer; both are conditional on the variant-3' axioms. Framing: const gives one_world (every model has a single world), so G_ex and MC follow almost at once; v5 already derives a single world in variant 3' with a nominal and reflexivity (OneWorld_abs). The possible contribution is only the nominal-free route in K, not a substantive answer to the open question.",
+      "related": [],
+      "id": "goedel-v3plain-boxtwo-g-ex",
+      "claim": "In variant 3', Ax2a, Ax2b, Ax3, Ax4 and Ax1GenBoxTwo, with a nonempty type of individuals, prove G_ex (an actual God-like being at every world) over arbitrary frames (logic K).",
+      "context": "Arbitrary frame and positivity predicate; no frame condition; Ax1 and Ax1GenTwo not assumed. Witnesses are the properties fun _ => q and fun _ => ¬q for a proposition q; no world-naming term.",
+      "declaration": "PhilosophyPilot.GoedelV3Plain.g_ex",
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      },
+      "relations": [
+        {
+          "type": "addresses",
+          "target": "upstream:arxiv-2609.36279v5:main.tex:1456#'Whether G_ex follows hybrid-free is open'"
+        },
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-mc"
+        }
+      ]
+    },
+    {
+      "kind": "proof",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "file": "PhilosophyPilot/GoedelV3Plain.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "sufficient",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Companion.BoxTwoParam.axioms, .boxTwo_iff, .G_ex_iff, .MC_iff; upstream_G_ex and upstream_MC derive the upstream statements without Ax1GenTwo or Ax1 (companion/)",
+        "hybrid_audit": "v5 detector (anc/OpenQuestions/audit/HybridAudit.lean), witness and whole-term modes: 0 flags on Companion.BoxTwoV3Plain and Companion.BoxTwoParam; negative control Companion.CtrlOneV2 flagged (scripts/companion_check.sh)"
+      },
+      "expected_credit": "at most minor: a nominal-free route, in K, to the one-world collapse v5 already derives with a nominal; pending novelty, source-fidelity and hybrid-freeness review; method from Lindheim's const lemma (Zenodo 23795772, checks K3 and K7)",
+      "reviewer_notes": "Not reviewed. v5 (main.tex, sec:boxtwo and sec:assessment) states G_ex in variant 3' under Ax1GenBoxTwo open hybrid-free, Nitpick giving up; its collapse there uses a nominal and reflexivity. Lindheim's four Zenodo deposits (all v1, 2026-10-30) do not mention Ax1GenBoxTwo. The proof is short and combines known pieces: v5's L_BoxTwo, Serial and PTop with Lindheim's const lemma. Neither result is a philosophical answer; both are conditional on the variant-3' axioms. Framing: const gives one_world (every model has a single world), so G_ex and MC follow almost at once; v5 already derives a single world in variant 3' with a nominal and reflexivity (OneWorld_abs). The possible contribution is only the nominal-free route in K, not a substantive answer to the open question.",
+      "related": [],
+      "id": "goedel-v3plain-boxtwo-mc",
+      "claim": "In variant 3', the same hypotheses prove modal collapse over arbitrary frames (logic K).",
+      "context": "As goedel-v3plain-boxtwo-g-ex. v5 derives the collapse here only through a nominal and reflexivity (NoNecExist, OneWorld_abs, MC_OneWorld).",
+      "declaration": "PhilosophyPilot.GoedelV3Plain.mc",
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1449,
+        "name": "collapse in variant 3' under Ax1GenBoxTwo (with a nominal upstream)"
+      },
+      "relations": [
+        {
+          "type": "addresses",
+          "target": "upstream:arxiv-2609.36279v5:main.tex:1449#collapse-in-variant-3prime-only-with-a-nominal"
+        },
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ]
     }
   ],
   "candidate_targets": [
-    {"id": "cand-goedel-v3-uniqueess", "status": "unfrozen_candidate", "kind": "proof",
-     "upstream": ["Notes.GoedelVariantHOML3:116 UniqueEss1", "Notes.GoedelVariantHOML3:118 UniqueEss2", "AndersonQuant and poss copies"],
-     "status_in_source": "open_in_source (arXiv:2609.26806v3, after the Notes)",
-     "status_latest_literature": "settled affirmatively, in K, hybrid-free: arXiv:2609.36279v5, Theorem thm:uniqueess-k (via AllExist and MC_K); Lean in OpenQuestions/GoedelVariantHOML3*UniqueEss*OneFile.lean",
-     "use": "reproduction only; not a novelty target"},
-    {"id": "cand-goedel-s4-th3", "status": "unfrozen_candidate", "kind": "proof",
-     "upstream": ["Notes.GoedelVariantHOML2inS4:54 Th3", "Notes.GoedelVariantHOML2possInS4:54 Th3", "Notes.GoedelVariantHOML3inS4:57 Th3", "Notes.GoedelVariantHOML3possInS4:57 Th3"],
-     "status_in_source": "open_in_source",
-     "status_latest_literature": "settled affirmatively: arXiv:2609.36279v5 (Questions 1 and 2; Lean OpenQuestions/*inS4oneFile.lean)",
-     "use": "reproduction only; not a novelty target"},
-    {"id": "cand-scott-poss-s4-t3", "status": "unfrozen_candidate", "kind": "countermodel",
-     "upstream": ["Notes.ScottVariantHOMLpossInS4:44 T3", "Notes.ScottVariantHOMLpossInS4:47 MC"],
-     "status_in_source": "refuted_in_source (Nitpick, card e=1, card i=2)",
-     "status_latest_literature": "not rechecked",
-     "use": "countermodel reproduction with possibilist quantifiers; needs a parameterized possibilist variant"},
-    {"id": "cand-scott-uniqueess2", "status": "unfrozen_candidate", "kind": "countermodel",
-     "upstream": ["Notes.ScottVariantHOML:73 UniqueEss2 (Nitpick card i=1)", "AndersonQuant and poss copies"],
-     "status_in_source": "refuted_in_source", "status_latest_literature": "not rechecked",
-     "use": "countermodel reproduction in S5"},
-    {"id": "cand-goedel-v2-uniqueess2", "status": "unfrozen_candidate", "kind": "countermodel",
-     "upstream": ["Notes.GoedelVariantHOML2 UniqueEss2", "AndersonQuant and poss copies"],
-     "status_in_source": "refuted_in_source", "status_latest_literature": "companion reports it refuted for variant 2 (arXiv:2609.36279v5, discussion of Question 2)",
-     "use": "countermodel reproduction"},
-    {"id": "cand-ax1gentwo-to-ax1gen-variants", "status": "unfrozen_candidate", "kind": "proof_or_countermodel",
-     "upstream": ["arXiv:2609.36279v5 OpenQuestions/Ax1GenTwoVariant2AndersonQuant.lean:340", "Ax1GenTwoVariant2Poss.lean:243", "Ax1GenTwoVariant3PlainAndersonQuant.lean:342", "Ax1GenTwoVariant3PlainPoss.lean:244"],
-     "status_in_source": "open_in_source (openproblem examples)",
-     "status_latest_literature": "UNCHECKED: Lindheim's Zenodo deposits (cited in 2609.36279v5, Sect. 'What stays open') answer the actualist variants 2 and 3'; whether they cover these quantifier copies is not yet verified",
-     "use": "possible novelty target only after a literature and Zenodo check"},
-    {"id": "cand-ax1genone-to-ax1gen", "status": "unfrozen_candidate", "kind": "proof_or_countermodel",
-     "upstream": ["arXiv:2609.36279v5 OpenQuestions/Ax1GenOneVariant2.lean:204", "Ax1GenOneVariant2.lean:206"],
-     "status_in_source": "open_in_source (no proof, no Nitpick countermodel)",
-     "status_latest_literature": "UNCHECKED against Lindheim deposits",
-     "use": "possible novelty target only after a literature and Zenodo check"},
-    {"id": "cand-v3-two-side-condition", "status": "unfrozen_candidate", "kind": "proof_or_countermodel",
-     "upstream": ["arXiv:2609.36279v5, Sect. 'What stays open': drop side condition (dagger) of Theorem thm:v3-two in variant 3 with a hybrid-free proof"],
-     "status_in_source": "open_in_source (stated as open in the companion's conclusion)",
-     "status_latest_literature": "UNCHECKED; the hybrid-free criterion needs the companion's detector, not only a Lean proof",
-     "use": "possible novelty target; acceptance contract must include the hybrid-witness audit"}
+    {
+      "id": "cand-goedel-v3-uniqueess",
+      "status": "unfrozen_candidate",
+      "kind": "proof",
+      "upstream": [
+        "Notes.GoedelVariantHOML3:116 UniqueEss1",
+        "Notes.GoedelVariantHOML3:118 UniqueEss2",
+        "AndersonQuant and poss copies"
+      ],
+      "status_in_source": "open_in_source (arXiv:2609.26806v3, after the Notes)",
+      "status_latest_literature": "settled affirmatively, in K, hybrid-free: arXiv:2609.36279v5, Theorem thm:uniqueess-k (via AllExist and MC_K); Lean in OpenQuestions/GoedelVariantHOML3*UniqueEss*OneFile.lean",
+      "use": "reproduction only; not a novelty target"
+    },
+    {
+      "id": "cand-goedel-s4-th3",
+      "status": "unfrozen_candidate",
+      "kind": "proof",
+      "upstream": [
+        "Notes.GoedelVariantHOML2inS4:54 Th3",
+        "Notes.GoedelVariantHOML2possInS4:54 Th3",
+        "Notes.GoedelVariantHOML3inS4:57 Th3",
+        "Notes.GoedelVariantHOML3possInS4:57 Th3"
+      ],
+      "status_in_source": "open_in_source",
+      "status_latest_literature": "settled affirmatively: arXiv:2609.36279v5 (Questions 1 and 2; Lean OpenQuestions/*inS4oneFile.lean)",
+      "use": "reproduction only; not a novelty target"
+    },
+    {
+      "id": "cand-ax1gentwo-to-ax1gen-variants",
+      "status": "unfrozen_candidate",
+      "kind": "proof_or_countermodel",
+      "upstream": [
+        "arXiv:2609.36279v5 OpenQuestions/Ax1GenTwoVariant2AndersonQuant.lean:340",
+        "Ax1GenTwoVariant2Poss.lean:243",
+        "Ax1GenTwoVariant3PlainAndersonQuant.lean:342",
+        "Ax1GenTwoVariant3PlainPoss.lean:244"
+      ],
+      "status_in_source": "open_in_source (openproblem examples)",
+      "status_latest_literature": "Lindheim's deposits prove the actualist variants 2 and 3' (checks K1, K2), not these quantifier copies. Proofs against the upstream postulates in companion/Companion/TwoV2Poss, TwoV2AQ, TwoV3PlainPoss, TwoV3PlainAQ (v5 detector: 0 flags); not yet restated with explicit hypotheses or reviewed",
+      "use": "possible novelty target only after a literature and Zenodo check"
+    },
+    {
+      "id": "cand-ax1genone-to-ax1gen",
+      "status": "unfrozen_candidate",
+      "kind": "proof_or_countermodel",
+      "upstream": [
+        "arXiv:2609.36279v5 OpenQuestions/Ax1GenOneVariant2.lean:204",
+        "Ax1GenOneVariant2.lean:206"
+      ],
+      "status_in_source": "open_in_source (no proof, no Nitpick countermodel)",
+      "status_latest_literature": "v5 proves One_gives_S for variant 3 only, through the nominal one-world route; Lindheim's deposits do not cover variant 2. Proofs against the upstream postulates in companion/Companion/OneV2 (v5 detector: 0 flags); not yet restated with explicit hypotheses or reviewed",
+      "use": "possible novelty target only after a literature and Zenodo check"
+    },
+    {
+      "id": "cand-v3-two-side-condition",
+      "status": "unfrozen_candidate",
+      "kind": "proof_or_countermodel",
+      "upstream": [
+        "arXiv:2609.36279v5, Sect. 'What stays open': drop side condition (dagger) of Theorem thm:v3-two in variant 3 with a hybrid-free proof"
+      ],
+      "status_in_source": "open_in_source (stated as open in the companion's conclusion)",
+      "status_latest_literature": "UNCHECKED; the hybrid-free criterion needs the companion's detector, not only a Lean proof",
+      "use": "possible novelty target; acceptance contract must include the hybrid-witness audit"
+    }
   ],
   "candidate_research_tracks": [
-    {"id":"godel-countermodels", "source":"https://arxiv.org/abs/2609.26806v3", "kind":"countermodel", "status":"in_progress", "scope":"Checked witnesses for the 35 statements the source refutes with Nitpick; first done: Scott T3/MC in K and S4."},
-    {"id":"godel-open-statements", "source":"https://arxiv.org/abs/2609.36279v5", "kind":"proof_or_countermodel", "status":"retargeted", "scope":"The 10 statements open in the Notes are settled in arXiv:2609.36279v5; remaining open questions are those of its Sect. 'What stays open', subject to the Lindheim deposits."},
-    {"id":"godel-dependencies", "source":"https://arxiv.org/abs/2609.26806v3", "kind":"assumption_analysis", "status":"index_built", "scope":"Per-theorem axiom closures for all 294 theorems in index/notes-v3.json; compare sufficient premises and test candidate necessary ones by countermodel."}
+    {
+      "id": "godel-countermodels",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "kind": "countermodel",
+      "status": "done",
+      "scope": "Checked witnesses for all 35 statements the source refutes with Nitpick: Scott T3/MC in K, S4 and possibilist S4; UniqueEss2 of Scott (actualist, possibilist, mixed), of Gödel variant 2 (actualist, mixed, possibilist) and of EvilDerivable; all 22 base-logic tests."
+    },
+    {
+      "id": "godel-open-statements",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "kind": "proof_or_countermodel",
+      "status": "retargeted",
+      "scope": "The 10 statements open in the Notes are settled in arXiv:2609.36279v5; remaining open questions are those of its Sect. 'What stays open', subject to the Lindheim deposits."
+    },
+    {
+      "id": "godel-dependencies",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "kind": "assumption_analysis",
+      "status": "index_built",
+      "scope": "Per-theorem axiom closures for all 294 theorems in index/notes-v3.json; compare sufficient premises and test candidate necessary ones by countermodel."
+    }
   ]
 }
