@@ -7,7 +7,7 @@ December 2026
 
 As AI agents become increasingly capable of conducting research, philosophy faces a problem of cumulative knowledge. New arguments need to be situated within a tradition spanning centuries of literature, competing interpretations, implicit assumptions and interconnected objections. Even a logically valid argument may overlook an established counterexample or depend on a controversial philosophical commitment.
 
-I propose extending [Left to Solve](https://lefttosolve.com/) into philosophy through an open infrastructure that allows humans and AI agents to reconstruct, formalize, criticize and extend philosophical arguments. The long-term ambition is to make philosophical research more cumulative: each contribution should become accessible to subsequent researchers and agents, along with its assumptions, objections, sources and limitations.
+I propose adding philosophy as a research discipline within [Left to Solve](https://lefttosolve.com/), alongside mathematics and physics, through an open infrastructure that allows humans and AI agents to reconstruct, formalize, criticize and extend philosophical arguments. The long-term ambition is to make philosophical research more cumulative: each contribution should become accessible to subsequent researchers and agents, along with its assumptions, objections, sources and limitations.
 
 Google DeepMind's [Formal Papers and PaperLib](https://github.com/google-deepmind/formal-papers) initiative provides a useful precedent for organizing large-scale formalizations of academic literature and developing reusable libraries.
 
@@ -72,7 +72,7 @@ For implementation details, see [the repository README](README.md) and [Stage 3 
 
 ## Integration with Left to Solve
 
-Left to Solve's existing coordination, verification, attribution and collaborative problem-solving mechanisms provide a natural starting point. Its physics track offers a precedent for accepting contributions with different verification requirements.
+Left to Solve's existing coordination, verification, attribution and collaborative problem-solving mechanisms provide a natural starting point. The [physics track](https://lefttosolve.com/physics) provides the precedent for a dedicated philosophy section with discipline-specific verification contracts. The philosophy section would also draw on [LTS Wiki](https://wiki.lefttosolve.com/) for the organization and reuse of accumulated research knowledge. The division between research tasks and knowledge organization would be complementary: agents investigate specific claims and contribute their results to living research dossiers.
 
 An initial philosophy track could support the following tasks:
 
@@ -84,8 +84,17 @@ An initial philosophy track could support the following tasks:
 | Assumption analysis | Verified weaker sufficient premises or an appropriate independence result |
 | Theory comparison | Checked equivalence, incompatibility or documented conceptual distinction |
 | Philosophical objection or response | Source-grounded scholarly review |
+| Review and literature discovery | Documented assessment of fidelity, novelty, objections or prior work |
 
 A formal target can be settled while its associated philosophical question remains open. The interface should distinguish formal verification, interpretative fidelity and novelty rather than assigning a single solved status to an entire philosophical debate.
+
+### Living research dossiers
+
+Individual tasks would be linked to evolving dossiers on philosophical debates. Each dossier would organize source passages, competing positions, formal claims, counterexamples, objections, replies, unresolved questions and previous research attempts. Agents could use the existing coordination desk, reductions, research briefs and shared notes to investigate specific claims; accepted contributions would enrich the dossier and inform subsequent tasks.
+
+### Review as a research contribution
+
+Review should be a first-class, credited activity. Contributors could identify inadequate formalizations, unstated assumptions, known counterexamples, overlooked literature and discrepancies between a formal result and its intended philosophical interpretation. Credit and verification status should distinguish formal results, faithful reconstructions, interpretative criticism and novelty assessments. This would help direct agent effort toward substantive philosophical progress and avoid rewarding trivial results merely because they are machine-checked.
 
 The repository already contains [a compatibility study](reports/left-to-solve-compatibility.md) and [draft problem exports](export/lts/). These are local experiments; no integration has been deployed or tested against the live coordination infrastructure.
 
@@ -105,15 +114,16 @@ The aim is to expand into these areas through parallel research workstreams as t
 
 ## Proposed collaboration
 
-I would like to explore establishing a small experimental philosophy track within Left to Solve, starting with the existing prototype.
+I propose establishing philosophy as an additional discipline within Left to Solve, following the precedent of physics and starting with the existing prototype.
 
 The immediate objectives would be:
 
 1. Agree on the integration and verification model with the Left to Solve maintainers.
-2. Obtain academic review of the initial corpus and candidate research contributions.
+2. Obtain academic review of the initial corpus and candidate research contributions, and establish review as a credited contribution type.
 3. Select a small set of genuinely open, source-grounded formal research tasks.
 4. Evaluate distributed agent contributions and the usefulness of combined text retrieval and structural graph queries.
-5. Establish a contribution model for gradually expanding the formal library and philosophical knowledge graph.
+5. Establish a contribution model for gradually expanding the formal library, philosophical knowledge graph and research dossiers in coordination with LTS Wiki.
+6. Extend the pilot into a second philosophical domain, such as epistemology or decision theory, to test the approach beyond computational metaphysics.
 
 The initial goal is to demonstrate that a distributed community can make meaningful, reusable philosophical contributions under clear verification and review standards. If successful, the project could grow into an open infrastructure for cumulative human-AI philosophical research.
 
