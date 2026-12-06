@@ -73,6 +73,14 @@
       "source_modules": [
         "Notes.ScottVariantHOMLAndersonQuant"
       ]
+    },
+    {
+      "id": "goedel-v3plain",
+      "description": "Gödel variant 3' (Gödel's essence with the non-emptiness clause, Ax4 with plain inclusion) with the conjunction axiom in the combined reading Ax1GenBoxTwo (PhilosophyPilot.GoedelV3Plain); Ax1 and Ax1GenTwo not assumed.",
+      "file": "PhilosophyPilot/GoedelV3Plain.lean",
+      "source_modules": [
+        "OpenQuestions.Ax1GenTwoVariant3Plain (arXiv:2609.36279v5)"
+      ]
     }
   ],
   "premises": [
@@ -327,6 +335,42 @@
       "theory": "scott-homl-aq",
       "lean": "PhilosophyPilot.ScottAQ.Axioms.A5",
       "upstream": "A5"
+    },
+    {
+      "id": "goedel-v3plain.Ax2a",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v3plain.Ax2b",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v3plain.Ax3",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v3plain.Ax4",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v3plain.Ax1GenBoxTwo",
+      "theory": "goedel-v3plain",
+      "lean": "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+      "upstream": "Ax1GenBoxTwo (a definition upstream, a hypothesis of L_BoxTwo and Th4_BoxTwo)"
+    },
+    {
+      "id": "frame.entity_nonempty",
+      "theory": "goedel-v3plain",
+      "lean": "Nonempty F.Entity",
+      "upstream": "eNonempty"
     }
   ],
   "tasks": [
@@ -1563,6 +1607,102 @@
           "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLAndersonQuant.lean:71#UniqueEss2"
         }
       ]
+    },
+    {
+      "kind": "proof",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "file": "PhilosophyPilot/GoedelV3Plain.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "sufficient",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Companion.BoxTwoParam.axioms, .boxTwo_iff, .G_ex_iff, .MC_iff; upstream_G_ex and upstream_MC derive the upstream statements without Ax1GenTwo or Ax1 (companion/)",
+        "hybrid_audit": "v5 detector (anc/OpenQuestions/audit/HybridAudit.lean), witness and whole-term modes: 0 flags on Companion.BoxTwoV3Plain and Companion.BoxTwoParam; negative control Companion.CtrlOneV2 flagged (scripts/companion_check.sh)"
+      },
+      "expected_credit": "at most minor: a nominal-free route, in K, to the one-world collapse v5 already derives with a nominal; pending novelty, source-fidelity and hybrid-freeness review; method from Lindheim's const lemma (Zenodo 23795772, checks K3 and K7)",
+      "reviewer_notes": "Not reviewed. v5 (main.tex, sec:boxtwo and sec:assessment) states G_ex in variant 3' under Ax1GenBoxTwo open hybrid-free, Nitpick giving up; its collapse there uses a nominal and reflexivity. Lindheim's four Zenodo deposits (all v1, 2026-10-30) do not mention Ax1GenBoxTwo. The proof is short and combines known pieces: v5's L_BoxTwo, Serial and PTop with Lindheim's const lemma. Neither result is a philosophical answer; both are conditional on the variant-3' axioms. Framing: const gives one_world (every model has a single world), so G_ex and MC follow almost at once; v5 already derives a single world in variant 3' with a nominal and reflexivity (OneWorld_abs). The possible contribution is only the nominal-free route in K, not a substantive answer to the open question.",
+      "related": [],
+      "id": "goedel-v3plain-boxtwo-g-ex",
+      "claim": "In variant 3', Ax2a, Ax2b, Ax3, Ax4 and Ax1GenBoxTwo, with a nonempty type of individuals, prove G_ex (an actual God-like being at every world) over arbitrary frames (logic K).",
+      "context": "Arbitrary frame and positivity predicate; no frame condition; Ax1 and Ax1GenTwo not assumed. Witnesses are the properties fun _ => q and fun _ => ¬q for a proposition q; no world-naming term.",
+      "declaration": "PhilosophyPilot.GoedelV3Plain.g_ex",
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      },
+      "relations": [
+        {
+          "type": "addresses",
+          "target": "upstream:arxiv-2609.36279v5:main.tex:1456#'Whether G_ex follows hybrid-free is open'"
+        },
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-mc"
+        }
+      ]
+    },
+    {
+      "kind": "proof",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "file": "PhilosophyPilot/GoedelV3Plain.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "sufficient",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Companion.BoxTwoParam.axioms, .boxTwo_iff, .G_ex_iff, .MC_iff; upstream_G_ex and upstream_MC derive the upstream statements without Ax1GenTwo or Ax1 (companion/)",
+        "hybrid_audit": "v5 detector (anc/OpenQuestions/audit/HybridAudit.lean), witness and whole-term modes: 0 flags on Companion.BoxTwoV3Plain and Companion.BoxTwoParam; negative control Companion.CtrlOneV2 flagged (scripts/companion_check.sh)"
+      },
+      "expected_credit": "at most minor: a nominal-free route, in K, to the one-world collapse v5 already derives with a nominal; pending novelty, source-fidelity and hybrid-freeness review; method from Lindheim's const lemma (Zenodo 23795772, checks K3 and K7)",
+      "reviewer_notes": "Not reviewed. v5 (main.tex, sec:boxtwo and sec:assessment) states G_ex in variant 3' under Ax1GenBoxTwo open hybrid-free, Nitpick giving up; its collapse there uses a nominal and reflexivity. Lindheim's four Zenodo deposits (all v1, 2026-10-30) do not mention Ax1GenBoxTwo. The proof is short and combines known pieces: v5's L_BoxTwo, Serial and PTop with Lindheim's const lemma. Neither result is a philosophical answer; both are conditional on the variant-3' axioms. Framing: const gives one_world (every model has a single world), so G_ex and MC follow almost at once; v5 already derives a single world in variant 3' with a nominal and reflexivity (OneWorld_abs). The possible contribution is only the nominal-free route in K, not a substantive answer to the open question.",
+      "related": [],
+      "id": "goedel-v3plain-boxtwo-mc",
+      "claim": "In variant 3', the same hypotheses prove modal collapse over arbitrary frames (logic K).",
+      "context": "As goedel-v3plain-boxtwo-g-ex. v5 derives the collapse here only through a nominal and reflexivity (NoNecExist, OneWorld_abs, MC_OneWorld).",
+      "declaration": "PhilosophyPilot.GoedelV3Plain.mc",
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1449,
+        "name": "collapse in variant 3' under Ax1GenBoxTwo (with a nominal upstream)"
+      },
+      "relations": [
+        {
+          "type": "addresses",
+          "target": "upstream:arxiv-2609.36279v5:main.tex:1449#collapse-in-variant-3prime-only-with-a-nominal"
+        },
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ]
     }
   ],
   "candidate_targets": [
@@ -1604,7 +1744,7 @@
         "Ax1GenTwoVariant3PlainPoss.lean:244"
       ],
       "status_in_source": "open_in_source (openproblem examples)",
-      "status_latest_literature": "UNCHECKED: Lindheim's Zenodo deposits (cited in 2609.36279v5, Sect. 'What stays open') answer the actualist variants 2 and 3'; whether they cover these quantifier copies is not yet verified",
+      "status_latest_literature": "Lindheim's deposits prove the actualist variants 2 and 3' (checks K1, K2), not these quantifier copies. Proofs against the upstream postulates in companion/Companion/TwoV2Poss, TwoV2AQ, TwoV3PlainPoss, TwoV3PlainAQ (v5 detector: 0 flags); not yet restated with explicit hypotheses or reviewed",
       "use": "possible novelty target only after a literature and Zenodo check"
     },
     {
@@ -1616,7 +1756,7 @@
         "Ax1GenOneVariant2.lean:206"
       ],
       "status_in_source": "open_in_source (no proof, no Nitpick countermodel)",
-      "status_latest_literature": "UNCHECKED against Lindheim deposits",
+      "status_latest_literature": "v5 proves One_gives_S for variant 3 only, through the nominal one-world route; Lindheim's deposits do not cover variant 2. Proofs against the upstream postulates in companion/Companion/OneV2 (v5 detector: 0 flags); not yet restated with explicit hypotheses or reviewed",
       "use": "possible novelty target only after a literature and Zenodo check"
     },
     {

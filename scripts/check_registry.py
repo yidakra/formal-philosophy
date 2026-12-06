@@ -25,7 +25,8 @@ STANDARD_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 KINDS = {'proof', 'countermodel', 'assumption_analysis', 'formalization', 'reviewed_argument'}
 STATUSES = {'draft_uncompiled', 'machine_checked', 'review_pending', 'verified', 'rejected'}
 DEPENDENCY_READINGS = {'sufficient', 'not_sufficient_relative_to_retained', 'necessary_relative_to_retained'}
-RELATION_TYPES = {'complements', 'reproduces', 'follows_from', 'challenges', 'revises', 'refutes', 'generalizes'}
+RELATION_TYPES = {'complements', 'reproduces', 'follows_from', 'challenges', 'revises', 'refutes', 'generalizes',
+                  'addresses'}
 CANDIDATE_STATUSES = {'unfrozen_candidate', 'frozen'}
 REQUIRED = ('id', 'kind', 'status', 'theory', 'claim', 'context', 'declaration', 'file', 'source',
             'expected_credit', 'premises', 'dependency_reading', 'evidence')

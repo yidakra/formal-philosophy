@@ -1,0 +1,21 @@
+# Checks against the companion paper's Lean package (arXiv:2609.36279v5, ancillary files).
+# Requires the upstream package, unpacked by `python3 scripts/fetch_upstream.py`; its code is
+# not redistributed here. Each module imports one upstream module, which postulates its theory
+# globally, so modules cannot be imported together and are built one by one.
+name = "companion"
+defaultTargets = ["Companion"]
+
+[[require]]
+name = "philosophy-pilot"
+path = ".."
+
+[[require]]
+name = "open_questions_goedel_s4"
+path = "../upstream/arxiv-2609.36279v5/anc/OpenQuestions/lean"
+
+[[lean_lib]]
+name = "Companion"
+globs = ["Companion.+"]
+
+[leanOptions]
+autoImplicit = false

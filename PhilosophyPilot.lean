@@ -6,3 +6,4 @@ import PhilosophyPilot.BaseTests
 import PhilosophyPilot.GoedelV2
 import PhilosophyPilot.Evil
 import PhilosophyPilot.ScottAQ
+import PhilosophyPilot.GoedelV3Plain

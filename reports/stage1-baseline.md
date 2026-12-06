@@ -164,6 +164,61 @@ and `UniqueEss2` hold by `Iff.rfl`. Mutants that swap `≡ᵐ` and `=ᵐ`, swap 
 As for actualist Scott, the source's Nitpick model for actualist `GoedelVariantHOML2` has one
 world, while this witness has two. Both refute the statement; they are not the same model.
 
+## Companion checks (arXiv:2609.36279v5)
+
+`companion/` is a separate lake package. It builds against the companion paper's Lean package,
+which stays local like the rest of `upstream/`. Its modules contain only our proofs.
+`scripts/companion_check.sh` builds it, prints the axioms of every theorem, and runs v5's own
+hybrid-witness detector (`anc/OpenQuestions/audit/HybridAudit.lean`, witness and whole-term
+modes) on each module. A nominal-witness control (`CtrlOneV2`) is flagged as it should be.
+Every other module has 0 flags. A detector pass is evidence, not a proof of hybrid-freeness.
+
+**The six `openproblem` examples of v5.** Each is proved against its module's postulates. The
+theorem statements repeat the `example` statements verbatim, in the same module.
+
+| module | statement | file |
+|---|---|---|
+| Ax1GenOneVariant2 (×2) | `Ax1GenOne` gives `Ax1Gen`, and the `Ax1GenBox` premiss form | `OneV2` |
+| Ax1GenTwoVariant2Poss | `Ax1GenTwo` gives `Ax1Gen` | `TwoV2Poss` |
+| Ax1GenTwoVariant2AndersonQuant | `Ax1GenTwo` gives `Ax1Gen` | `TwoV2AQ` |
+| Ax1GenTwoVariant3PlainPoss | `Ax1GenTwo` gives `Ax1Gen` | `TwoV3PlainPoss` |
+| Ax1GenTwoVariant3PlainAndersonQuant | `Ax1GenTwo` gives `Ax1Gen` | `TwoV3PlainAQ` |
+
+The proofs are short case splits on how many members `Φ` has at the world. Lindheim's deposits
+prove the actualist variants 2 and 3′ (checks K1, K2), not these quantifier copies. v5 proves
+`One_gives_S` for variant 3 only, through its nominal one-world route. These are results inside
+the upstream postulates; they are not yet restated with explicit hypotheses or reviewed.
+
+**`Ax1GenBoxTwo` in variant 3′.** v5 (main.tex, Sect. `sec:boxtwo`, line 1456) leaves open whether
+`G_ex` follows hybrid-free under the combined reading, Nitpick finding no countermodel. It
+derives the collapse there only with a nominal and reflexivity.
+`PhilosophyPilot.GoedelV3Plain` proves both over arbitrary frames (logic K):
+
+- **Hypotheses:** `Ax2a`, `Ax2b`, `Ax3`, `Ax4`, `Ax1GenBoxTwo` and a nonempty type of individuals.
+- **Not used:** `Ax1`, `Ax1GenTwo` and any frame condition.
+- **Results:** `g_ex` and `mc`. The key lemma `const` says every world-lifted proposition has one
+  truth value at all worlds. Applied to "this is world w", it gives `one_world`: every model of
+  the hypotheses has exactly one world.
+- **Non-vacuity:** `axioms_satisfiable` gives such a model.
+- **Fidelity:** `Companion.BoxTwoParam` checks that, at the upstream constants, the bundle,
+  `Ax1GenBoxTwo` and the conclusion are the upstream ones (`Iff.rfl`). It derives the upstream
+  statements, and their axioms show no `Ax1GenTwo` and no `Ax1`. Three mutants are rejected:
+  `∃ᵐ` for `∃ᴱ`, the box premiss dropped, and `Ax4` with the clause.
+
+**Framing.** `one_world` is what the result amounts to. Under this reading of the
+conjunction axiom there is no real possibility, and `G_ex` and the collapse follow almost at
+once. v5 already derives a single world for variant 3′, but only with a nominal and
+reflexivity (`OneWorld_abs`). The only possible gain is that this proof needs neither: it is a
+nominal-free route to a known collapse, not a substantive answer to the open question.
+
+The proof is short. It combines v5's `L_BoxTwo`, `Serial` and `PTop` arguments with the `const`
+lemma of Lindheim's checks K3 and K7 (Zenodo 23795772, for `Ax1GenBoxVariant3` and
+`Ax1GenTwoVariant3`). None of Lindheim's four deposits mentions `Ax1GenBoxTwo`. The registry
+records it as a candidate result (`goedel-v3plain-boxtwo-g-ex`, `goedel-v3plain-boxtwo-mc`).
+Novelty, source fidelity and hybrid-freeness are still unreviewed, and v5 itself counts the
+combined reading as a weaker reading that "answers less". The result is a statement about
+those axioms, not a philosophical answer.
+
 ## Registry
 
 `registry/tasks.json` is now schema v2. It adds theory and premise ids, source locations,

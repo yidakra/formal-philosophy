@@ -28,3 +28,7 @@ import PhilosophyPilot
 #print axioms PhilosophyPilot.Evil.UniqueEss2_not_derivable_S5
 #print axioms PhilosophyPilot.ScottAQ.S5_axioms_satisfiable
 #print axioms PhilosophyPilot.ScottAQ.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.GoedelV3Plain.g_ex
+#print axioms PhilosophyPilot.GoedelV3Plain.mc
+#print axioms PhilosophyPilot.GoedelV3Plain.axioms_satisfiable
+#print axioms PhilosophyPilot.GoedelV3Plain.one_world
