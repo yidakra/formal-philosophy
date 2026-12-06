@@ -136,9 +136,33 @@ upstream S5 theorem `T3` (`Bridge.ScottPoss.upstream_T3`); the same holds for th
 witness here has two: the two essences differ at a world outside w₀'s cluster. Both kinds of model
 refute the statement; they are not the same model.
 
-**Remaining five:** UniqueEss2 of `GoedelVariantHOML2` (actualist, AndersonQuant, poss),
-`EvilDerivable`, and `ScottVariantHOMLAndersonQuant` (primitive equality). These need the Gödel
-variant-2 and Evil theories formalized as hypothesis bundles first.
+## Stage 2, third batch: all 35
+
+The remaining five are all `UniqueEss2`. Each needed its theory written as a hypothesis bundle
+first, as a separate theory version:
+
+| upstream module | equality in `UniqueEss2` | theory (namespace) | Nitpick |
+|---|---|---|---|
+| GoedelVariantHOML2 | Leibniz `≡ᵐ` | `GoedelV2` (actualist) | card i=1 |
+| GoedelVariantHOML2AndersonQuant | Leibniz `≡ᵐ` | `GoedelV2AQ` (possibilist `PInc`, actualist `E`) | card i=2 |
+| GoedelVariantHOML2poss | Leibniz `≡ᵐ` | `GoedelV2Poss` | card i=2 |
+| EvilDerivable | primitive `=ᵐ` | `Evil` | card i=2 |
+| ScottVariantHOMLAndersonQuant | primitive `=ᵐ` | `ScottAQ` (possibilist `A2`/`Ess`, actualist `NE`) | card i=2 |
+
+One witness serves all five: `Scott.idWorlds`, with "positive" read as "had by the individual
+at this world". For `Evil`, it is read as "not had there". Each theory's axioms are checked on it,
+which also shows each axiom set is satisfiable over S5 (`S5_axioms_satisfiable`). `HOML` gains
+`mor`, `mconpred` and `mexclor` for `Ax1` and `Ax2a`.
+
+The Gödel and Evil witnesses depend on `propext`, `Classical.choice` and `Quot.sound`, Lean's
+three standard axioms. `Ax2a` states that `P φ` or `P ~φ` holds, exclusively, for every
+proposition, and checking it on the witness needs excluded middle. The Evil `A4` needs it too.
+The Scott witnesses still use no axiom. `bridge/` covers the five new modules: the axioms
+and `UniqueEss2` hold by `Iff.rfl`. Mutants that swap `≡ᵐ` and `=ᵐ`, swap the order of `A3` and
+`A4` in Evil, or give the mixed version the actualist axioms are all rejected.
+
+As for actualist Scott, the source's Nitpick model for actualist `GoedelVariantHOML2` has one
+world, while this witness has two. Both refute the statement; they are not the same model.
 
 ## Registry
 
@@ -146,8 +170,8 @@ variant-2 and Evil theories formalized as hypothesis bundles first.
 dependency readings (sufficient vs. not sufficient relative to retained assumptions), evidence
 and typed relations. `scripts/check_registry.py --lean` re-runs `#print axioms` on every
 machine-checked result. It rejects `sorryAx` or nonstandard axioms, and requires the reported set
-to match the recorded one. Eight unfrozen candidate targets are listed with their literature
-status.
+to match the recorded one. Five unfrozen candidate targets are listed with their literature
+status (the countermodel candidates are now done).
 
 ## Not done yet
 

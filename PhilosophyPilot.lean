@@ -3,3 +3,6 @@ import PhilosophyPilot.HOML
 import PhilosophyPilot.Scott
 import PhilosophyPilot.ScottPoss
 import PhilosophyPilot.BaseTests
+import PhilosophyPilot.GoedelV2
+import PhilosophyPilot.Evil
+import PhilosophyPilot.ScottAQ

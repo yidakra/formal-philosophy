@@ -40,12 +40,17 @@ def mneg (φ : F.Prop') : F.Prop' := fun w => ¬ φ w
 def mprimeq {α : Type} (x y : α) : F.Prop' := fun _ => x = y
 def mprimneg {α : Type} (x y : α) : F.Prop' := fun _ => x ≠ y
 def mand (φ ψ : F.Prop') : F.Prop' := fun w => φ w ∧ ψ w
+def mor (φ ψ : F.Prop') : F.Prop' := fun w => φ w ∨ ψ w
 def mimp (φ ψ : F.Prop') : F.Prop' := fun w => φ w → ψ w
 def mequiv (φ ψ : F.Prop') : F.Prop' := fun w => φ w ↔ ψ w
 def mbox (φ : F.Prop') : F.Prop' := fun w => ∀ v, F.R w v → φ v
 def mdia (φ : F.Prop') : F.Prop' := fun w => ∃ v, F.R w v ∧ φ v
 /-- Negation of a property (upstream `Mnegpred`, `~ᵐ`). -/
 def mnegpred (Φ : F.Property) : F.Property := fun x w => ¬ Φ x w
+/-- Conjunction of properties (upstream `Mconpred`, `⬝ᵐ`). -/
+def mconpred (Φ Ψ : F.Property) : F.Property := fun x w => Φ x w ∧ Ψ x w
+/-- Exclusive or (upstream `Mexclor`, `∨ᵉ`). -/
+def mexclor (φ ψ : F.Prop') : F.Prop' := mand (mor φ ψ) (mneg (mand φ ψ))
 /-- Possibilist universal quantifier (upstream `Mallposs`). -/
 def mallposs {α : Type} (Φ : α → F.Prop') : F.Prop' := fun w => ∀ x, Φ x w
 /-- Actualist quantifiers over individuals (upstream `Mallact`, `Mexiact`). -/
