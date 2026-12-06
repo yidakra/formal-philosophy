@@ -9,7 +9,7 @@ class RegistryTests(unittest.TestCase):
         self.data = json.loads((ROOT / 'registry/tasks.json').read_text())
 
     def test_baseline(self):
-        self.assertEqual(validate(self.data), 28)
+        self.assertEqual(validate(self.data), 30)
 
     def test_duplicate(self):
         self.data['tasks'].append(copy.deepcopy(self.data['tasks'][0]))
