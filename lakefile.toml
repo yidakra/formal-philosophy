@@ -1,9 +1,12 @@
 name = "philosophy-pilot"
 version = "0.1.0"
-defaultTargets = ["PhilosophyPilot"]
+defaultTargets = ["PhilosophyPilot", "Targets"]
 
 [[lean_lib]]
 name = "PhilosophyPilot"
+
+[[lean_lib]]
+name = "Targets"
 
 [leanOptions]
 autoImplicit = false

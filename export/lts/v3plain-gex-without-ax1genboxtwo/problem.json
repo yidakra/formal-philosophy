@@ -1,0 +1,19 @@
+{
+ "id": "philosophy-v3plain-gex-without-ax1genboxtwo",
+ "title": "Variant 3' under Ax1GenBoxTwo: is Ax1GenBoxTwo needed for G_ex?",
+ "status": "claimed",
+ "section": "philosophy (draft; no such section exists upstream)",
+ "statement_lean": "statements/philosophy-v3plain-gex-without-ax1genboxtwo.lean",
+ "target": "Targets.V3PlainGexWithoutAx1GenBoxTwo.statement",
+ "accepts": [
+  "solution",
+  "disproof"
+ ],
+ "contract": "a Lean proof or disproof of the pinned statement; standard axioms only",
+ "literature_status": "not checked; do not report an answer as new before a literature check and review",
+ "labels": [
+  "needs-human-review",
+  "review-hold"
+ ],
+ "note": "Draft export for a compatibility check. Not submitted; not a claim of novelty."
+}

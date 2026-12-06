@@ -1,0 +1,345 @@
+{
+ "schema_version": 1,
+ "note": "Frozen targets. Each statement is a Lean definition in Targets/; scripts/check_solution.py checks an answer. Solutions are local experiments and are not submitted anywhere.",
+ "targets": [
+  {
+   "id": "v3plain-gex-without-ax2a",
+   "lean_module": "Targets.V3PlainGexWithoutAx2a",
+   "statement": "Targets.V3PlainGexWithoutAx2a.statement",
+   "kind": "assumption_necessity",
+   "title": "Variant 3' under Ax1GenBoxTwo: is Ax2a needed for G_ex?",
+   "accepts": [
+    "solution",
+    "disproof"
+   ],
+   "expected": null,
+   "status": "answered_here_unreviewed",
+   "literature_status": "not checked; do not report an answer as new before a literature check and review",
+   "theory": "goedel-v3plain",
+   "related_nodes": [
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex",
+    "task:goedel-v3plain-boxtwo-g-ex",
+    "arg:v3plain-boxtwo-one-world",
+    "arg:boxtwo-reading"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.36279v5",
+    "file": "main.tex",
+    "line": 1456
+   },
+   "banned_constants": [],
+   "reading": "A proof shows the hypothesis is not needed for G_ex given the others. A disproof shows it is necessary relative to the retained hypotheses only, not that variant 3' needs it philosophically.",
+   "answer": {
+    "form": "disproof",
+    "task": "goedel-v3plain-gex-without-ax2a",
+    "lean": "Targets.Answers.withoutAx2a"
+   }
+  },
+  {
+   "id": "v3plain-gex-without-ax2b",
+   "lean_module": "Targets.V3PlainGexWithoutAx2b",
+   "statement": "Targets.V3PlainGexWithoutAx2b.statement",
+   "kind": "assumption_necessity",
+   "title": "Variant 3' under Ax1GenBoxTwo: is Ax2b needed for G_ex?",
+   "accepts": [
+    "solution",
+    "disproof"
+   ],
+   "expected": null,
+   "status": "answered_here_unreviewed",
+   "literature_status": "not checked; do not report an answer as new before a literature check and review",
+   "theory": "goedel-v3plain",
+   "related_nodes": [
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex",
+    "task:goedel-v3plain-boxtwo-g-ex",
+    "arg:v3plain-boxtwo-one-world",
+    "arg:boxtwo-reading"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.36279v5",
+    "file": "main.tex",
+    "line": 1456
+   },
+   "banned_constants": [],
+   "reading": "A proof shows the hypothesis is not needed for G_ex given the others. A disproof shows it is necessary relative to the retained hypotheses only, not that variant 3' needs it philosophically.",
+   "answer": {
+    "form": "solution",
+    "task": "goedel-v3plain-gex-without-ax2b",
+    "lean": "Targets.Answers.withoutAx2b"
+   }
+  },
+  {
+   "id": "v3plain-gex-without-ax3",
+   "lean_module": "Targets.V3PlainGexWithoutAx3",
+   "statement": "Targets.V3PlainGexWithoutAx3.statement",
+   "kind": "assumption_necessity",
+   "title": "Variant 3' under Ax1GenBoxTwo: is Ax3 needed for G_ex?",
+   "accepts": [
+    "solution",
+    "disproof"
+   ],
+   "expected": null,
+   "status": "answered_here_unreviewed",
+   "literature_status": "not checked; do not report an answer as new before a literature check and review",
+   "theory": "goedel-v3plain",
+   "related_nodes": [
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex",
+    "task:goedel-v3plain-boxtwo-g-ex",
+    "arg:v3plain-boxtwo-one-world",
+    "arg:boxtwo-reading"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.36279v5",
+    "file": "main.tex",
+    "line": 1456
+   },
+   "banned_constants": [],
+   "reading": "A proof shows the hypothesis is not needed for G_ex given the others. A disproof shows it is necessary relative to the retained hypotheses only, not that variant 3' needs it philosophically.",
+   "answer": {
+    "form": "disproof",
+    "task": "goedel-v3plain-gex-without-ax3",
+    "lean": "Targets.Answers.withoutAx3"
+   }
+  },
+  {
+   "id": "v3plain-gex-without-ax4",
+   "lean_module": "Targets.V3PlainGexWithoutAx4",
+   "statement": "Targets.V3PlainGexWithoutAx4.statement",
+   "kind": "assumption_necessity",
+   "title": "Variant 3' under Ax1GenBoxTwo: is Ax4 needed for G_ex?",
+   "accepts": [
+    "solution",
+    "disproof"
+   ],
+   "expected": null,
+   "status": "answered_here_unreviewed",
+   "literature_status": "not checked; do not report an answer as new before a literature check and review",
+   "theory": "goedel-v3plain",
+   "related_nodes": [
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex",
+    "task:goedel-v3plain-boxtwo-g-ex",
+    "arg:v3plain-boxtwo-one-world",
+    "arg:boxtwo-reading"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.36279v5",
+    "file": "main.tex",
+    "line": 1456
+   },
+   "banned_constants": [],
+   "reading": "A proof shows the hypothesis is not needed for G_ex given the others. A disproof shows it is necessary relative to the retained hypotheses only, not that variant 3' needs it philosophically.",
+   "answer": {
+    "form": "disproof",
+    "task": "goedel-v3plain-gex-without-ax4",
+    "lean": "Targets.Answers.withoutAx4"
+   }
+  },
+  {
+   "id": "v3plain-gex-without-ax1genboxtwo",
+   "lean_module": "Targets.V3PlainGexWithoutAx1GenBoxTwo",
+   "statement": "Targets.V3PlainGexWithoutAx1GenBoxTwo.statement",
+   "kind": "assumption_necessity",
+   "title": "Variant 3' under Ax1GenBoxTwo: is Ax1GenBoxTwo needed for G_ex?",
+   "accepts": [
+    "solution",
+    "disproof"
+   ],
+   "expected": null,
+   "status": "answered_here_unreviewed",
+   "literature_status": "not checked; do not report an answer as new before a literature check and review",
+   "theory": "goedel-v3plain",
+   "related_nodes": [
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex",
+    "task:goedel-v3plain-boxtwo-g-ex",
+    "arg:v3plain-boxtwo-one-world",
+    "arg:boxtwo-reading"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.36279v5",
+    "file": "main.tex",
+    "line": 1456
+   },
+   "banned_constants": [],
+   "reading": "A proof shows the hypothesis is not needed for G_ex given the others. A disproof shows it is necessary relative to the retained hypotheses only, not that variant 3' needs it philosophically.",
+   "answer": {
+    "form": "disproof",
+    "task": "goedel-v3plain-gex-without-ax1genboxtwo",
+    "lean": "Targets.Answers.withoutAx1GenBoxTwo"
+   }
+  },
+  {
+   "id": "goedel-v2-aq-uniqueess2-s5",
+   "lean_module": "Targets.GoedelV2AQUniqueEss2S5",
+   "statement": "Targets.GoedelV2AQUniqueEss2S5.statement",
+   "kind": "reproduction",
+   "title": "Reproduce the countermodel (goedel-v2-aq-uniqueess2-s5)",
+   "accepts": [
+    "disproof"
+   ],
+   "expected": "disproof",
+   "status": "frozen_reproduction",
+   "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+   "theory": "goedel-v2-aq",
+   "related_nodes": [
+    "task:goedel-v2-aq-uniqueess2-s5-countermodel",
+    "ex:notes-v3:Notes.GoedelVariantHOML2AndersonQuant:102"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.26806v3",
+    "node": "ex:notes-v3:Notes.GoedelVariantHOML2AndersonQuant:102"
+   },
+   "banned_constants": [
+    "PhilosophyPilot.GoedelV2AQ.idWorlds_axioms",
+    "PhilosophyPilot.GoedelV2AQ.idWorlds_not_UniqueEss2",
+    "PhilosophyPilot.GoedelV2AQ.S5_axioms_satisfiable",
+    "PhilosophyPilot.GoedelV2AQ.UniqueEss2_not_derivable_S5",
+    "PhilosophyPilot.GoedelV2Poss.UniqueEss2_not_derivable_S5"
+   ],
+   "holdout_nodes": [
+    "^task:goedel-v2-aq-uniqueess2-s5-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]idWorlds_axioms$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]idWorlds_not_UniqueEss2$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]S5_axioms_satisfiable$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]UniqueEss2_not_derivable_S5$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2Poss[.]UniqueEss2_not_derivable_S5$"
+   ],
+   "reading": "Reproduction only; a disproof is a checked countermodel, not new knowledge."
+  },
+  {
+   "id": "evil-uniqueess2-s5",
+   "lean_module": "Targets.EvilUniqueEss2S5",
+   "statement": "Targets.EvilUniqueEss2S5.statement",
+   "kind": "reproduction",
+   "title": "Reproduce the countermodel (evil-uniqueess2-s5)",
+   "accepts": [
+    "disproof"
+   ],
+   "expected": "disproof",
+   "status": "frozen_reproduction",
+   "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+   "theory": "evil-derivable",
+   "related_nodes": [
+    "task:evil-uniqueess2-s5-countermodel",
+    "ex:notes-v3:Notes.EvilDerivable:78"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.26806v3",
+    "node": "ex:notes-v3:Notes.EvilDerivable:78"
+   },
+   "banned_constants": [
+    "PhilosophyPilot.Evil.idWorldsP",
+    "PhilosophyPilot.Evil.idWorlds_axioms",
+    "PhilosophyPilot.Evil.idWorlds_not_UniqueEss2",
+    "PhilosophyPilot.Evil.S5_axioms_satisfiable",
+    "PhilosophyPilot.Evil.UniqueEss2_not_derivable_S5"
+   ],
+   "holdout_nodes": [
+    "^task:evil-uniqueess2-s5-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]idWorldsP$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]idWorlds_axioms$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]idWorlds_not_UniqueEss2$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]S5_axioms_satisfiable$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]UniqueEss2_not_derivable_S5$"
+   ],
+   "reading": "Reproduction only; a disproof is a checked countermodel, not new knowledge."
+  },
+  {
+   "id": "scott-poss-t3-s4",
+   "lean_module": "Targets.ScottPossT3S4",
+   "statement": "Targets.ScottPossT3S4.statement",
+   "kind": "reproduction",
+   "title": "Reproduce the countermodel (scott-poss-t3-s4)",
+   "accepts": [
+    "disproof"
+   ],
+   "expected": "disproof",
+   "status": "frozen_reproduction",
+   "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+   "theory": "scott-homl-poss",
+   "related_nodes": [
+    "task:scott-poss-t3-s4-countermodel",
+    "ex:notes-v3:Notes.ScottVariantHOMLpossInS4:44"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.26806v3",
+    "node": "ex:notes-v3:Notes.ScottVariantHOMLpossInS4:44"
+   },
+   "banned_constants": [
+    "PhilosophyPilot.ScottPoss.twoWorld_axioms",
+    "PhilosophyPilot.ScottPoss.twoWorld_not_T3",
+    "PhilosophyPilot.ScottPoss.T3_not_derivable_S4",
+    "PhilosophyPilot.ScottPoss.MC_not_derivable_S4"
+   ],
+   "holdout_nodes": [
+    "^task:scott-poss-t3-s4-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]twoWorld_axioms$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]twoWorld_not_T3$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]T3_not_derivable_S4$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]MC_not_derivable_S4$"
+   ],
+   "reading": "Reproduction only; a disproof is a checked countermodel, not new knowledge."
+  },
+  {
+   "id": "base-modalcollapse-s5",
+   "lean_module": "Targets.BaseModalCollapseS5",
+   "statement": "Targets.BaseModalCollapseS5.statement",
+   "kind": "reproduction",
+   "title": "Reproduce the countermodel (base-modalcollapse-s5)",
+   "accepts": [
+    "disproof"
+   ],
+   "expected": "disproof",
+   "status": "frozen_reproduction",
+   "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+   "theory": "homl-base",
+   "related_nodes": [
+    "task:base-modalcollapse-countermodel",
+    "ex:notes-v3:Notes.TestsHOML:74"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.26806v3",
+    "node": "ex:notes-v3:Notes.TestsHOML:74"
+   },
+   "banned_constants": [
+    "PhilosophyPilot.BaseTests.ModalCollapse_fails_S5",
+    "PhilosophyPilot.BaseTests.ModalCollapse_fails_S4"
+   ],
+   "holdout_nodes": [
+    "^task:base-modalcollapse-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]BaseTests[.]ModalCollapse_fails_S5$",
+    "^decl:pilot:PhilosophyPilot[.]BaseTests[.]ModalCollapse_fails_S4$"
+   ],
+   "reading": "Reproduction only; a disproof is a checked countermodel, not new knowledge."
+  },
+  {
+   "id": "base-ax5-s4",
+   "lean_module": "Targets.BaseAx5S4",
+   "statement": "Targets.BaseAx5S4.statement",
+   "kind": "reproduction",
+   "title": "Reproduce the countermodel (base-ax5-s4)",
+   "accepts": [
+    "disproof"
+   ],
+   "expected": "disproof",
+   "status": "frozen_reproduction",
+   "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+   "theory": "homl-base",
+   "related_nodes": [
+    "task:base-ax5-s4-countermodel",
+    "ex:notes-v3:Notes.TestsHOMLinS4:14"
+   ],
+   "source": {
+    "source_id": "arxiv-2609.26806v3",
+    "node": "ex:notes-v3:Notes.TestsHOMLinS4:14"
+   },
+   "banned_constants": [
+    "PhilosophyPilot.BaseTests.ax5_fails_S4"
+   ],
+   "holdout_nodes": [
+    "^task:base-ax5-s4-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]BaseTests[.]ax5_fails_S4$"
+   ],
+   "reading": "Reproduction only; a disproof is a checked countermodel, not new knowledge."
+  }
+ ]
+}
