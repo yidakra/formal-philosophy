@@ -90,6 +90,27 @@ Develop a research benchmark that tests historical counterargument discovery, lo
 
 Compare conventional text retrieval, structured corpus queries and tool-using research agents under matched budgets. Use held-out sources or debate clusters, independent expert assessment where feasible, and transparent rubrics for relevance, fidelity, validity and originality. Report negative results and distinguish known-result reproduction from genuine research contributions. Do not equate retrieval success with philosophical reasoning ability.
 
+### Philosophy-specific literature and argument search
+
+Develop a PubMed-inspired search infrastructure for philosophy, combining reproducible bibliographic Boolean queries with structured searches over arguments, assumptions, objections, interpretations and formal results. Existing services already provide Boolean literature search; the research opportunity is to make the philosophical content within publications independently searchable.
+
+Investigate [PhilPapers](https://philpapers.org/), [The Philosopher's Index](https://philindex.org/), [PhilArchive](https://philarchive.org/) and [OpenAlex](https://openalex.org/) as potential metadata, discovery and controlled-vocabulary sources. Reuse existing categories, identifiers and APIs where permitted. Verify access conditions, licensing and redistribution rights before ingestion; do not assume subscription access or public search implies permission to redistribute records or full text.
+
+A philosophical counterpart to PubMed's MeSH could combine a controlled vocabulary with an ontology of concepts, positions, arguments, logical commitments, objections, counterexamples and intellectual relationships. Preserve historical meaning, multilingual terminology, competing definitions and interpretation-specific identifiers. Support mappings between existing vocabularies without treating disputed concepts as having a single canonical meaning.
+
+Provide Boolean operators, nested expressions, field filters, citation traversal, and graph queries over explicitly typed relations. Example research queries (illustrative syntax, not an implemented interface):
+
+- `challenges:Functionalism AND year:>2000`
+- `topic:Consciousness AND rejects:Physicalism AND NOT assumes:SubstanceDualism`
+- `challenges:Claim_001 AND evidence:Countermodel AND status:MachineVerified`
+- `philosopher:Deleuze AND relates_to:DynamicalSystems AND relation:ConceptualCorrespondence`
+
+Investigate existing standards such as RDF, SKOS and SPARQL before designing a bespoke query language. Make the semantics of negation explicit: absence of a recorded assumption is not evidence that a theory rejects or does not depend on it. Distinguish documented negative claims, missing annotations and negation over a specified closed search collection. Scope results to particular interpretations and theory versions, and distinguish reviewed semantic relationships from kernel-verified formal evidence.
+
+Expose the search layer through a researcher-facing interface and agent-accessible tools, in coordination with LTS Wiki and the existing MCP interface. Support saved queries, versioned corpus snapshots, source citations, exportable results and transparent indexing criteria so that philosophical literature reviews and counterargument searches can be reproduced.
+
+Evaluate bibliographic Boolean search, conventional text retrieval, controlled-vocabulary expansion, structured argument search and hybrid approaches on held-out literature-review, objection-discovery and novelty-assessment tasks. Measure coverage, precision, citation accuracy, interpretation fidelity and indexing cost. The first milestone should be a small reviewed argument corpus with a reproducible query benchmark, rather than a new comprehensive bibliographic database.
+
 ### Academic publication and attribution
 
 Explore pathways from accepted distributed contributions to conventional academic outputs. Research dossiers could support papers with reproducible formal results, source citations, evidence histories, documented AI participation and transparent attribution of human contributions, including review.
