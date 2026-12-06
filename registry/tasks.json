@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "modal-t-proof",
+      "kind": "proof",
+      "status": "draft_uncompiled",
+      "claim": "On reflexive frames, necessity implies truth at the current world.",
+      "context": "Kripke semantics; frame reflexivity is an explicit hypothesis.",
+      "declaration": "PhilosophyPilot.modalT",
+      "file": "PhilosophyPilot/Modal.lean",
+      "source": "https://plato.stanford.edu/entries/logic-modal/",
+      "expected_credit": "baseline reproduction",
+      "related": ["modal-t-refutation"]
+    },
+    {
+      "id": "modal-t-refutation",
+      "kind": "countermodel",
+      "status": "draft_uncompiled",
+      "claim": "Unrestricted modal T fails on the class of all Kripke frames.",
+      "context": "A one-world frame with empty accessibility; proposition false everywhere.",
+      "declaration": "PhilosophyPilot.unrestrictedTFalse",
+      "file": "PhilosophyPilot/Modal.lean",
+      "source": "https://plato.stanford.edu/entries/logic-modal/",
+      "expected_credit": "baseline reproduction",
+      "related": ["modal-t-proof"]
+    }
+  ],
+  "candidate_research_tracks": [
+    {"id":"godel-countermodels", "source":"https://arxiv.org/abs/2609.26806", "kind":"countermodel", "status":"awaiting_upstream_import", "scope":"Audit and reproduce documented Isabelle countermodels in parameterized Lean contexts."},
+    {"id":"godel-open-statements", "source":"https://arxiv.org/abs/2609.26806", "kind":"proof_or_countermodel", "status":"awaiting_upstream_import", "scope":"Extract exact openproblem targets, check current literature and freeze reviewed statements before assigning agents."},
+    {"id":"godel-dependencies", "source":"https://arxiv.org/abs/2609.26806", "kind":"assumption_analysis", "status":"awaiting_upstream_import", "scope":"Compare sufficient premises and verify candidate necessary premises by countermodel or appropriate independence result."}
+  ]
+}
