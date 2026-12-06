@@ -1,3 +1,5 @@
 import PhilosophyPilot.Modal
 import PhilosophyPilot.HOML
 import PhilosophyPilot.Scott
+import PhilosophyPilot.ScottPoss
+import PhilosophyPilot.BaseTests

@@ -9,3 +9,12 @@ import PhilosophyPilot
 #print axioms PhilosophyPilot.Scott.MC_not_derivable_S4
 #print axioms PhilosophyPilot.Scott.MC_not_derivable_K
 #print axioms PhilosophyPilot.Scott.twoWorld_not_symm
+#print axioms PhilosophyPilot.Scott.S5_axioms_satisfiable
+#print axioms PhilosophyPilot.Scott.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.ScottPoss.T3_of_symm
+#print axioms PhilosophyPilot.ScottPoss.T3_not_derivable_S4
+#print axioms PhilosophyPilot.ScottPoss.MC_not_derivable_S4
+#print axioms PhilosophyPilot.ScottPoss.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.BaseTests.BarcanAct_fails_S5
+#print axioms PhilosophyPilot.BaseTests.ExImActualist_fails_S4
+#print axioms PhilosophyPilot.BaseTests.axB_fails_S4

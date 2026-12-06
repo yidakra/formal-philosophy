@@ -113,6 +113,33 @@ does. This does not show that symmetry is the weakest sufficient condition. The 
 meta-level: a proof there would abstract over the module's postulates to a proof of the
 parameterized implication. That step is not itself checked in Lean.
 
+## Stage 2, second batch: 30 of the 35 refuted statements
+
+The source records 35 statements as refuted by Nitpick. Each is an anonymous `example`
+closed by `sorry`, with no checked witness. 30 of them now have a checked countermodel in Lean:
+
+| upstream module(s) | statements | witness | module |
+|---|---|---|---|
+| ScottVariantHOMLinK, ...inS4 | T3, MC | `Scott.twoWorld` (S4, not symmetric) | `Scott` |
+| ScottVariantHOMLpossInS4 | T3, MC | `Scott.twoWorld`, possibilist axioms | `ScottPoss` |
+| ScottVariantHOML, ScottVariantHOMLposs | UniqueEss2 | `Scott.idWorlds` (two worlds, R the identity: S5) | `Scott`, `ScottPoss` |
+| TestsHOML, TestsHOMLinS4 | BarcanAct, ConvBarcanAct, ExImActualist(1-3), EQBoolExt2, ModalCollapse, EmptyProperty4/5 | `univ2` (two worlds, universal R, varying domains) | `BaseTests` |
+| TestsHOMLinS4 | axB, ax5 | `Scott.twoWorld` | `BaseTests` |
+
+Possibilist Scott is its own theory version (`ScottPoss`), not a flag on the actualist one.
+Every countermodel depends on at most `propext`, and most on no axiom at all. `bridge/` now
+covers seven upstream modules, and further mutants (possibilist for actualist quantifier,
+UniqueEss1 for UniqueEss2) are rejected. `ScottPoss.T3_of_symm`, instantiated, re-derives the
+upstream S5 theorem `T3` (`Bridge.ScottPoss.upstream_T3`); the same holds for the actualist one.
+
+**Notes on the witnesses.** For actualist UniqueEss2 the source's Nitpick model has one world. The
+witness here has two: the two essences differ at a world outside w₀'s cluster. Both kinds of model
+refute the statement; they are not the same model.
+
+**Remaining five:** UniqueEss2 of `GoedelVariantHOML2` (actualist, AndersonQuant, poss),
+`EvilDerivable`, and `ScottVariantHOMLAndersonQuant` (primitive equality). These need the Gödel
+variant-2 and Evil theories formalized as hypothesis bundles first.
+
 ## Registry
 
 `registry/tasks.json` is now schema v2. It adds theory and premise ids, source locations,

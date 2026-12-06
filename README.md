@@ -25,6 +25,8 @@ Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1
 
 - `PhilosophyPilot/HOML.lean`: parameterized embedding of higher-order modal logic. Frame, domains and frame conditions are hypotheses, never postulates.
 - `PhilosophyPilot/Scott.lean`: Scott's variant. `T3` is proved on symmetric frames and refuted over S4 and K by a checked two-world witness.
+- `PhilosophyPilot/ScottPoss.lean`: the possibilist version of Scott's variant, a separate theory version.
+- `PhilosophyPilot/BaseTests.lean`: countermodels for the base-logic tests (Barcan formulas, existential import, B and 5 in S4, ...).
 - `bridge/`: a separate lake package that checks our statements are definitionally the upstream ones. Needs `upstream/`.
 - `provenance/upstream.lock.json`: pinned upstream archives (URL, version, sha256, license status).
 - `scripts/fetch_upstream.py`: downloads and verifies the archives into `upstream/` (gitignored, never committed).
