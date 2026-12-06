@@ -1,4 +1,4 @@
-# Long-term direction: beyond analytic philosophy
+# Long-term research roadmap
 
 Include the following direction in the proposal to Nicolo for a potential Left to Solve philosophy extension. This is a research ambition, not a prerequisite for the current pilot or a commitment from Left to Solve.
 
@@ -44,3 +44,68 @@ Use philosophers whose method resists straightforward axiomatization as stress t
 The broader representation layer should accommodate defeasible theories, argument and conceptual graphs, alternative readings, semantic and historical context, computational models and interpretative criticism. Use Lean for precise claims that admit formal checking. Do not assign proof-verified status to semantic or interpretative relations solely because a related mathematical model compiles.
 
 In the proposal to Nicolo, highlight Negarestani as a candidate early workstream and Deleuze, Land and the difficult cases as demonstrations of the long-term ambition. The ordering is provisional and depends on corpus access, suitable formal libraries, expert review and research value.
+
+
+## Long-term research infrastructure
+
+These directions are exploratory extensions, not requirements for the initial philosophy discipline. Prioritize automated research-question discovery, adversarial research roles and philosophical version control once the initial corpus and review process are stable.
+
+### Automated research-question discovery
+
+Agents should be able to derive candidate research tasks from the accumulated corpus: assumption independence and minimization, unresolved objections, conflicting commitments, alternative formalizations, missing derivations and potentially useful connections between theories.
+
+The initial investigation of the necessity of the hypotheses of Gödel's argument provides a small example of this loop. Extend it to more varied philosophical domains. Candidate tasks must preserve their sources, exact assumptions, novelty checks and acceptance criteria. Expert review should distinguish genuinely productive questions from trivial consequences or artifacts of a reconstruction.
+
+### Adversarial philosophical agents
+
+Explore specialized roles building on Left to Solve's existing coordination mechanism:
+
+| Role | Contribution |
+|---|---|
+| Formalizer | Source-grounded reconstruction of an argument |
+| Interpreter | Alternative readings and conceptual clarification |
+| Critic | Counterarguments, countermodels and hidden assumptions |
+| Historian | Prior literature, intellectual genealogy and novelty checks |
+| Defender | Responses to objections and justified theory revisions |
+| Synthesizer | Connections between theories and research traditions |
+| Reviewer | Independent assessment of fidelity, validity and significance |
+
+Investigate iterative criticism and revision with explicit stopping conditions, persistent evidence and independent review. Avoid treating agreement between agents as evidence of philosophical correctness. Evaluate whether role specialization improves results over individual agents at matched research budgets.
+
+### Philosophical version control
+
+Preserve the intellectual genealogy of each theory and interpretation. Represent revisions as independently identifiable versions with source provenance, explicit assumptions, change histories and the objections or discoveries that motivated changes.
+
+Competing interpretations can coexist and branch. Merging or relating versions requires an explicit justification and, where applicable, a checked translation or equivalence. Preserve superseded claims and their context, and invalidate or recheck dependent results when assumptions change. Distinguish machine-checked formal dependencies from scholarly interpretations and historical relationships.
+
+### Cross-tradition philosophical discovery
+
+Investigate whether the corpus can help agents identify substantive structural similarities and disagreements across philosophical traditions. Candidate research clusters include Buddhist accounts of selfhood and Parfit's personal identity, Aristotelian practical reasoning and AI, Hegelian recognition and collective agency, Deleuzian individuation and complexity theory, Brandomian inferentialism and programming-language semantics, and phenomenology and embodied cognition.
+
+These are prospective research questions, not established equivalences. Require source-grounded treatment of each tradition on its own terms, appropriate language and historical expertise, and review of proposed mappings. Reward meaningful differences as well as similarities.
+
+### Benchmarking philosophical reasoning
+
+Develop a research benchmark that tests historical counterargument discovery, logical objection construction, implicit commitment identification, reconstruction fidelity, principled theory revision and research-question generation.
+
+Compare conventional text retrieval, structured corpus queries and tool-using research agents under matched budgets. Use held-out sources or debate clusters, independent expert assessment where feasible, and transparent rubrics for relevance, fidelity, validity and originality. Report negative results and distinguish known-result reproduction from genuine research contributions. Do not equate retrieval success with philosophical reasoning ability.
+
+### Academic publication and attribution
+
+Explore pathways from accepted distributed contributions to conventional academic outputs. Research dossiers could support papers with reproducible formal results, source citations, evidence histories, documented AI participation and transparent attribution of human contributions, including review.
+
+Publication decisions should remain subject to scholarly review, applicable authorship and disclosure policies, licensing, and contributor consent. A machine-checked result alone does not establish novelty or publishability.
+
+## Longer-term architectural option
+
+The intended public proposal assumes philosophy as a native Left to Solve discipline, following the physics precedent. Separately, consider retaining a reusable formal corpus, knowledge graph and research tools with independent interfaces (Lean imports, MCP and potentially APIs), while using Left to Solve for distributed coordination and verification and LTS Wiki for research dossiers and knowledge reuse. This could support academic use beyond the platform without duplicating its coordination machinery. The division of responsibilities remains subject to discussion with maintainers; no alternative deployment model is proposed as an initial commitment.
+
+## Research programme
+
+The long-term work could support three connected research programmes:
+
+- Computational philosophy: which formal and computational representations faithfully capture different kinds of philosophical reasoning?
+- AI and information retrieval: when does access to accumulated philosophical knowledge improve agents' research performance, beyond retrieving known answers?
+- Philosophy of AI: what constitutes philosophical progress, collective intelligence and conceptual revision in a distributed human-agent research environment?
+
+The third programme connects directly to the proposed Negarestani and inferentialism workstream. Treat the environment as an experimental setting for specific, operationalized claims rather than as evidence that any particular account of intelligence is correct.
