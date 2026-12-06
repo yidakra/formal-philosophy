@@ -1,6 +1,11 @@
 # Formal Philosophy Pilot
 
-A provisional local experiment for Left to Solve's potential philosophy extension. No affiliation, upstream permission, or deployment is implied. Nothing here is a novel result: the modal T examples are textbook, and the Scott `T3` pair reproduces results the upstream sources already report.
+An experimental research infrastructure for source-grounded philosophical formalization, argument analysis and collaborative human-AI research. The initial pilot focuses on computational metaphysics and explores philosophy as a proposed additional discipline within Left to Solve. The project is currently independent, and the integration is a proposal.
+
+- [Project proposal](PROPOSAL.md)
+- [Long-term research roadmap](docs/long-term-roadmap.md)
+
+The pilot includes reproductions of established results and preliminary machine-checked investigations whose novelty and philosophical significance remain unreviewed.
 
 ## Run locally
 
@@ -28,7 +33,7 @@ Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1
 - `PhilosophyPilot/ScottPoss.lean`: the possibilist version of Scott's variant, a separate theory version.
 - `PhilosophyPilot/BaseTests.lean`: countermodels for the base-logic tests (Barcan formulas, existential import, B and 5 in S4, ...).
 - `PhilosophyPilot/ScottAQ.lean`, `GoedelV2.lean`, `Evil.lean`: the mixed-quantifier Scott version, Gödel variant 2 (actualist, mixed, possibilist) and the Evil variant, each with a checked S5 countermodel to `UniqueEss2`.
-- `PhilosophyPilot/GoedelV3Plain.lean`: variant 3′ under `Ax1GenBoxTwo`, a hypothesis bundle over arbitrary frames. It proves `G_ex` and modal collapse in K without a nominal. arXiv:2609.36279v5 states that `G_ex` there is open hybrid-free, and derives the collapse only with a nominal. The proof also shows that every model has a single world (`one_world`). It is a nominal-free route to a known collapse, not a substantive answer. Not yet reviewed.
+- `PhilosophyPilot/GoedelV3Plain.lean`: variant 3′ under `Ax1GenBoxTwo`, a hypothesis bundle over arbitrary frames. It derives `G_ex` and modal collapse in K; the proof passes the companion paper's hybrid audit, but its hybrid-free status requires independent review. arXiv:2609.36279v5 states that `G_ex` there is open hybrid-free, and derives the collapse only with a nominal. The proof also shows that every model has a single world (`one_world`). It is a candidate nominal-free route to a known collapse, with limited philosophical significance. Independent review remains outstanding.
 - `PhilosophyPilot/GoedelV3PlainNecessity.lean`: which hypotheses of `GoedelV3Plain.g_ex` are needed. `Ax2b` is not; the other four are, relative to the rest, by checked countermodels. Not reviewed.
 - `companion/`: checks against the companion paper's Lean package (arXiv:2609.36279v5). It has proofs of its six `openproblem` examples, the upstream-setting copy of the `Ax1GenBoxTwo` result, and a fidelity bridge for `GoedelV3Plain`. Run `scripts/companion_check.sh`; it needs the local upstream copy.
 - `bridge/`: a separate lake package that checks our statements are definitionally the upstream ones. Needs `upstream/`.
@@ -52,4 +57,4 @@ Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1
 - Formal Papers and PaperLib: https://github.com/google-deepmind/formal-papers
 - Left to Solve: https://github.com/lefttosolve2/open-math-agents and https://lefttosolve.com/physics/verify
 
-Read AGENTS.md for the staged plan. Do not publish, submit upstream PRs, or claim a result is novel without explicit review.
+See [AGENTS.md](AGENTS.md) for contributor and verification guidance. Claims of novelty and upstream research submissions require appropriate scholarly review.

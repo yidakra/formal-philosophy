@@ -27,8 +27,8 @@ that escape the target directory. Nothing under `upstream/` is committed. The co
 `index/*.json` files hold declaration names, kinds, line numbers, axiom sets and statement
 hashes, but no upstream text.
 
-**Owner decision needed:** whether arXiv's CC BY 4.0 grant is meant to cover the ancillary Lean
-and Python code. Until that is clarified the code stays local, as AGENTS.md requires.
+**Licensing question:** whether arXiv's CC BY 4.0 grant covers the ancillary Lean and Python
+code remains unresolved. Until redistribution permissions are clarified, these sources are fetched locally.
 
 ## Upstream build, as shipped
 

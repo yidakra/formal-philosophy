@@ -1,6 +1,8 @@
-# Implementation handoff
+# Contributor and research guidelines
 
-Goal: prove that a source-grounded, versioned collection of philosophical theories can support distributed proof, countermodel, assumption-analysis and objection discovery tasks. Prioritize a small verified corpus over UI or bulk ingestion. No public mutations without owner approval.
+The project investigates how a source-grounded, versioned collection of philosophical theories can support distributed proof, countermodel, assumption analysis and objection discovery tasks. Prioritize a verified corpus before expanding the interface or ingesting literature at scale. External submissions and publication of research claims require maintainer authorization and appropriate review.
+
+The stages below describe the original pilot methodology and provide guidance for future corpus extensions. See [the Stage 3 report](reports/stage3-knowledge-graph.md) for the pilot results and [the roadmap](docs/long-term-roadmap.md) for future research directions.
 
 ## Stage 1: baseline
 - Run the local commands in README. Fix compilation issues if any. Record exact versions and proof axiom reports. Require no sorry or nonstandard global axioms for accepted named results.
@@ -17,6 +19,6 @@ Goal: prove that a source-grounded, versioned collection of philosophical theori
 - Use a JSON registry initially. Expand to typed nodes for sources/passages, concepts, theory versions, formal claims, proofs, countermodels and informal objections. Separate machine-derived proof dependencies from reviewed semantic relations such as challenges/revises. Preserve alternative interpretations.
 - Generate a self-contained agent brief for each frozen target, including current literature/status, source links, exact context, related arguments, acceptance contract and prior attempts. Prevent a solver from modifying the target or introducing axioms. Use sandboxed CI and separate source-fidelity/novelty review.
 - Construct a small retrieval benchmark: hold out known objections/countermodels, compare identical agents with no retrieval, text retrieval and graph-assisted retrieval (matched budget and access to source corpus). Measure relevant objection recall, citation accuracy, validated countermodels and logical errors; use blind review for informal claims.
-- Only then propose a Left to Solve integration. Reuse its physics-style verification contracts and coordination workflow. Do not label philosophical questions solved merely because a conditional formal statement is proved.
+- Assess compatibility with Left to Solve's physics-style verification contracts and coordination workflow. Do not label philosophical questions solved merely because a conditional formal statement is proved.
 
 Deliverable: reproducible build, verified result/countermodel pair, source-linked index, 5-10 frozen candidate tasks and a short experimental report. A graph DB and generic philosophy DSL are deferred until a real need emerges.

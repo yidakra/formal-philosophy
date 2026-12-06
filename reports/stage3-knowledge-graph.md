@@ -1,8 +1,6 @@
 # Stage 3: knowledge graph, retrieval benchmark and first research loop
 
-Status: local experiment, not reviewed. Nothing was published or submitted. Scores come from one
-solver model and a judge of the same family, on small item sets. Read them as a pilot, not as an
-evaluation.
+Status: preliminary local experiment, pending independent review. The results have not been submitted for academic publication. Scores come from one solver model and a judge of the same family, on small item sets, and should be interpreted as exploratory evidence.
 
 ## Summary
 

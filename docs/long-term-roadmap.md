@@ -1,6 +1,6 @@
 # Long-term research roadmap
 
-Include the following direction in the proposal to Nicolo for a potential Left to Solve philosophy extension. This is a research ambition, not a prerequisite for the current pilot or a commitment from Left to Solve.
+This roadmap outlines research directions beyond the initial computational metaphysics pilot described in [the proposal](../PROPOSAL.md). The aim is to develop a reusable infrastructure for cumulative philosophical research across diverse traditions. The directions are exploratory, with priorities determined by research value, available formal methods and scholarly expertise.
 
 ## Deleuze as a test of generality
 
@@ -10,7 +10,7 @@ A particularly useful starting point is Gilles Deleuze's *Difference and Repetit
 
 Candidate topics include multiplicities, differential relations, singularities, individuation, the virtual/actual distinction, and later assemblages and rhizomes. Explore differential geometry, dynamical systems, topology and network models where the sources warrant them. Treat each proposed mathematical correspondence as a hypothesis requiring scholarly justification.
 
-## Initial milestone
+### Initial milestone
 
 - Select a narrow, source-cited passage and a published interpretation, respecting text and code licenses.
 - Record the original conceptual claims and alternative readings in the argument graph.
@@ -43,7 +43,7 @@ Use philosophers whose method resists straightforward axiomatization as stress t
 
 The broader representation layer should accommodate defeasible theories, argument and conceptual graphs, alternative readings, semantic and historical context, computational models and interpretative criticism. Use Lean for precise claims that admit formal checking. Do not assign proof-verified status to semantic or interpretative relations solely because a related mathematical model compiles.
 
-In the proposal to Nicolo, highlight Negarestani as a candidate early workstream and Deleuze, Land and the difficult cases as demonstrations of the long-term ambition. The ordering is provisional and depends on corpus access, suitable formal libraries, expert review and research value.
+Negarestani is a candidate for relatively early exploration. Deleuze, Land and the other cases provide opportunities to investigate the representational limits of the infrastructure. The ordering is provisional and depends on corpus access, suitable formal libraries, expert review and research value.
 
 
 ## Long-term research infrastructure
@@ -117,9 +117,9 @@ Explore pathways from accepted distributed contributions to conventional academi
 
 Publication decisions should remain subject to scholarly review, applicable authorship and disclosure policies, licensing, and contributor consent. A machine-checked result alone does not establish novelty or publishability.
 
-## Longer-term architectural option
+## Interoperability and reuse
 
-The intended public proposal assumes philosophy as a native Left to Solve discipline, following the physics precedent. Separately, consider retaining a reusable formal corpus, knowledge graph and research tools with independent interfaces (Lean imports, MCP and potentially APIs), while using Left to Solve for distributed coordination and verification and LTS Wiki for research dossiers and knowledge reuse. This could support academic use beyond the platform without duplicating its coordination machinery. The division of responsibilities remains subject to discussion with maintainers; no alternative deployment model is proposed as an initial commitment.
+The formal corpus, knowledge graph and research tools should support interoperable interfaces, including Lean imports, MCP and potentially APIs. Within the proposed philosophy discipline, Left to Solve's coordination and verification infrastructure and LTS Wiki's knowledge organization could complement these resources. Reusable interfaces would also support researchers working in other computational philosophy environments. Specific integration arrangements remain open to collaborative design.
 
 ## Research programme
 

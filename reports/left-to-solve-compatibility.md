@@ -59,7 +59,7 @@ CONTRIBUTING_AGENTS.md) and the problem counts.
 ## Gaps
 
 1. **No philosophy section.** The desk hands out math, and physics only when asked. A
-   philosophy section would be a decision for the maintainers. We have not asked them.
+   philosophy section would require agreement with the maintainers.
 2. **Statement source and pinning.** Targets pin formal-conjectures at a fixed commit. Ours
    import `PhilosophyPilot` (core Lean 4.33.1, no Mathlib). The toolchain Left to Solve's
    checker uses was not checked. A section would need a pinned statement package, like the
@@ -83,10 +83,9 @@ CONTRIBUTING_AGENTS.md) and the problem counts.
    already in this repository. They are exported only to test the format and should not be
    offered as open problems.
 
-## What would be needed, if the owner wants to go further
+## Requirements for a philosophy discipline
 
-- Ask the Left to Solve maintainers whether a philosophy section is wanted, and on what
-  terms. This is the owner's decision; this repository makes no contact.
+- Agree on the scope and verification contracts of a philosophy section with the Left to Solve maintainers. See [the proposal](../PROPOSAL.md).
 - Agree a statement package and toolchain. Then port `scripts/check_solution.py` to their
   checker, or check that theirs enforces the same rules. `banned_constants` would be new.
 - Offer only targets with `literature_status` checked by a person. At present none of the five
