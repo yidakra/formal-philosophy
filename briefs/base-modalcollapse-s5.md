@@ -78,4 +78,5 @@ end Targets.BaseModalCollapseS5
 - Check locally: `python3 scripts/check_solution.py base-modalcollapse-s5 ANSWER.lean`.
 - A checked answer is evidence for a formal statement under the stated hypotheses only. It does
   not settle a philosophical question, and nothing is new until a literature check and a human
-  review say so. Do not publish or submit it.
+  review establish its novelty. These demonstration tasks are not live Left to Solve submissions.
+  Research claims and external submissions require appropriate scholarly and maintainer review.

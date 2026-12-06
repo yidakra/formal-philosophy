@@ -95,4 +95,5 @@ end Targets.V3PlainGexWithoutAx2b
 - Check locally: `python3 scripts/check_solution.py v3plain-gex-without-ax2b ANSWER.lean`.
 - A checked answer is evidence for a formal statement under the stated hypotheses only. It does
   not settle a philosophical question, and nothing is new until a literature check and a human
-  review say so. Do not publish or submit it.
+  review establish its novelty. These demonstration tasks are not live Left to Solve submissions.
+  Research claims and external submissions require appropriate scholarly and maintainer review.
