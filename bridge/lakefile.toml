@@ -1,0 +1,21 @@
+# Source-fidelity checks: our parameterized statements against the upstream Lean port.
+# Requires the upstream package, unpacked by `python3 scripts/fetch_upstream.py`.
+# Nothing here is a result: these files import upstream postulates on purpose, to show that
+# our definitions, instantiated at the upstream constants, are the upstream statements.
+name = "bridge"
+defaultTargets = ["Bridge"]
+
+[[require]]
+name = "philosophy-pilot"
+path = ".."
+
+[[require]]
+name = "notes_on_goedels_ontological_argument"
+path = "../upstream/arxiv-2609.26806v3/anc"
+
+[[lean_lib]]
+name = "Bridge"
+globs = ["Bridge.+"]
+
+[leanOptions]
+autoImplicit = false
