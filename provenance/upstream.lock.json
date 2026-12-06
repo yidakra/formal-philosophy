@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "note": "Pinned upstream inputs. Archives are fetched by scripts/fetch_upstream.py into upstream/ (gitignored) and are never committed here. Re-check 'latest_version_checked' before relying on a source.",
+  "sources": [
+    {
+      "id": "arxiv-2609.26806v3",
+      "title": "Gödel's and Scott's Variants of the Ontological Argument in Lean 4 and TPTP THF",
+      "authors": ["Christoph Benzmüller"],
+      "abstract_url": "https://arxiv.org/abs/2609.26806v3",
+      "archive_url": "https://arxiv.org/src/2609.26806v3",
+      "archive_name": "arXiv-2609.26806v3.tar.gz",
+      "sha256": "27bbcd73582c190a0831c74de9710a6ab3a1e295d07050661c5e7cdf950c2a86",
+      "size_bytes": 637351,
+      "version": "v3",
+      "version_date": "2026-10-01",
+      "latest_version_checked": {"date": "2026-12-06", "latest": "v3"},
+      "contents": "LaTeX source plus anc/: Lean 4 lake package 'notes_on_goedels_ontological_argument' (library Notes, 30 modules), palomar/ probes, tools/, thf/, smt/",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "license": {
+        "declared": "CC BY 4.0 (arXiv submission license shown on the abstract page)",
+        "ancillary_code": "No separate license file in anc/. Whether CC BY 4.0 is intended to cover the Lean/Python code is not stated.",
+        "redistribution_decision": "local_only_pending_clarification"
+      },
+      "extract_to": "upstream/arxiv-2609.26806v3"
+    },
+    {
+      "id": "arxiv-2609.36279v5",
+      "title": "Proofs Without Nominals: Gödel's Ontological Argument, its Shallow Embedding, and the Open Questions of the Monatshefte Notes",
+      "authors": ["Christoph Benzmüller"],
+      "abstract_url": "https://arxiv.org/abs/2609.36279v5",
+      "archive_url": "https://arxiv.org/src/2609.36279v5",
+      "archive_name": "arXiv-2609.36279v5.tar.gz",
+      "sha256": "5a552bb68ce73403bb407c341705bcc6053c2f3199b63051823701de16a1c6b3",
+      "version": "v5",
+      "version_date": "2026-11-01",
+      "latest_version_checked": {"date": "2026-12-06", "latest": "v5"},
+      "contents": "Companion article settling the open questions of the Notes. anc/OpenQuestions/lean is a lake package (Lean 4.33.1); Isabelle sessions; hybrid-witness audit.",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "license": {
+        "declared": "CC BY 4.0 (arXiv submission license shown on the abstract page)",
+        "ancillary_code": "No separate license file in anc/.",
+        "redistribution_decision": "local_only_pending_clarification"
+      },
+      "extract_to": "upstream/arxiv-2609.36279v5"
+    },
+    {
+      "id": "afp-Notes_On_Goedels_Ontological_Argument-2026-02-06",
+      "title": "Notes on Gödel's and Scott's Variants of the Ontological Argument (AFP entry)",
+      "authors": ["Christoph Benzmüller", "Dana Scott"],
+      "abstract_url": "https://www.isa-afp.org/entries/Notes_On_Goedels_Ontological_Argument.html",
+      "archive_url": "https://www.isa-afp.org/release/afp-Notes_On_Goedels_Ontological_Argument-2026-02-06.tar.gz",
+      "archive_name": "afp-Notes_On_Goedels_Ontological_Argument-2026-02-06.tar.gz",
+      "sha256": "ca835ed35e57fed12639e3f3d819d3f43bfa5af661640d2472c7facbd94a0b39",
+      "version": "2026-02-06 (accompanies Isabelle2025-2)",
+      "version_date": "2026-02-06",
+      "latest_version_checked": {"date": "2026-12-06", "latest": "2026-02-06 (the release the Lean port was compared against; sha256 matches anc/tools/afp-sources.sha256)"},
+      "contents": "Isabelle/HOL theories (30 .thy) of Benzmüller and Scott, Monatshefte für Mathematik 208 (2025) 569-611",
+      "license": {
+        "declared": "BSD License (AFP entry page, https://isa-afp.org/LICENSE)",
+        "redistribution_decision": "permitted_with_attribution_but_kept_local_for_consistency"
+      },
+      "extract_to": "upstream/afp-2026-02-06"
+    }
+  ]
+}
