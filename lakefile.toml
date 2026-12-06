@@ -4,3 +4,6 @@ defaultTargets = ["PhilosophyPilot"]
 
 [[lean_lib]]
 name = "PhilosophyPilot"
+
+[leanOptions]
+autoImplicit = false

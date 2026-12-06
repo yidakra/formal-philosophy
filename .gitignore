@@ -1,2 +1,6 @@
 # cache and other artifacts produced by Lean's Lake build tool
 .lake/
+
+# upstream archives and unpacked sources: local only (see provenance/upstream.lock.json)
+upstream/
+__pycache__/

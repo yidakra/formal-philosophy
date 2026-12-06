@@ -1,24 +1,45 @@
 # Formal Philosophy Pilot
 
-A provisional local experiment for Left to Solve's potential philosophy extension. No affiliation, upstream permission, or deployment is implied. The two example targets are textbook modal logic, not original research. The Lean files are drafts pending compilation.
+A provisional local experiment for Left to Solve's potential philosophy extension. No affiliation, upstream permission, or deployment is implied. Nothing here is a novel result: the modal T examples are textbook, and the Scott `T3` pair reproduces results the upstream sources already report.
 
 ## Run locally
 
-Requires elan and Python 3.9+ (3.10+ recommended). The toolchain is provisionally pinned to the version reported by the September Lean paper; verify the exact version against the upstream ancillary archive before importing.
+Requires elan and Python 3.9+ (standard library only). The toolchain is pinned to Lean 4.33.1, the version both upstream packages use.
 
 ```sh
 lake build
-python3 scripts/check_registry.py
+lake env lean Audit.lean                  # axiom dependencies of the accepted results
+python3 scripts/check_registry.py --lean  # registry structure + #print axioms per result
 python3 -m unittest discover -s tests
 ```
 
-Then run `lake env lean Audit.lean` to inspect axiom dependencies. A production checker must also freeze reviewed statement types, reject `sorryAx` and undeclared axioms, lint executable metaprogramming, and isolate incompatible theories. This local scaffold does not implement that checker.
+Full baseline (fetch and verify upstream, build it as shipped, index it, check source fidelity):
 
-## Sources and next actions
+```sh
+./scripts/reproduce.sh
+```
 
-- Benzmuller: https://arxiv.org/abs/2609.26806 (retrieve latest version and ancillary files; verify exact license before redistribution; preserve provenance and checksum).
-- Original Isabelle dataset: https://www.isa-afp.org/entries/Notes_On_Goedels_Ontological_Argument.html (verify release/license; record version).
-- Formal Papers and PaperLib: https://github.com/google-deepmind/formal-papers (borrow per-work packages, metadata, pinned versions, discrepancy records and dependency audit; avoid importing unrelated math infrastructure).
-- Left to Solve: https://github.com/lefttosolve2/open-math-agents and https://lefttosolve.com/physics/verify (adapt verification contracts, agent briefs, target freezing, and review/attribution).
+Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1-baseline.md).
 
-Read AGENTS.md for the staged implementation plan. Do not publish, submit upstream PRs, or claim a result is novel without explicit review. No upstream source files are bundled here.
+## Layout
+
+- `PhilosophyPilot/HOML.lean`: parameterized embedding of higher-order modal logic. Frame, domains and frame conditions are hypotheses, never postulates.
+- `PhilosophyPilot/Scott.lean`: Scott's variant. `T3` is proved on symmetric frames and refuted over S4 and K by a checked two-world witness.
+- `bridge/`: a separate lake package that checks our statements are definitionally the upstream ones. Needs `upstream/`.
+- `provenance/upstream.lock.json`: pinned upstream archives (URL, version, sha256, license status).
+- `scripts/fetch_upstream.py`: downloads and verifies the archives into `upstream/` (gitignored, never committed).
+- `scripts/lint_lean.py`: flags build-time code execution, `sorry`/kernel bypasses, postulates and custom syntax.
+- `tools/DeclIndex.lean`, `scripts/index_upstream.py`: declaration index with `collectAxioms` closures. `index/*.json` holds the redistributable view: names, axiom sets, hashes, no upstream text.
+- `registry/tasks.json`: results (schema v2) and unfrozen candidate targets.
+
+`scripts/check_registry.py --lean` rejects `sorryAx` and nonstandard axioms for machine-checked results. Still missing from a production checker: freezing reviewed statement types against solver edits, sandboxed builds, and the hybrid-witness audit the companion paper uses.
+
+## Sources
+
+- Benzmüller, arXiv:2609.26806 v3 (Lean 4 port of the Notes): https://arxiv.org/abs/2609.26806. The ancillary code has no separate license; it is kept local pending clarification.
+- Benzmüller, arXiv:2609.36279 v5 (companion; settles the Notes' ten open statements): https://arxiv.org/abs/2609.36279
+- Original Isabelle dataset (BSD): https://www.isa-afp.org/entries/Notes_On_Goedels_Ontological_Argument.html, release 2026-02-06.
+- Formal Papers and PaperLib: https://github.com/google-deepmind/formal-papers
+- Left to Solve: https://github.com/lefttosolve2/open-math-agents and https://lefttosolve.com/physics/verify
+
+Read AGENTS.md for the staged plan. Do not publish, submit upstream PRs, or claim a result is novel without explicit review.
