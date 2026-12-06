@@ -1,0 +1,117 @@
+{
+ "note": "Held-out test items, written from passages of the two papers that no curated argument cites and no earlier item uses, after graph2 was frozen and before any retriever was run on them. Key points paraphrase the papers. Used once, to test the retrievers revised on bench/items.json.",
+ "items": [
+  {
+   "id": "H1",
+   "category": "theory_comparison",
+   "question": "arXiv:2609.36279v5 considers two neighbouring readings of the conjunction axiom: Ax1GenOne (at least one conjunct) and Ax1GenR (rigid sets of properties). What does each reading restrict, and do the trivialising consequences (G_ex and modal collapse in K) still follow under each?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.36279v5:main.tex:1328-1350", "arxiv-2609.36279v5:main.tex:1375-1413"],
+   "key_points": [
+    "Ax1GenOne excludes only the empty set of conjuncts (a restriction on cardinality).",
+    "Under Ax1GenOne the collapse survives: G_ex follows (G_ex_One), with no proviso.",
+    "Ax1GenR attacks the world-dependence instead: the set of properties is rigid, of type (e->sigma)->o rather than world-dependent.",
+    "Under Ax1GenR (with L added) G_ex and MC in K, and Th3 in S4, have countermodels.",
+    "L does follow under Ax1GenR in K, but with positivity rigidified at the world of evaluation (a satisfaction operator), so the reading relocates the hybrid question rather than escaping it."
+   ],
+   "errors": ["Claims that Ax1GenOne blocks the collapse.", "Claims that Ax1GenR still yields G_ex in K."]
+  },
+  {
+   "id": "H2",
+   "category": "theory_comparison",
+   "question": "How does the reading Ax1GenBox (members positive at every successor) behave in Gödel's variant 2 compared with variant 3, according to arXiv:2609.36279v5? Does it meet the requirement that the conjunction axiom with Ax2a alone not yield Th4?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.36279v5:main.tex:1351-1374"],
+   "key_points": [
+    "In variant 2, L, Th4 and Th5/MC in KB follow as in the Notes.",
+    "In variant 2, G_ex and MC in K and Th3, Th5 in S4 have two-world countermodels.",
+    "It fails requirement (ii): the added premiss Box PosProps {G} is Box P G, which L supplies, so Th4 follows from Ax1GenBox and Ax2a alone.",
+    "In variant 3 the axiom is idle: the base axioms force one world, where Ax1GenBox gives Ax1Gen back (with the nominals of OneWorld)."
+   ],
+   "errors": ["Claims that Ax1GenBox satisfies requirement (ii)."]
+  },
+  {
+   "id": "H3",
+   "category": "assumption_analysis",
+   "question": "In the mixed-quantifier setting of Gödel's variant 2, the Notes (Footnote 25) say Th4 requires symmetry. What does arXiv:2609.36279v5 establish about the assumptions Th4 needs there, and how?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.36279v5:main.tex:1735-1780"],
+   "key_points": [
+    "Th4 holds in K there: from Ax1Gen, Ax2a, Ax2b, Ax3 and Ax4 with no frame condition (Th4_K); neither symmetry nor reflexivity is needed.",
+    "A first proof used a nominal and was flagged by the detector; a simpler hybrid-free proof was then found.",
+    "The proof obtains a possibilist God-like being at the world itself, gives it necessary existence (Ax3, Th1), and Th2 places actual God-like beings at every successor.",
+    "A successor exists because at a dead end Ax1Gen makes every property positive, against Ax2a."
+   ],
+   "errors": ["Claims that symmetry (B) is needed for Th4 in this setting."]
+  },
+  {
+   "id": "H4",
+   "category": "assumption_analysis",
+   "question": "arXiv:2609.26806v3 reports, via #print axioms, which frame conditions the Notes' principal theorems consume. What does it find for Scott's T3 and modal collapse and for Th1, Th4 and Monotheism, and how should these figures be read?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.26806v3:main.tex:513-600"],
+   "key_points": [
+    "T3, Th5 and modal collapse consume symmetry alone: they go through in KB, without reflexivity or transitivity.",
+    "Th1, T1, T2 and Monotheism consume no frame condition and hold in K; Th4 of the repaired variants (actualist, possibilist) also holds in K from Ax1Gen and Ax2a.",
+    "The figures are upper bounds: the dependencies of one particular proof, not what the theorem requires.",
+    "Showing a frame condition necessary needs a countermodel; the port cannot check one because its signature constants are axioms (a design decision); the palomar directory shows the parameterized alternative."
+   ],
+   "errors": ["Reads the #print axioms output as showing that a frame condition is necessary."]
+  },
+  {
+   "id": "H5",
+   "category": "assumption_analysis",
+   "question": "Which frame conditions and non-emptiness assumptions does the derivation of the inconsistency of Gödel's 1970 axioms consume, according to arXiv:2609.26806v3, and how does the argument avoid needing a frame condition?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.26806v3:main.tex:595-608"],
+   "key_points": [
+    "It consumes no frame condition: it holds in base logic K.",
+    "It argues by cases on a dead-end world: at a dead end the premise of Ax4 is vacuous, every property is positive, against Ax2a.",
+    "Without dead ends seriality is forced, and lambda x. Box bottom is then the empty property, positive by Ax3 and Ax4 but not positive by Ax2a and Ax4.",
+    "It consumes iNonempty (at least one world) but not eNonempty (nonempty individuals)."
+   ],
+   "errors": ["Claims the inconsistency needs S5 or some frame condition.", "Claims it needs a nonempty type of individuals."]
+  },
+  {
+   "id": "H6",
+   "category": "counterargument_informal",
+   "question": "A critic says Ax1Gen, the generalized conjunction axiom, is much stronger than Gödel's binary Ax1. What extra strength does arXiv:2609.36279v5 identify in Ax1Gen?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.36279v5:main.tex:1793-1824"],
+   "key_points": [
+    "Its degenerate instances (the empty set and {G}) do not follow from Ax1 and, with Ax2a, already give the possible existence of a God-like being without Ax4.",
+    "It acts as an extensionality principle for positivity: its empty instance counts, and positivity does not distinguish necessarily coextensive properties.",
+    "Because the set of properties may be world-dependent, it can transport a fact about the current world into the positivity of a property (the G_ex derivation).",
+    "That derivation needs neither symmetry nor reflexivity: nothing is transported across the accessibility relation."
+   ],
+   "errors": []
+  },
+  {
+   "id": "H7",
+   "category": "counterargument_informal",
+   "question": "The Notes ask whether S4 can replace KB for their results. How does arXiv:2609.36279v5 answer this question?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.36279v5:main.tex:2166-2178"],
+   "key_points": [
+    "S4 and KB are incomparable (S4 adds reflexivity and transitivity, KB symmetry).",
+    "In the variants with Ax1Gen the question dissolves: the results do not depend on the frame, which the axioms trivialise; under Ax1GenTwo the answers are frame-free too.",
+    "S4 becomes a real question only where the world-dependence of the property set is attacked (Ax1GenBox, Ax1GenR, or these with the two-conjunct restriction), and there the answer is a countermodel, as the Notes expected."
+   ],
+   "errors": ["Claims S4 suffices for the Notes' results in the restricted readings."]
+  },
+  {
+   "id": "H8",
+   "category": "counterargument_informal",
+   "question": "The automated provers the Notes ran did not find the derivation of G_ex from Ax1Gen. What does arXiv:2609.36279v5 say is unusual about the witness that derivation uses, and what does it not claim?",
+   "gold_provenance": "paper_text",
+   "gold_refs": ["arxiv-2609.36279v5:main.tex:1825-1842"],
+   "key_points": [
+    "The witness set is a comprehension instance at the type of sets of properties, a third-order instantiation: world-dependent, with a box and, through G, a quantifier over properties.",
+    "In the dataset nearly every instantiation is a constant, a complement, or the universal or empty property, so this one is exceptional.",
+    "It was found by hand after the provers had stopped.",
+    "It does not claim the result needs such an instance: whether a lower-order or quantifier-free witness would do is left unsettled."
+   ],
+   "errors": ["Claims the paper proves that a third-order witness is necessary."]
+  }
+ ]
+}

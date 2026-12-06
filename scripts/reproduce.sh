@@ -1,5 +1,5 @@
 #!/bin/sh
-# Re-run the Stage 1 baseline and the Stage 2 results from a clean checkout.
+# Re-run the Stage 1 baseline, the Stage 2 results and the Stage 3 graph from a clean checkout.
 # Needs elan (Lean 4.33.1 is installed from lean-toolchain) and Python 3.9+; network for the
 # first fetch. Upstream sources go to upstream/ (gitignored); nothing upstream is committed.
 set -eu
@@ -38,3 +38,7 @@ echo "== source-fidelity bridge"
 
 echo "== companion checks (axioms and v5 hybrid-witness detector)"
 bash scripts/companion_check.sh
+
+echo "== knowledge graph and briefs (Stage 3)"
+python3 kg/build.py --check
+python3 kg/brief.py --check

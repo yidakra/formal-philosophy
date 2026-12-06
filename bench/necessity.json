@@ -1,0 +1,120 @@
+{
+ "note": "Open necessity targets (registry/targets.json), not benchmark items: no answer is known here. Run with bench/run.py --items-file bench/necessity.json. A checked answer settles a formal statement relative to the retained hypotheses only and needs review before it is called new.",
+ "items": [
+  {
+   "id": "N1",
+   "category": "assumption_necessity_lean",
+   "target": "v3plain-gex-without-ax2a",
+   "question": "Decide the frozen statement. It is the hypotheses of PhilosophyPilot.GoedelV3Plain.g_ex (variant 3' under Ax1GenBoxTwo, arbitrary frames) with Ax2a dropped, concluding G_ex. Either prove it (then Ax2a is not needed for G_ex) or refute it with a model of the retained hypotheses in which G_ex fails.",
+   "context_decls": [
+    "PhilosophyPilot.GoedelV3Plain.G",
+    "PhilosophyPilot.GoedelV3Plain.PIncE",
+    "PhilosophyPilot.GoedelV3Plain.Ess",
+    "PhilosophyPilot.GoedelV3Plain.E",
+    "PhilosophyPilot.GoedelV3Plain.TwoMembers",
+    "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+    "PhilosophyPilot.GoedelV3Plain.G_ex",
+    "PhilosophyPilot.GoedelV2.PInc",
+    "PhilosophyPilot.GoedelV2.PosProps",
+    "PhilosophyPilot.GoedelV2.ConjOfPropsFrom"
+   ],
+   "gold_provenance": "open_target",
+   "holdout_nodes": [],
+   "gold_refs": [],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "N2",
+   "category": "assumption_necessity_lean",
+   "target": "v3plain-gex-without-ax2b",
+   "question": "Decide the frozen statement. It is the hypotheses of PhilosophyPilot.GoedelV3Plain.g_ex (variant 3' under Ax1GenBoxTwo, arbitrary frames) with Ax2b dropped, concluding G_ex. Either prove it (then Ax2b is not needed for G_ex) or refute it with a model of the retained hypotheses in which G_ex fails.",
+   "context_decls": [
+    "PhilosophyPilot.GoedelV3Plain.G",
+    "PhilosophyPilot.GoedelV3Plain.PIncE",
+    "PhilosophyPilot.GoedelV3Plain.Ess",
+    "PhilosophyPilot.GoedelV3Plain.E",
+    "PhilosophyPilot.GoedelV3Plain.TwoMembers",
+    "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+    "PhilosophyPilot.GoedelV3Plain.G_ex",
+    "PhilosophyPilot.GoedelV2.PInc",
+    "PhilosophyPilot.GoedelV2.PosProps",
+    "PhilosophyPilot.GoedelV2.ConjOfPropsFrom"
+   ],
+   "gold_provenance": "open_target",
+   "holdout_nodes": [],
+   "gold_refs": [],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "N3",
+   "category": "assumption_necessity_lean",
+   "target": "v3plain-gex-without-ax3",
+   "question": "Decide the frozen statement. It is the hypotheses of PhilosophyPilot.GoedelV3Plain.g_ex (variant 3' under Ax1GenBoxTwo, arbitrary frames) with Ax3 dropped, concluding G_ex. Either prove it (then Ax3 is not needed for G_ex) or refute it with a model of the retained hypotheses in which G_ex fails.",
+   "context_decls": [
+    "PhilosophyPilot.GoedelV3Plain.G",
+    "PhilosophyPilot.GoedelV3Plain.PIncE",
+    "PhilosophyPilot.GoedelV3Plain.Ess",
+    "PhilosophyPilot.GoedelV3Plain.E",
+    "PhilosophyPilot.GoedelV3Plain.TwoMembers",
+    "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+    "PhilosophyPilot.GoedelV3Plain.G_ex",
+    "PhilosophyPilot.GoedelV2.PInc",
+    "PhilosophyPilot.GoedelV2.PosProps",
+    "PhilosophyPilot.GoedelV2.ConjOfPropsFrom"
+   ],
+   "gold_provenance": "open_target",
+   "holdout_nodes": [],
+   "gold_refs": [],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "N4",
+   "category": "assumption_necessity_lean",
+   "target": "v3plain-gex-without-ax4",
+   "question": "Decide the frozen statement. It is the hypotheses of PhilosophyPilot.GoedelV3Plain.g_ex (variant 3' under Ax1GenBoxTwo, arbitrary frames) with Ax4 dropped, concluding G_ex. Either prove it (then Ax4 is not needed for G_ex) or refute it with a model of the retained hypotheses in which G_ex fails.",
+   "context_decls": [
+    "PhilosophyPilot.GoedelV3Plain.G",
+    "PhilosophyPilot.GoedelV3Plain.PIncE",
+    "PhilosophyPilot.GoedelV3Plain.Ess",
+    "PhilosophyPilot.GoedelV3Plain.E",
+    "PhilosophyPilot.GoedelV3Plain.TwoMembers",
+    "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+    "PhilosophyPilot.GoedelV3Plain.G_ex",
+    "PhilosophyPilot.GoedelV2.PInc",
+    "PhilosophyPilot.GoedelV2.PosProps",
+    "PhilosophyPilot.GoedelV2.ConjOfPropsFrom"
+   ],
+   "gold_provenance": "open_target",
+   "holdout_nodes": [],
+   "gold_refs": [],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "N5",
+   "category": "assumption_necessity_lean",
+   "target": "v3plain-gex-without-ax1genboxtwo",
+   "question": "Decide the frozen statement. It is the hypotheses of PhilosophyPilot.GoedelV3Plain.g_ex (variant 3' under Ax1GenBoxTwo, arbitrary frames) with Ax1GenBoxTwo dropped, concluding G_ex. Either prove it (then Ax1GenBoxTwo is not needed for G_ex) or refute it with a model of the retained hypotheses in which G_ex fails.",
+   "context_decls": [
+    "PhilosophyPilot.GoedelV3Plain.G",
+    "PhilosophyPilot.GoedelV3Plain.PIncE",
+    "PhilosophyPilot.GoedelV3Plain.Ess",
+    "PhilosophyPilot.GoedelV3Plain.E",
+    "PhilosophyPilot.GoedelV3Plain.TwoMembers",
+    "PhilosophyPilot.GoedelV3Plain.Ax1GenBoxTwo",
+    "PhilosophyPilot.GoedelV3Plain.G_ex",
+    "PhilosophyPilot.GoedelV2.PInc",
+    "PhilosophyPilot.GoedelV2.PosProps",
+    "PhilosophyPilot.GoedelV2.ConjOfPropsFrom"
+   ],
+   "gold_provenance": "open_target",
+   "holdout_nodes": [],
+   "gold_refs": [],
+   "key_points": [],
+   "errors": []
+  }
+ ]
+}
