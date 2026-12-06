@@ -1,0 +1,204 @@
+{
+ "schema_version": 1,
+ "note": "Hand-curated interpretative layer of the knowledge graph. Every entry is unreviewed unless review_status says otherwise. Summaries are our own words; citations give a source, file and line range only. kg/build.py checks each cited range against the local upstream copy and records its SHA-256 in kg/citations.lock.json.",
+ "sources": [
+  {"id": "arxiv-2609.26806v3", "title": "Lean 4 port of the Notes on Gödel's and Scott's variants of the ontological argument (Benzmüller)", "url": "https://arxiv.org/abs/2609.26806v3", "local_root": "upstream/arxiv-2609.26806v3", "license": "unclear; kept local"},
+  {"id": "arxiv-2609.36279v5", "title": "Companion article: nominals in the shallow HOML embedding, and the Notes' open statements (Benzmüller)", "url": "https://arxiv.org/abs/2609.36279v5", "local_root": "upstream/arxiv-2609.36279v5", "license": "unclear; kept local"},
+  {"id": "j75-notes", "title": "Benzmüller and Scott, Notes on Gödel's and Scott's variants of the ontological argument, Monatshefte für Mathematik (2025)", "url": "https://www.isa-afp.org/entries/Notes_On_Goedels_Ontological_Argument.html", "local_root": null, "license": "AFP entry BSD"},
+  {"id": "zenodo-23795772", "title": "Lindheim, nominal-free proofs for the companion's questions (Zenodo record 23795772, v1, 2026-10-30)", "url": "https://zenodo.org/records/23795772", "local_root": null, "license": "CC-BY-4.0"},
+  {"id": "lindheim-variant-map", "title": "Lindheim, A certified map of variants of Gödel's ontological argument (2026-10-19)", "url": "https://kodakodapa.github.io/autoresearch-findings/findings/ontological-variant-map.html", "local_root": null, "license": "not checked"},
+  {"id": "this-repository", "title": "This repository (PhilosophyPilot, bridge, companion, registry)", "url": null, "local_root": ".", "license": "private"}
+ ],
+ "concepts": [
+  {"id": "positive-property", "label": "positive property", "summary": "The primitive P on properties; the axioms constrain which properties are positive.", "name_patterns": ["^P$", "^PosProps$", "^Pos"]},
+  {"id": "god-like", "label": "God-like being", "summary": "An individual with every positive property (Gödel, Scott).", "name_patterns": ["^G$", "^G_ex", "^g_ex$", "^Th4", "^Th5", "^T3$", "^T2$", "^T1$", "^PosOfGod", "^posOfGod", "^L$", "^L_", "^GodLike"]},
+  {"id": "essence", "label": "essence", "summary": "A property that an individual has and that necessarily entails all its properties; the variants differ in how inclusion is read and whether a non-emptiness clause is added.", "name_patterns": ["^Ess$", "^Ess", "^UniqueEss", "^Th2$"]},
+  {"id": "necessary-existence", "label": "necessary existence", "summary": "Having an essence that is necessarily exemplified (NE in Scott, E in Gödel); assumed positive (A5/Ax3).", "name_patterns": ["^NE$", "^E$", "^NecExist", "^NoNecExist"]},
+  {"id": "modal-collapse", "label": "modal collapse", "summary": "Everything true is necessarily true. Derivable in several variants; the best-known objection to the argument.", "name_patterns": ["^MC", "^mc$", "^ModalCollapse", "^OneWorld", "^one_world", "^const$"]},
+  {"id": "conjunction-axiom", "label": "conjunction axiom", "summary": "Positivity of conjunctions of positive properties (Ax1), and its readings over sets of properties: Ax1Gen (unrestricted), Ax1GenTwo (two distinct conjuncts), Ax1GenBox (positivity of the set necessary), Ax1GenBoxTwo (both), Ax1GenOne, Ax1GenRigid.", "name_patterns": ["^Ax1$", "^Ax1Gen", "^ConjOfPropsFrom", "^BoxTwo_of", "^One_gives", "^Ax1Gen_of"]},
+  {"id": "ultrafilter", "label": "maximality / ultrafilter of positive properties", "summary": "The positive properties form an ultrafilter; the companion article locates the collapse in this maximality rather than in the conjunction axiom.", "name_patterns": ["UltraFilter", "Ultrafilter", "^Filter"]},
+  {"id": "property-inclusion", "label": "necessary property inclusion", "summary": "PInc: one property necessarily entails another; variant 3 repairs Gödel's version of it, variant 3' uses plain inclusion in Ax4.", "name_patterns": ["^PInc", "^PIncE"]},
+  {"id": "quantification", "label": "actualist / possibilist / mixed quantification", "summary": "Quantifiers over individuals existing at a world (actualist), over all individuals (possibilist), or mixed as in Anderson's variant (AndersonQuant modules).", "name_patterns": ["^Mallact", "^Mexiact", "^Mallposs", "^Mexiposs", "^mallact", "^mexiact", "^mallposs", "^mexiposs", "Barcan", "^ExIm"]},
+  {"id": "frame-conditions", "label": "frame conditions (K, KB, S4, S5)", "summary": "Reflexivity, symmetry and transitivity of accessibility, assumed as separate hypotheses; which results need which is machine-checked.", "name_patterns": ["^Rrefl$", "^Rsymm$", "^Rtrans$", "^axB", "^ax5", "^Serial", "^serial$", "^Refl$", "^Symm$", "^Trans$", "^S4$", "^S5$"]},
+  {"id": "nominals", "label": "nominals / hybrid witnesses", "summary": "The shallow embedding lets quantifiers range over terms like 'this is world w', which the modal object language cannot express; a proof that uses one proves a theorem of the embedding, not necessarily of the modal logic.", "name_patterns": ["_abs$", "Nominal", "HybridAudit", "^Hybrid"]},
+  {"id": "evil", "label": "Evil-like being", "summary": "An individual with every non-positive property; EvilDerivable derives its necessary existence from negated counterparts of the axioms, ThereIsNoEvil shows none exists under the original axioms.", "name_patterns": ["^Evil", "NoEvil"]},
+  {"id": "consistency", "label": "consistency of the axioms", "summary": "Whether a set of axioms has a model; Gödel's 1970 axioms as stated are inconsistent.", "name_patterns": ["^Inconsistency", "_satisfiable$", "^Consistency"]}
+ ],
+ "arguments": [
+  {
+   "id": "inconsistency-goedel-1970",
+   "kind": "objection",
+   "summary": "Gödel's axioms as stated in the 1970 manuscript are inconsistent in the embedding, in all three quantifier settings (found at IJCAI 2016; Inconsistency : False in GoedelVariantHOML1 and its copies).",
+   "targets": ["mod:notes-v3:Notes.GoedelVariantHOML1", "mod:notes-v3:Notes.GoedelVariantHOML1poss", "mod:notes-v3:Notes.GoedelVariantHOML1AndersonQuant"],
+   "formal_support": ["decl:notes-v3:Notes.GoedelVariantHOML1.Inconsistency"],
+   "concepts": ["consistency", "essence"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 88, "end_line": 89}, {"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 432, "end_line": 434}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "repair-v2-essence",
+   "kind": "repair",
+   "summary": "Variant 2 repairs the inconsistency by changing the definition of essence; it proves Th1 to Th5, modal collapse, monotheism and the ultrafilter property.",
+   "targets": ["mod:notes-v3:Notes.GoedelVariantHOML2"],
+   "formal_support": ["mod:notes-v3:Notes.GoedelVariantHOML2"],
+   "concepts": ["essence"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 435, "end_line": 438}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "repair-v3-inclusion",
+   "kind": "repair",
+   "summary": "Variant 3 repairs the inconsistency by changing necessary property inclusion instead; same headline results.",
+   "targets": ["mod:notes-v3:Notes.GoedelVariantHOML3"],
+   "formal_support": ["mod:notes-v3:Notes.GoedelVariantHOML3"],
+   "concepts": ["property-inclusion"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 435, "end_line": 438}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "modal-collapse-objection",
+   "kind": "objection",
+   "summary": "Modal collapse (everything true is necessary) follows in the variants; raised by Sobel as the best-known objection to Gödel's argument.",
+   "targets": ["mod:notes-v3:Notes.ScottVariantHOML", "mod:notes-v3:Notes.GoedelVariantHOML2", "mod:notes-v3:Notes.GoedelVariantHOML3"],
+   "formal_support": ["decl:notes-v3:Notes.ScottVariantHOML.MC", "decl:notes-v3:Notes.GoedelVariantHOML2.MC", "decl:notes-v3:Notes.GoedelVariantHOML3.MC"],
+   "concepts": ["modal-collapse"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1844, "end_line": 1845}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "collapse-intended",
+   "kind": "response",
+   "summary": "Kovač argues from Gödel's own texts that the collapse is an intended consequence of the system, not a defect.",
+   "targets": [],
+   "formal_support": [],
+   "concepts": ["modal-collapse"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1845, "end_line": 1847}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "collapse-from-maximality",
+   "kind": "diagnosis",
+   "summary": "The collapse comes with the maximality (ultrafilter structure) of the positive properties, not with the conjunction axiom; so a reading of the conjunction axiom that blocks it answers a charge not laid at that axiom's door.",
+   "targets": [],
+   "formal_support": ["decl:notes-v3:Notes.ScottVariantHOML.MC"],
+   "concepts": ["modal-collapse", "ultrafilter", "conjunction-axiom"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1847, "end_line": 1851}, {"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 857, "end_line": 859}, {"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1590, "end_line": 1593}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "kb-suffices",
+   "kind": "result",
+   "summary": "In Scott's variant, necessary existence and modal collapse need only a symmetric frame: KB suffices, read off #print axioms.",
+   "targets": ["mod:notes-v3:Notes.ScottVariantHOML"],
+   "formal_support": ["task:scott-t3-symm-proof"],
+   "concepts": ["frame-conditions", "modal-collapse"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 47, "end_line": 49}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "evil-parody",
+   "kind": "objection",
+   "summary": "Negated counterparts of Scott's axioms (about non-positive properties) derive the necessary existence of an Evil-like being; read here as a parody objection, that the same proof pattern proves a symmetric conclusion. The source presents it as a test of whether evil is derivable; the parody reading is ours.",
+   "targets": ["mod:notes-v3:Notes.ScottVariantHOML"],
+   "formal_support": ["mod:notes-v3:Notes.EvilDerivable", "task:evil-uniqueess2-s5-countermodel"],
+   "concepts": ["evil"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 108, "end_line": 109}, {"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 441, "end_line": 443}],
+   "review_status": "unreviewed",
+   "interpretation_note": "parody_of is our reading, not the source's framing."
+  },
+  {
+   "id": "no-evil",
+   "kind": "response",
+   "summary": "Under the original axioms, necessarily nothing has every non-positive property (ThereIsNoEvil1, NecNoEvil), using only the empty-set instance of Ax1Gen.",
+   "targets": [],
+   "formal_support": ["mod:notes-v3:Notes.ThereIsNoEvil1", "mod:notes-v3:Notes.ThereIsNoEvil2"],
+   "concepts": ["evil", "conjunction-axiom"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 441, "end_line": 442}, {"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 491, "end_line": 492}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "nominals-objection",
+   "kind": "objection",
+   "summary": "The shallow embedding's quantifiers range over nominals and satisfaction operators of hybrid logic; a proof that uses one proves a theorem of the embedding, not necessarily of the modal logic. Applies to every embedding-based proof of the Notes.",
+   "targets": ["src:arxiv-2609.26806v3"],
+   "formal_support": [],
+   "concepts": ["nominals"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 66, "end_line": 70}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "ax1gen-empty-instance",
+   "kind": "objection",
+   "summary": "Th4 (possibly a God-like being exists) follows from Ax1Gen and Ax2a alone through instances for the empty set and the singleton {G}, not through Gödel's Ax4: the unrestricted conjunction axiom is stronger than its motivation.",
+   "targets": ["concept:conjunction-axiom"],
+   "formal_support": [],
+   "concepts": ["conjunction-axiom", "god-like"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 482, "end_line": 493}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "conjunction-requirements",
+   "kind": "repair",
+   "summary": "Three requirements on an emended conjunction axiom: it yields L; with Ax2a alone it does not yield Th4; it need not block modal collapse.",
+   "targets": ["concept:conjunction-axiom"],
+   "formal_support": [],
+   "concepts": ["conjunction-axiom", "modal-collapse"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 846, "end_line": 859}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "boxtwo-reading",
+   "kind": "repair",
+   "summary": "Ax1GenBoxTwo combines both restrictions (at least two distinct conjuncts; positivity of the set necessary). It meets all three requirements and returns the frame, at the cost of a premiss that nothing in Gödel's footnote suggests. In variant 3' it leaves G_ex open hybrid-free.",
+   "targets": ["concept:conjunction-axiom"],
+   "formal_support": ["decl:openquestions-v5:OpenQuestions.Ax1GenTwoVariant3Plain.Ax1GenBoxTwo"],
+   "concepts": ["conjunction-axiom"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1414, "end_line": 1416}, {"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1436, "end_line": 1439}, {"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1441, "end_line": 1457}],
+   "review_status": "unreviewed"
+  },
+  {
+   "id": "v3plain-boxtwo-one-world",
+   "kind": "result",
+   "summary": "Our result: in variant 3' under Ax1GenBoxTwo, over arbitrary frames and without a nominal, every model has exactly one world (one_world), hence G_ex and modal collapse. It answers the formal question v5 leaves open, but only by showing that the reading leaves no real possibility; it is not a philosophical vindication.",
+   "targets": ["arg:boxtwo-reading"],
+   "formal_support": ["decl:pilot:PhilosophyPilot.GoedelV3Plain.one_world", "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex", "decl:pilot:PhilosophyPilot.GoedelV3Plain.mc", "task:goedel-v3plain-boxtwo-g-ex"],
+   "concepts": ["conjunction-axiom", "modal-collapse", "nominals"],
+   "cites": [{"source": "arxiv-2609.36279v5", "file": "main.tex", "line": 1449, "end_line": 1457}, {"source": "this-repository", "file": "PhilosophyPilot/GoedelV3Plain.lean", "line": 1, "end_line": 30}],
+   "review_status": "unreviewed",
+   "interpretation_note": "Novelty unreviewed; see reports/ax1genboxtwo-note.md."
+  },
+  {
+   "id": "open-statements-settled",
+   "kind": "result",
+   "summary": "The companion article settles all ten statements the Notes leave open, under the conjunction axiom as it stands (through its empty instance) and under restricted readings with side conditions.",
+   "targets": [],
+   "formal_support": ["src:arxiv-2609.36279v5"],
+   "concepts": ["conjunction-axiom"],
+   "cites": [{"source": "arxiv-2609.26806v3", "file": "main.tex", "line": 450, "end_line": 458}],
+   "review_status": "unreviewed"
+  }
+ ],
+ "relations": [
+  {"type": "challenges", "source": "arg:inconsistency-goedel-1970", "target": "mod:notes-v3:Notes.GoedelVariantHOML1"},
+  {"type": "revises", "source": "arg:repair-v2-essence", "target": "arg:inconsistency-goedel-1970", "note": "repairs the definition of essence"},
+  {"type": "revises", "source": "arg:repair-v3-inclusion", "target": "arg:inconsistency-goedel-1970", "note": "repairs necessary property inclusion"},
+  {"type": "revises", "source": "mod:notes-v3:Notes.GoedelVariantHOML2", "target": "mod:notes-v3:Notes.GoedelVariantHOML1"},
+  {"type": "revises", "source": "mod:notes-v3:Notes.GoedelVariantHOML3", "target": "mod:notes-v3:Notes.GoedelVariantHOML1"},
+  {"type": "challenges", "source": "arg:modal-collapse-objection", "target": "mod:notes-v3:Notes.ScottVariantHOML"},
+  {"type": "challenges", "source": "arg:modal-collapse-objection", "target": "mod:notes-v3:Notes.GoedelVariantHOML2"},
+  {"type": "challenges", "source": "arg:modal-collapse-objection", "target": "mod:notes-v3:Notes.GoedelVariantHOML3"},
+  {"type": "responds_to", "source": "arg:collapse-intended", "target": "arg:modal-collapse-objection"},
+  {"type": "responds_to", "source": "arg:collapse-from-maximality", "target": "arg:modal-collapse-objection"},
+  {"type": "challenges", "source": "arg:collapse-from-maximality", "target": "arg:boxtwo-reading", "note": "blocking the collapse is not a requirement on the conjunction axiom"},
+  {"type": "parody_of", "source": "arg:evil-parody", "target": "mod:notes-v3:Notes.ScottVariantHOML"},
+  {"type": "responds_to", "source": "arg:no-evil", "target": "arg:evil-parody"},
+  {"type": "challenges", "source": "arg:nominals-objection", "target": "src:arxiv-2609.26806v3"},
+  {"type": "responds_to", "source": "arg:open-statements-settled", "target": "arg:nominals-objection", "note": "hybrid-free re-proofs"},
+  {"type": "challenges", "source": "arg:ax1gen-empty-instance", "target": "concept:conjunction-axiom"},
+  {"type": "responds_to", "source": "arg:conjunction-requirements", "target": "arg:ax1gen-empty-instance"},
+  {"type": "revises", "source": "arg:boxtwo-reading", "target": "concept:conjunction-axiom"},
+  {"type": "responds_to", "source": "arg:boxtwo-reading", "target": "arg:conjunction-requirements"},
+  {"type": "challenges", "source": "arg:v3plain-boxtwo-one-world", "target": "arg:boxtwo-reading", "note": "in variant 3' the reading forces a single world"},
+  {"type": "supports", "source": "arg:kb-suffices", "target": "arg:modal-collapse-objection", "note": "the collapse needs only symmetry"}
+ ]
+}
