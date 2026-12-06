@@ -1,0 +1,6 @@
+name = "philosophy-pilot"
+version = "0.1.0"
+defaultTargets = ["PhilosophyPilot"]
+
+[[lean_lib]]
+name = "PhilosophyPilot"
