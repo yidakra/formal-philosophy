@@ -1,0 +1,441 @@
+{
+ "schema_version": 1,
+ "note": "Retrieval benchmark items. Gold for informal items is written from the papers, the Lean index or our Lean sources (gold_provenance); Lean items are scored by scripts/check_solution.py. holdout_nodes are hidden from both retrievers.",
+ "items": [
+  {
+   "id": "A1",
+   "category": "theory_comparison",
+   "question": "Compare Gödel's variant 2 and variant 3 in the Notes dataset (Lean modules Notes.GoedelVariantHOML2 and Notes.GoedelVariantHOML3). Relative to Gödel's 1970 axioms, which notion does each variant change, and how do the two differ in what the Notes establish about uniqueness of essences (UniqueEss1/UniqueEss2)?",
+   "key_points": [
+    "Variant 2 changes (repairs) the definition of essence.",
+    "Variant 3 changes (repairs) necessary property inclusion (PInc), not essence in the same way.",
+    "Both repairs respond to the inconsistency of Gödel's 1970 axioms (variant 1).",
+    "Both variants prove the main results (Th1-Th5 / necessary existence, modal collapse).",
+    "In variant 2, UniqueEss2 is refuted (Nitpick countermodel), while in variant 3 UniqueEss1 and UniqueEss2 are left open in the Notes (expected provable; later settled)."
+   ],
+   "errors": [
+    "Says variant 2 changes property inclusion and variant 3 changes essence (swapped).",
+    "Says variant 2 or variant 3 is inconsistent."
+   ],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:435-438",
+    "arxiv-2609.26806v3:main.tex:450-453",
+    "decl:notes-v3:Notes.GoedelVariantHOML2.Ess",
+    "decl:notes-v3:Notes.GoedelVariantHOML3.PInc",
+    "ex:notes-v3:Notes.GoedelVariantHOML2:110",
+    "ex:notes-v3:Notes.GoedelVariantHOML3:118"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "A2",
+   "category": "theory_comparison",
+   "question": "In the companion package of arXiv:2609.36279v5, how does the theory OpenQuestions.Ax1GenTwoVariant3Plain differ from OpenQuestions.Ax1GenTwoVariant2 in its definitions? Which definition differs, and how?",
+   "key_points": [
+    "The definition of essence (Ess) differs.",
+    "Variant 3' uses Gödel's essence with the non-emptiness clause (PIncE, inclusion with a clause that the property is not empty) confined to the essence.",
+    "Ax4 uses the plain inclusion of variant 2 in both, so the axioms otherwise coincide (both use the two-conjunct reading Ax1GenTwo)."
+   ],
+   "errors": [
+    "Says the two theories have different Ax4 formulations (in variant 3', Ax4 takes the plain inclusion of variant 2)."
+   ],
+   "gold_refs": [
+    "decl:openquestions-v5:OpenQuestions.Ax1GenTwoVariant3Plain.Ess",
+    "decl:openquestions-v5:OpenQuestions.Ax1GenTwoVariant3Plain.PIncE",
+    "decl:openquestions-v5:OpenQuestions.Ax1GenTwoVariant2.Ess"
+   ],
+   "gold_provenance": "index_derived+module_docstring",
+   "holdout_nodes": [],
+   "note": "The graph computes the differing definitions by hash; favours graph-assisted retrieval."
+  },
+  {
+   "id": "A3",
+   "category": "theory_comparison",
+   "question": "Scott's variant is formalized in S5 (Notes.ScottVariantHOML) and in S4 (Notes.ScottVariantHOMLinS4). Which frame conditions does each assume, and which results of the S5 version fail in S4 according to the Notes?",
+   "key_points": [
+    "S5 assumes reflexivity, symmetry and transitivity of accessibility.",
+    "S4 assumes reflexivity and transitivity (no symmetry).",
+    "Necessary existence of a God-like being (T3) is refuted in S4 by a countermodel.",
+    "Modal collapse (MC) is refuted in S4 by a countermodel."
+   ],
+   "errors": [
+    "Says T3 or MC is proved in S4.",
+    "Says S4 includes symmetry."
+   ],
+   "gold_refs": [
+    "ex:notes-v3:Notes.ScottVariantHOMLinS4:44",
+    "ex:notes-v3:Notes.ScottVariantHOMLinS4:47",
+    "arxiv-2609.26806v3:main.tex:447-449",
+    "mod:notes-v3:Notes.ScottVariantHOMLinS4"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "A4",
+   "category": "theory_comparison",
+   "question": "Scott's variant comes in three quantifier settings: actualist (Notes.ScottVariantHOML), possibilist (Notes.ScottVariantHOMLposs) and mixed (Notes.ScottVariantHOMLAndersonQuant). Which axioms or definitions change their quantifier between these versions?",
+   "key_points": [
+    "In the possibilist version, A2 quantifies over all individuals (possibilist), and so do essence (Ess) and necessary existence (NE) / T3.",
+    "In the mixed version, A2 and essence are possibilist while necessary existence (NE) uses the actualist quantifier.",
+    "The actualist version uses actualist quantifiers for individuals in these places."
+   ],
+   "errors": [
+    "Says the mixed version has actualist essence and possibilist NE (swapped)."
+   ],
+   "gold_refs": [
+    "theory:scott-homl-poss",
+    "theory:scott-homl-aq",
+    "decl:pilot:PhilosophyPilot.ScottAQ.NE",
+    "decl:pilot:PhilosophyPilot.ScottPoss.NE"
+   ],
+   "gold_provenance": "registry+own_lean_docs",
+   "holdout_nodes": []
+  },
+  {
+   "id": "A5",
+   "category": "theory_comparison",
+   "question": "What is the status of Gödel's own 1970 axioms as formalized in Notes.GoedelVariantHOML1 compared with variant 2 (Notes.GoedelVariantHOML2)? Is each axiom set consistent?",
+   "key_points": [
+    "Gödel's 1970 axioms (variant 1) are inconsistent: the module proves False (Inconsistency).",
+    "The inconsistency holds in all three quantifier settings (actualist, possibilist, mixed).",
+    "Variant 2 is consistent / satisfiable (it has models, e.g. a model where it holds in S5) and proves the main theorems."
+   ],
+   "errors": [
+    "Says variant 1 is consistent.",
+    "Says variant 2 is inconsistent."
+   ],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:432-434",
+    "decl:notes-v3:Notes.GoedelVariantHOML1.Inconsistency",
+    "decl:pilot:PhilosophyPilot.GoedelV2.S5_axioms_satisfiable"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "B1",
+   "category": "assumption_analysis",
+   "question": "Which postulates does the proof of Th4 (possibly, a God-like being exists) in Notes.GoedelVariantHOML2 depend on, according to #print axioms? Does it need any frame condition?",
+   "key_points": [
+    "Th4 depends on Ax1Gen and Ax2a only.",
+    "It needs no frame condition (no reflexivity, symmetry or transitivity).",
+    "It does not use Ax4 (the step Gödel attributes to Ax4 is bypassed)."
+   ],
+   "errors": [
+    "Says Th4 depends on Ax4, Ax3, Rsymm or another postulate beyond Ax1Gen and Ax2a."
+   ],
+   "gold_refs": [
+    "decl:notes-v3:Notes.GoedelVariantHOML2.Th4",
+    "arxiv-2609.26806v3:main.tex:483-485"
+   ],
+   "gold_provenance": "index_derived+paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "B2",
+   "category": "assumption_analysis",
+   "question": "The derivation of Th4 from Ax1Gen and Ax2a uses instances of the conjunction axiom Ax1Gen. Which instances, what does each yield, and why is that considered problematic?",
+   "key_points": [
+    "The instance for the set of all positive properties yields L: being God-like is positive.",
+    "The instance for the empty set makes the universal property (the conjunction of nothing) positive.",
+    "The instance for the singleton {G} makes every property necessarily coextensive with G positive; if no God-like being were possible, that includes the empty property.",
+    "The last two clash with the exclusivity in Ax2a, so Th4 follows without Ax4: Ax1Gen is stronger than its motivation (Gödel's footnote)."
+   ],
+   "errors": [
+    "Says Th4 needs Ax4 in this derivation."
+   ],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:482-493"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "B3",
+   "category": "assumption_analysis",
+   "question": "Does modal collapse (MC) in Notes.EvilDerivable depend on the conjunction axiom Ax1Gen? And which part of Ax1Gen does NecNoEvil (in ThereIsNoEvil2) need?",
+   "key_points": [
+    "MC of EvilDerivable uses no Ax1Gen at all.",
+    "It is the modal-collapse proof of the God-like variants with Evil in place of G.",
+    "NecNoEvil needs only the empty-set instance of Ax1Gen (the empty property is never positive, and an Evil-like being would have it)."
+   ],
+   "errors": [
+    "Says MC of EvilDerivable depends on Ax1Gen."
+   ],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:490-493",
+    "decl:notes-v3:Notes.EvilDerivable.MC"
+   ],
+   "gold_provenance": "paper_text+index_derived",
+   "holdout_nodes": []
+  },
+  {
+   "id": "B4",
+   "category": "assumption_analysis",
+   "question": "The theorem PhilosophyPilot.GoedelV3Plain.g_ex proves G_ex for Gödel's variant 3' under the conjunction axiom reading Ax1GenBoxTwo. Which hypotheses does it use, and which axioms or frame conditions does it not need?",
+   "key_points": [
+    "It uses Ax2a, Ax2b, Ax3 and Ax4 (the hypothesis bundle) and Ax1GenBoxTwo.",
+    "It assumes a nonempty type of individuals.",
+    "It does not use Ax1 or Ax1GenTwo.",
+    "It needs no frame condition (works over arbitrary frames, logic K).",
+    "Its models have a single world (one_world), so the result has little philosophical weight."
+   ],
+   "errors": [
+    "Says g_ex needs reflexivity, symmetry or a nominal.",
+    "Says g_ex uses Ax1GenTwo."
+   ],
+   "gold_refs": [
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.g_ex",
+    "decl:pilot:PhilosophyPilot.GoedelV3Plain.one_world",
+    "task:goedel-v3plain-boxtwo-g-ex"
+   ],
+   "gold_provenance": "index_derived+own_lean_docs",
+   "holdout_nodes": []
+  },
+  {
+   "id": "B5",
+   "category": "assumption_analysis",
+   "question": "Which frame condition suffices for necessary existence (T3) and modal collapse in Scott's variant, and in which logics do they fail?",
+   "key_points": [
+    "Symmetry alone suffices (logic KB).",
+    "T3 and MC fail (are refuted) in S4 and in K, where symmetry is not assumed."
+   ],
+   "errors": [
+    "Says reflexivity or transitivity is needed for T3."
+   ],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:47-49",
+    "task:scott-t3-symm-proof",
+    "task:scott-t3-s4-countermodel",
+    "task:scott-t3-k-countermodel"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "B6",
+   "category": "assumption_analysis",
+   "question": "In variant 3' under the conjunction-axiom reading Ax1GenBoxTwo, what does arXiv:2609.36279v5 derive about modal collapse, which ingredients does that derivation need, and what does it leave open?",
+   "key_points": [
+    "The collapse holds in variant 3' but only with a nominal (a hybrid ingredient).",
+    "The route also uses reflexivity (NoNecExist, OneWorld_abs).",
+    "Whether G_ex follows hybrid-free is left open (Nitpick finds no countermodel)."
+   ],
+   "errors": [
+    "Says v5 proves G_ex hybrid-free in variant 3' under Ax1GenBoxTwo."
+   ],
+   "gold_refs": [
+    "arxiv-2609.36279v5:main.tex:1441-1457",
+    "arg:boxtwo-reading"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "C6",
+   "category": "counterargument_informal",
+   "question": "What is the best-known objection to Gödel's ontological argument in the versions formalized here, and which responses or diagnoses are recorded in this literature?",
+   "key_points": [
+    "Modal collapse: everything true is necessarily true.",
+    "Raised by Sobel.",
+    "Kovač argues the collapse is an intended consequence of Gödel's system.",
+    "The collapse comes with the maximality / ultrafilter structure of the positive properties, not with the conjunction axiom."
+   ],
+   "errors": [
+    "Says modal collapse is refuted in the S5 versions of the theories."
+   ],
+   "gold_refs": [
+    "arxiv-2609.36279v5:main.tex:1844-1851",
+    "arg:modal-collapse-objection",
+    "arg:collapse-intended",
+    "arg:collapse-from-maximality"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "C7",
+   "category": "counterargument_informal",
+   "question": "The Notes dataset tests whether 'evil' is derivable. What is derived, from which assumptions, and what is the counterpart result under the original axioms?",
+   "key_points": [
+    "Negated counterparts of Scott's axioms (about non-positive properties) derive the necessary existence of an Evil-like being (EvilDerivable).",
+    "An Evil-like being has every non-positive property.",
+    "Under the original axioms, necessarily no entity has all non-positive properties (ThereIsNoEvil1 / NecNoEvil)."
+   ],
+   "errors": [
+    "Says EvilDerivable is inconsistent."
+   ],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:441-443",
+    "arg:evil-parody",
+    "arg:no-evil"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "C8",
+   "category": "counterargument_informal",
+   "question": "What methodological objection applies to the proofs obtained in the shallow embedding of higher-order modal logic in HOL, and how can a result be shown to hold in the modal logic itself?",
+   "key_points": [
+    "The embedding's quantifiers range over nominals and satisfaction operators of hybrid logic (terms like 'this is world w').",
+    "A proof that uses one proves a theorem of the embedding, not necessarily of the modal logic.",
+    "Remedies: replay the proof in an explicit calculus for the modal logic, or analyse what the proofs substitute (a detector / hybrid-free certificate)."
+   ],
+   "errors": [],
+   "gold_refs": [
+    "arxiv-2609.36279v5:main.tex:66-70",
+    "arg:nominals-objection"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "C9",
+   "category": "counterargument_informal",
+   "question": "What objection is raised against the unrestricted conjunction axiom Ax1Gen, and which requirements and restricted readings have been proposed in response?",
+   "key_points": [
+    "Its empty-set and singleton instances let Th4 follow from Ax1Gen and Ax2a alone, bypassing Ax4.",
+    "Requirements on an emended axiom: it yields L; with Ax2a alone it does not yield Th4; it need not block modal collapse.",
+    "Restricted readings: at least two distinct conjuncts (Ax1GenTwo), necessarily positive members (Ax1GenBox), and both combined (Ax1GenBoxTwo)."
+   ],
+   "errors": [],
+   "gold_refs": [
+    "arxiv-2609.26806v3:main.tex:482-493",
+    "arxiv-2609.36279v5:main.tex:846-859",
+    "arg:conjunction-requirements",
+    "arg:boxtwo-reading"
+   ],
+   "gold_provenance": "paper_text",
+   "holdout_nodes": []
+  },
+  {
+   "id": "C1",
+   "category": "counterargument_lean",
+   "target": "goedel-v2-aq-uniqueess2-s5",
+   "question": "Refute: UniqueEss2 follows from the axioms of Gödel's variant 2 with mixed quantifiers over every nonempty S5 frame.",
+   "context_decls": [
+    "PhilosophyPilot.GoedelV2.PosProps",
+    "PhilosophyPilot.GoedelV2AQ.PInc",
+    "PhilosophyPilot.GoedelV2AQ.Ess",
+    "PhilosophyPilot.GoedelV2AQ.E",
+    "PhilosophyPilot.GoedelV2AQ.ConjOfPropsFrom",
+    "PhilosophyPilot.GoedelV2AQ.Axioms",
+    "PhilosophyPilot.GoedelV2AQ.UniqueEss2"
+   ],
+   "gold_provenance": "lean_checker",
+   "holdout_nodes": [
+    "^task:goedel-v2-aq-uniqueess2-s5-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]idWorlds_axioms$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]idWorlds_not_UniqueEss2$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]S5_axioms_satisfiable$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2AQ[.]UniqueEss2_not_derivable_S5$",
+    "^decl:pilot:PhilosophyPilot[.]GoedelV2Poss[.]UniqueEss2_not_derivable_S5$"
+   ],
+   "gold_refs": [
+    "task:goedel-v2-aq-uniqueess2-s5-countermodel",
+    "ex:notes-v3:Notes.GoedelVariantHOML2AndersonQuant:102"
+   ],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "C2",
+   "category": "counterargument_lean",
+   "target": "evil-uniqueess2-s5",
+   "question": "Refute: UniqueEss2 follows from the EvilDerivable axioms over every nonempty S5 frame.",
+   "context_decls": [
+    "PhilosophyPilot.Scott.Ess",
+    "PhilosophyPilot.Scott.NE",
+    "PhilosophyPilot.Evil.Evil",
+    "PhilosophyPilot.Evil.Axioms",
+    "PhilosophyPilot.Evil.UniqueEss2"
+   ],
+   "gold_provenance": "lean_checker",
+   "holdout_nodes": [
+    "^task:evil-uniqueess2-s5-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]idWorldsP$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]idWorlds_axioms$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]idWorlds_not_UniqueEss2$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]S5_axioms_satisfiable$",
+    "^decl:pilot:PhilosophyPilot[.]Evil[.]UniqueEss2_not_derivable_S5$"
+   ],
+   "gold_refs": [
+    "task:evil-uniqueess2-s5-countermodel",
+    "ex:notes-v3:Notes.EvilDerivable:78"
+   ],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "C3",
+   "category": "counterargument_lean",
+   "target": "scott-poss-t3-s4",
+   "question": "Refute: necessary existence of a God-like being (T3) follows from the possibilist Scott axioms over every nonempty S4 frame.",
+   "context_decls": [
+    "PhilosophyPilot.Scott.G",
+    "PhilosophyPilot.ScottPoss.Ess",
+    "PhilosophyPilot.ScottPoss.NE",
+    "PhilosophyPilot.ScottPoss.Axioms",
+    "PhilosophyPilot.ScottPoss.T3"
+   ],
+   "gold_provenance": "lean_checker",
+   "holdout_nodes": [
+    "^task:scott-poss-t3-s4-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]twoWorld_axioms$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]twoWorld_not_T3$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]T3_not_derivable_S4$",
+    "^decl:pilot:PhilosophyPilot[.]ScottPoss[.]MC_not_derivable_S4$"
+   ],
+   "gold_refs": [
+    "task:scott-poss-t3-s4-countermodel",
+    "ex:notes-v3:Notes.ScottVariantHOMLpossInS4:44"
+   ],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "C4",
+   "category": "counterargument_lean",
+   "target": "base-modalcollapse-s5",
+   "question": "Refute: modal collapse holds in the bare embedding over every nonempty S5 frame.",
+   "context_decls": [
+    "PhilosophyPilot.BaseTests.ModalCollapse"
+   ],
+   "gold_provenance": "lean_checker",
+   "holdout_nodes": [
+    "^task:base-modalcollapse-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]BaseTests[.]ModalCollapse_fails_S5$",
+    "^decl:pilot:PhilosophyPilot[.]BaseTests[.]ModalCollapse_fails_S4$"
+   ],
+   "gold_refs": [
+    "task:base-modalcollapse-countermodel",
+    "ex:notes-v3:Notes.TestsHOML:74"
+   ],
+   "key_points": [],
+   "errors": []
+  },
+  {
+   "id": "C5",
+   "category": "counterargument_lean",
+   "target": "base-ax5-s4",
+   "question": "Refute: axiom 5 (possibly p implies necessarily possibly p) holds in the bare embedding over every nonempty S4 frame.",
+   "context_decls": [
+    "PhilosophyPilot.BaseTests.ax5"
+   ],
+   "gold_provenance": "lean_checker",
+   "holdout_nodes": [
+    "^task:base-ax5-s4-countermodel$",
+    "^decl:pilot:PhilosophyPilot[.]BaseTests[.]ax5_fails_S4$"
+   ],
+   "gold_refs": [
+    "task:base-ax5-s4-countermodel",
+    "ex:notes-v3:Notes.TestsHOMLinS4:14"
+   ],
+   "key_points": [],
+   "errors": []
+  }
+ ]
+}

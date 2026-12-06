@@ -1,0 +1,18 @@
+{
+ "id": "philosophy-base-ax5-s4",
+ "title": "Reproduce the countermodel (base-ax5-s4)",
+ "status": "settled",
+ "section": "philosophy (draft; no such section exists upstream)",
+ "statement_lean": "statements/philosophy-base-ax5-s4.lean",
+ "target": "Targets.BaseAx5S4.statement",
+ "accepts": [
+  "disproof"
+ ],
+ "contract": "a Lean proof or disproof of the pinned statement; standard axioms only",
+ "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+ "labels": [
+  "needs-human-review",
+  "review-hold"
+ ],
+ "note": "Draft export for a compatibility check. Not submitted; not a claim of novelty."
+}

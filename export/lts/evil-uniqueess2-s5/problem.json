@@ -1,0 +1,18 @@
+{
+ "id": "philosophy-evil-uniqueess2-s5",
+ "title": "Reproduce the countermodel (evil-uniqueess2-s5)",
+ "status": "settled",
+ "section": "philosophy (draft; no such section exists upstream)",
+ "statement_lean": "statements/philosophy-evil-uniqueess2-s5.lean",
+ "target": "Targets.EvilUniqueEss2S5.statement",
+ "accepts": [
+  "disproof"
+ ],
+ "contract": "a Lean proof or disproof of the pinned statement; standard axioms only",
+ "literature_status": "refuted in source (Nitpick); checked witness in this repository",
+ "labels": [
+  "needs-human-review",
+  "review-hold"
+ ],
+ "note": "Draft export for a compatibility check. Not submitted; not a claim of novelty."
+}

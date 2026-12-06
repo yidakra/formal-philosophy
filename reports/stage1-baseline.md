@@ -217,7 +217,8 @@ lemma of Lindheim's checks K3 and K7 (Zenodo 23795772, for `Ax1GenBoxVariant3` a
 records it as a candidate result (`goedel-v3plain-boxtwo-g-ex`, `goedel-v3plain-boxtwo-mc`).
 Novelty, source fidelity and hybrid-freeness are still unreviewed, and v5 itself counts the
 combined reading as a weaker reading that "answers less". The result is a statement about
-those axioms, not a philosophical answer.
+those axioms, not a philosophical answer. The literature comparison, the proof sketch and the
+limits are in [ax1genboxtwo-note.md](ax1genboxtwo-note.md).
 
 ## Registry
 

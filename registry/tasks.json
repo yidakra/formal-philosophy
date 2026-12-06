@@ -1703,6 +1703,227 @@
           "target": "goedel-v3plain-boxtwo-g-ex"
         }
       ]
+    },
+    {
+      "id": "goedel-v3plain-gex-without-ax2a",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "claim": "Without Ax2a, the remaining hypotheses of GoedelV3Plain.g_ex do not prove G_ex: a checked model satisfies them and falsifies G_ex.",
+      "context": "One world, one individual, every property positive: the retained hypotheses hold and nothing is God-like, since God-likeness would require having the empty property.",
+      "declaration": "PhilosophyPilot.GoedelV3PlainNecessity.WithoutAx2a.disproof",
+      "file": "PhilosophyPilot/GoedelV3PlainNecessity.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "frozen_target": "v3plain-gex-without-ax2a (Targets.Answers.withoutAx2a, Iff.rfl link)",
+        "found_by": "benchmark solver, bench/necessity.json run necessity-r1; accepted by scripts/check_solution.py in all three conditions"
+      },
+      "expected_credit": "none claimed; follow-up to the unreviewed GoedelV3Plain result",
+      "reviewer_notes": "Not reviewed. Relative to the retained hypotheses only.",
+      "related": [
+        "goedel-v3plain-boxtwo-g-ex"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ],
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      }
+    },
+    {
+      "id": "goedel-v3plain-gex-without-ax2b",
+      "kind": "proof",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "claim": "Without Ax2b, the remaining hypotheses of GoedelV3Plain.g_ex still prove G_ex over arbitrary frames.",
+      "context": "G_ex follows from Ax2a, Ax3, Ax4 and Ax1GenBoxTwo without Ax2b. The proof shows a world carrying an actual individual with an essence that forces all worlds to coincide, then obtains a God-like being. It uses world-naming witnesses (fun z s => z = y and s = t), so it is not hybrid-free in the sense of v5.",
+      "declaration": "PhilosophyPilot.GoedelV3PlainNecessity.WithoutAx2b.solution",
+      "file": "PhilosophyPilot/GoedelV3PlainNecessity.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "sufficient",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "frozen_target": "v3plain-gex-without-ax2b (Targets.Answers.withoutAx2b, Iff.rfl link)",
+        "found_by": "benchmark solver, bench/necessity.json run necessity-r1; accepted by scripts/check_solution.py in all three conditions"
+      },
+      "expected_credit": "none claimed; follow-up to the unreviewed GoedelV3Plain result",
+      "reviewer_notes": "Not reviewed. Relative to the retained hypotheses only. Not hybrid-free; a hybrid-free proof is not known here.",
+      "related": [
+        "goedel-v3plain-boxtwo-g-ex"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ],
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      }
+    },
+    {
+      "id": "goedel-v3plain-gex-without-ax3",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "claim": "Without Ax3, the remaining hypotheses of GoedelV3Plain.g_ex do not prove G_ex: a checked model satisfies them and falsifies G_ex.",
+      "context": "Two worlds, one individual existing only at one of them, positivity read off that world. The retained hypotheses hold and G_ex fails at the world where nothing actually exists.",
+      "declaration": "PhilosophyPilot.GoedelV3PlainNecessity.WithoutAx3.disproof",
+      "file": "PhilosophyPilot/GoedelV3PlainNecessity.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax4",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "frozen_target": "v3plain-gex-without-ax3 (Targets.Answers.withoutAx3, Iff.rfl link)",
+        "found_by": "benchmark solver, bench/necessity.json run necessity-r1; accepted by scripts/check_solution.py in all three conditions except none"
+      },
+      "expected_credit": "none claimed; follow-up to the unreviewed GoedelV3Plain result",
+      "reviewer_notes": "Not reviewed. Relative to the retained hypotheses only. The countermodel uses a world with an empty actual domain; whether the hypothesis is needed when every world has an actual individual is not settled.",
+      "related": [
+        "goedel-v3plain-boxtwo-g-ex"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ],
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      }
+    },
+    {
+      "id": "goedel-v3plain-gex-without-ax4",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "claim": "Without Ax4, the remaining hypotheses of GoedelV3Plain.g_ex do not prove G_ex: a checked model satisfies them and falsifies G_ex.",
+      "context": "One dead-end world where no individual actually exists, positivity read off the world. The retained hypotheses hold vacuously and G_ex fails because nothing exists.",
+      "declaration": "PhilosophyPilot.GoedelV3PlainNecessity.WithoutAx4.disproof",
+      "file": "PhilosophyPilot/GoedelV3PlainNecessity.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax1GenBoxTwo",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "frozen_target": "v3plain-gex-without-ax4 (Targets.Answers.withoutAx4, Iff.rfl link)",
+        "found_by": "benchmark solver, bench/necessity.json run necessity-r1; accepted by scripts/check_solution.py in all three conditions"
+      },
+      "expected_credit": "none claimed; follow-up to the unreviewed GoedelV3Plain result",
+      "reviewer_notes": "Not reviewed. Relative to the retained hypotheses only. The countermodel uses a world with an empty actual domain; whether the hypothesis is needed when every world has an actual individual is not settled.",
+      "related": [
+        "goedel-v3plain-boxtwo-g-ex"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ],
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      }
+    },
+    {
+      "id": "goedel-v3plain-gex-without-ax1genboxtwo",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v3plain",
+      "claim": "Without Ax1GenBoxTwo, the remaining hypotheses of GoedelV3Plain.g_ex do not prove G_ex: a checked model satisfies them and falsifies G_ex.",
+      "context": "One world, three existing individuals, a property positive when at least two of them have it (majority). Ax2a, Ax2b, Ax3 and Ax4 hold and no individual has every positive property.",
+      "declaration": "PhilosophyPilot.GoedelV3PlainNecessity.WithoutAx1GenBoxTwo.disproof",
+      "file": "PhilosophyPilot/GoedelV3PlainNecessity.lean",
+      "source": "https://arxiv.org/abs/2609.36279v5",
+      "premises": [
+        "goedel-v3plain.Ax2a",
+        "goedel-v3plain.Ax2b",
+        "goedel-v3plain.Ax3",
+        "goedel-v3plain.Ax4",
+        "frame.entity_nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "frozen_target": "v3plain-gex-without-ax1genboxtwo (Targets.Answers.withoutAx1GenBoxTwo, Iff.rfl link)",
+        "found_by": "benchmark solver, bench/necessity.json run necessity-r1; accepted by scripts/check_solution.py in all three conditions"
+      },
+      "expected_credit": "none claimed; follow-up to the unreviewed GoedelV3Plain result",
+      "reviewer_notes": "Not reviewed. Relative to the retained hypotheses only.",
+      "related": [
+        "goedel-v3plain-boxtwo-g-ex"
+      ],
+      "relations": [
+        {
+          "type": "complements",
+          "target": "goedel-v3plain-boxtwo-g-ex"
+        }
+      ],
+      "source_location": {
+        "source_id": "arxiv-2609.36279v5",
+        "file": "main.tex",
+        "line": 1456,
+        "name": "G_ex_BoxTwo (stated open)"
+      }
     }
   ],
   "candidate_targets": [
