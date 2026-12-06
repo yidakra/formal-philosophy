@@ -1,6 +1,6 @@
 # Proposal: A philosophy research track for Left to Solve
 
-**Arkadiy Deliev**  
+**Ark Deliev**  
 December 2026
 
 ## Motivation
