@@ -33,6 +33,46 @@
         "Notes.TestsHOML",
         "Notes.TestsHOMLinS4"
       ]
+    },
+    {
+      "id": "goedel-v2",
+      "description": "Gödel variant 2 (modified essence), actualist PInc, ConjOfPropsFrom and E (PhilosophyPilot.GoedelV2).",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source_modules": [
+        "Notes.GoedelVariantHOML2"
+      ]
+    },
+    {
+      "id": "goedel-v2-aq",
+      "description": "Gödel variant 2, mixed quantifiers: possibilist PInc and ConjOfPropsFrom, actualist E (PhilosophyPilot.GoedelV2AQ); a separate theory version.",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source_modules": [
+        "Notes.GoedelVariantHOML2AndersonQuant"
+      ]
+    },
+    {
+      "id": "goedel-v2-poss",
+      "description": "Gödel variant 2, possibilist PInc, ConjOfPropsFrom and E (PhilosophyPilot.GoedelV2Poss); a separate theory version.",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source_modules": [
+        "Notes.GoedelVariantHOML2poss"
+      ]
+    },
+    {
+      "id": "evil-derivable",
+      "description": "Negated counterparts of Scott's axioms (non-positive properties) with the Evil-like being (PhilosophyPilot.Evil).",
+      "file": "PhilosophyPilot/Evil.lean",
+      "source_modules": [
+        "Notes.EvilDerivable"
+      ]
+    },
+    {
+      "id": "scott-homl-aq",
+      "description": "Scott's variant with mixed quantifiers: possibilist A2 and Ess, actualist NE (PhilosophyPilot.ScottAQ); a separate theory version.",
+      "file": "PhilosophyPilot/ScottAQ.lean",
+      "source_modules": [
+        "Notes.ScottVariantHOMLAndersonQuant"
+      ]
     }
   ],
   "premises": [
@@ -118,6 +158,174 @@
       "id": "scott-poss.A5",
       "theory": "scott-homl-poss",
       "lean": "PhilosophyPilot.ScottPoss.Axioms.A5",
+      "upstream": "A5"
+    },
+    {
+      "id": "goedel-v2.Ax1",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax1",
+      "upstream": "Ax1"
+    },
+    {
+      "id": "goedel-v2.Ax2a",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v2.Ax2b",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v2.Ax3",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v2.Ax4",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v2.Ax1Gen",
+      "theory": "goedel-v2",
+      "lean": "PhilosophyPilot.GoedelV2.Axioms.Ax1Gen",
+      "upstream": "Ax1Gen"
+    },
+    {
+      "id": "goedel-v2-aq.Ax1",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax1",
+      "upstream": "Ax1"
+    },
+    {
+      "id": "goedel-v2-aq.Ax2a",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v2-aq.Ax2b",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v2-aq.Ax3",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v2-aq.Ax4",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v2-aq.Ax1Gen",
+      "theory": "goedel-v2-aq",
+      "lean": "PhilosophyPilot.GoedelV2AQ.Axioms.Ax1Gen",
+      "upstream": "Ax1Gen"
+    },
+    {
+      "id": "goedel-v2-poss.Ax1",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax1",
+      "upstream": "Ax1"
+    },
+    {
+      "id": "goedel-v2-poss.Ax2a",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax2a",
+      "upstream": "Ax2a"
+    },
+    {
+      "id": "goedel-v2-poss.Ax2b",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax2b",
+      "upstream": "Ax2b"
+    },
+    {
+      "id": "goedel-v2-poss.Ax3",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax3",
+      "upstream": "Ax3"
+    },
+    {
+      "id": "goedel-v2-poss.Ax4",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax4",
+      "upstream": "Ax4"
+    },
+    {
+      "id": "goedel-v2-poss.Ax1Gen",
+      "theory": "goedel-v2-poss",
+      "lean": "PhilosophyPilot.GoedelV2Poss.Axioms.Ax1Gen",
+      "upstream": "Ax1Gen"
+    },
+    {
+      "id": "evil-derivable.A1",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A1",
+      "upstream": "A1"
+    },
+    {
+      "id": "evil-derivable.A2",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A2",
+      "upstream": "A2"
+    },
+    {
+      "id": "evil-derivable.A4",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A4",
+      "upstream": "A4"
+    },
+    {
+      "id": "evil-derivable.A3",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A3",
+      "upstream": "A3"
+    },
+    {
+      "id": "evil-derivable.A5",
+      "theory": "evil-derivable",
+      "lean": "PhilosophyPilot.Evil.Axioms.A5",
+      "upstream": "A5"
+    },
+    {
+      "id": "scott-homl-aq.A1",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A1",
+      "upstream": "A1"
+    },
+    {
+      "id": "scott-homl-aq.A2",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A2",
+      "upstream": "A2"
+    },
+    {
+      "id": "scott-homl-aq.A3",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A3",
+      "upstream": "A3"
+    },
+    {
+      "id": "scott-homl-aq.A4",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A4",
+      "upstream": "A4"
+    },
+    {
+      "id": "scott-homl-aq.A5",
+      "theory": "scott-homl-aq",
+      "lean": "PhilosophyPilot.ScottAQ.Axioms.A5",
       "upstream": "A5"
     }
   ],
@@ -1121,6 +1329,240 @@
           "target": "upstream:arxiv-2609.26806v3:Notes/TestsHOMLinS4.lean:14#ax5"
         }
       ]
+    },
+    {
+      "id": "goedel-v2-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v2",
+      "claim": "UniqueEss2 (Leibniz identity ≡ᵐ of two essences) does not follow from the goedel-v2 axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds (two worlds, identity accessibility, one individual actual at both); positive = had by the individual at the world. The source reports a one-world Nitpick model; this witness uses two worlds.",
+      "declaration": "PhilosophyPilot.GoedelV2.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/GoedelVariantHOML2.lean",
+        "line": 110,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=1)"
+      },
+      "premises": [
+        "goedel-v2.Ax1",
+        "goedel-v2.Ax2a",
+        "goedel-v2.Ax2b",
+        "goedel-v2.Ax3",
+        "goedel-v2.Ax4",
+        "goedel-v2.Ax1Gen",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.GoedelV2.UniqueEss2_iff, Bridge.GoedelV2.axioms, Bridge.GoedelV2.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/GoedelVariantHOML2.lean:110#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "goedel-v2-aq-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v2-aq",
+      "claim": "UniqueEss2 (Leibniz identity ≡ᵐ of two essences) does not follow from the goedel-v2-aq axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = had by the individual at the world; axioms checked in the mixed-quantifier form.",
+      "declaration": "PhilosophyPilot.GoedelV2AQ.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/GoedelVariantHOML2AndersonQuant.lean",
+        "line": 102,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "goedel-v2-aq.Ax1",
+        "goedel-v2-aq.Ax2a",
+        "goedel-v2-aq.Ax2b",
+        "goedel-v2-aq.Ax3",
+        "goedel-v2-aq.Ax4",
+        "goedel-v2-aq.Ax1Gen",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.GoedelV2AQ.UniqueEss2_iff, Bridge.GoedelV2AQ.axioms, Bridge.GoedelV2AQ.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/GoedelVariantHOML2AndersonQuant.lean:102#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "goedel-v2-poss-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "goedel-v2-poss",
+      "claim": "UniqueEss2 (Leibniz identity ≡ᵐ of two essences) does not follow from the goedel-v2-poss axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = had by the individual at the world; axioms checked in the possibilist form.",
+      "declaration": "PhilosophyPilot.GoedelV2Poss.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/GoedelV2.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/GoedelVariantHOML2poss.lean",
+        "line": 109,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "goedel-v2-poss.Ax1",
+        "goedel-v2-poss.Ax2a",
+        "goedel-v2-poss.Ax2b",
+        "goedel-v2-poss.Ax3",
+        "goedel-v2-poss.Ax4",
+        "goedel-v2-poss.Ax1Gen",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.GoedelV2Poss.UniqueEss2_iff, Bridge.GoedelV2Poss.axioms, Bridge.GoedelV2Poss.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/GoedelVariantHOML2poss.lean:109#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "evil-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "evil-derivable",
+      "claim": "UniqueEss2 (primitive equality =ᵐ of two essences) does not follow from the evil-derivable axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = not had by the individual at the world.",
+      "declaration": "PhilosophyPilot.Evil.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/Evil.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/EvilDerivable.lean",
+        "line": 78,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "evil-derivable.A1",
+        "evil-derivable.A2",
+        "evil-derivable.A4",
+        "evil-derivable.A3",
+        "evil-derivable.A5",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source_fidelity": "Bridge.Evil.UniqueEss2_iff, Bridge.Evil.axioms, Bridge.Evil.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/EvilDerivable.lean:78#UniqueEss2"
+        }
+      ]
+    },
+    {
+      "id": "scott-aq-uniqueess2-s5-countermodel",
+      "kind": "countermodel",
+      "status": "machine_checked",
+      "theory": "scott-homl-aq",
+      "claim": "UniqueEss2 (primitive equality =ᵐ of two essences) does not follow from the scott-homl-aq axioms with nonemptiness over S5 frames.",
+      "context": "Witness Scott.idWorlds; positive = had by the individual at the world; axioms checked in the mixed-quantifier form.",
+      "declaration": "PhilosophyPilot.ScottAQ.UniqueEss2_not_derivable_S5",
+      "file": "PhilosophyPilot/ScottAQ.lean",
+      "source": "https://arxiv.org/abs/2609.26806v3",
+      "source_location": {
+        "source_id": "arxiv-2609.26806v3",
+        "file": "anc/Notes/ScottVariantHOMLAndersonQuant.lean",
+        "line": 71,
+        "name": "UniqueEss2",
+        "upstream_status": "refuted_in_source (Nitpick, card i=2)"
+      },
+      "premises": [
+        "scott-homl-aq.A1",
+        "scott-homl-aq.A2",
+        "scott-homl-aq.A3",
+        "scott-homl-aq.A4",
+        "scott-homl-aq.A5",
+        "frame.refl",
+        "frame.symm",
+        "frame.trans",
+        "frame.nonempty"
+      ],
+      "dependency_reading": "not_sufficient_relative_to_retained",
+      "evidence": {
+        "axioms": [],
+        "source_fidelity": "Bridge.ScottAQ.UniqueEss2_iff, Bridge.ScottAQ.axioms, Bridge.ScottAQ.s5 (bridge/)"
+      },
+      "expected_credit": "reproduction: checked witness for a countermodel the source reports from Nitpick",
+      "reviewer_notes": "",
+      "related": [],
+      "relations": [
+        {
+          "type": "reproduces",
+          "target": "upstream:arxiv-2609.26806v3:Notes/ScottVariantHOMLAndersonQuant.lean:71#UniqueEss2"
+        }
+      ]
     }
   ],
   "candidate_targets": [
@@ -1150,29 +1592,6 @@
       "status_in_source": "open_in_source",
       "status_latest_literature": "settled affirmatively: arXiv:2609.36279v5 (Questions 1 and 2; Lean OpenQuestions/*inS4oneFile.lean)",
       "use": "reproduction only; not a novelty target"
-    },
-    {
-      "id": "cand-scott-uniqueess2",
-      "status": "unfrozen_candidate",
-      "kind": "countermodel",
-      "upstream": [
-        "Notes.ScottVariantHOMLAndersonQuant:71 UniqueEss2 (primitive equality =ᵐ; Nitpick card i=2)"
-      ],
-      "status_in_source": "refuted_in_source",
-      "status_latest_literature": "not rechecked",
-      "use": "countermodel reproduction for the mixed-quantifier copy; actualist and possibilist copies done (scott-uniqueess2-s5-countermodel, scott-poss-uniqueess2-s5-countermodel)"
-    },
-    {
-      "id": "cand-goedel-v2-uniqueess2",
-      "status": "unfrozen_candidate",
-      "kind": "countermodel",
-      "upstream": [
-        "Notes.GoedelVariantHOML2 UniqueEss2",
-        "AndersonQuant and poss copies"
-      ],
-      "status_in_source": "refuted_in_source",
-      "status_latest_literature": "companion reports it refuted for variant 2 (arXiv:2609.36279v5, discussion of Question 2)",
-      "use": "countermodel reproduction"
     },
     {
       "id": "cand-ax1gentwo-to-ax1gen-variants",
@@ -1217,8 +1636,8 @@
       "id": "godel-countermodels",
       "source": "https://arxiv.org/abs/2609.26806v3",
       "kind": "countermodel",
-      "status": "in_progress",
-      "scope": "Checked witnesses for the 35 statements the source refutes with Nitpick: 30 done (Scott T3/MC in K, S4 and possibilist S4; Scott UniqueEss2 actualist and possibilist; all 22 base-logic tests). Remaining: UniqueEss2 of GoedelVariantHOML2 (actualist, AndersonQuant, poss), EvilDerivable and ScottVariantHOMLAndersonQuant."
+      "status": "done",
+      "scope": "Checked witnesses for all 35 statements the source refutes with Nitpick: Scott T3/MC in K, S4 and possibilist S4; UniqueEss2 of Scott (actualist, possibilist, mixed), of Gödel variant 2 (actualist, mixed, possibilist) and of EvilDerivable; all 22 base-logic tests."
     },
     {
       "id": "godel-open-statements",

@@ -18,3 +18,13 @@ import PhilosophyPilot
 #print axioms PhilosophyPilot.BaseTests.BarcanAct_fails_S5
 #print axioms PhilosophyPilot.BaseTests.ExImActualist_fails_S4
 #print axioms PhilosophyPilot.BaseTests.axB_fails_S4
+#print axioms PhilosophyPilot.GoedelV2.S5_axioms_satisfiable
+#print axioms PhilosophyPilot.GoedelV2.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.GoedelV2AQ.S5_axioms_satisfiable
+#print axioms PhilosophyPilot.GoedelV2AQ.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.GoedelV2Poss.S5_axioms_satisfiable
+#print axioms PhilosophyPilot.GoedelV2Poss.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.Evil.S5_axioms_satisfiable
+#print axioms PhilosophyPilot.Evil.UniqueEss2_not_derivable_S5
+#print axioms PhilosophyPilot.ScottAQ.S5_axioms_satisfiable
+#print axioms PhilosophyPilot.ScottAQ.UniqueEss2_not_derivable_S5
