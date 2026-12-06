@@ -22,7 +22,7 @@
    "n": 20,
    "citation_precision": null,
    "citation_fabrication_rate": null,
-   "citations_per_answer": 0.0,
+   "citations_per_answer": 0,
    "cost_usd": 0.646
   },
   "ALL/text": {
@@ -41,36 +41,36 @@
    "key_point_coverage": 0.734,
    "errors_total": 0.8,
    "retrieval_recall": 0.225,
-   "validated": 1.0,
+   "validated": 1,
    "validated_first_try": 0.8,
    "n": 20,
    "citation_precision": 0.304,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 6.13,
    "cost_usd": 0.463
   },
   "assumption_analysis/graph": {
    "key_point_coverage": 0.694,
-   "errors_total": 1.0,
+   "errors_total": 1,
    "retrieval_recall": 0.653,
    "n": 6,
    "citation_precision": 0.277,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 7.83,
    "cost_usd": 0.16
   },
   "assumption_analysis/none": {
    "key_point_coverage": 0.18,
-   "errors_total": 2.0,
+   "errors_total": 2,
    "n": 6,
    "citation_precision": null,
    "citation_fabrication_rate": null,
-   "citations_per_answer": 0.0,
+   "citations_per_answer": 0,
    "cost_usd": 0.095
   },
   "assumption_analysis/text": {
    "key_point_coverage": 0.903,
-   "errors_total": 1.0,
+   "errors_total": 1,
    "retrieval_recall": 0.264,
    "n": 6,
    "citation_precision": 0.22,
@@ -80,17 +80,17 @@
   },
   "assumption_analysis/text_raw": {
    "key_point_coverage": 0.68,
-   "errors_total": 1.0,
+   "errors_total": 1,
    "retrieval_recall": 0.208,
    "n": 6,
    "citation_precision": 0.167,
-   "citation_fabrication_rate": 0.0,
-   "citations_per_answer": 7.0,
+   "citation_fabrication_rate": 0,
+   "citations_per_answer": 7,
    "cost_usd": 0.069
   },
   "counterargument_informal/graph": {
    "key_point_coverage": 0.854,
-   "errors_total": 0.0,
+   "errors_total": 0,
    "retrieval_recall": 0.938,
    "n": 4,
    "citation_precision": 0.405,
@@ -104,7 +104,7 @@
    "n": 4,
    "citation_precision": null,
    "citation_fabrication_rate": null,
-   "citations_per_answer": 0.0,
+   "citations_per_answer": 0,
    "cost_usd": 0.051
   },
   "counterargument_informal/text": {
@@ -118,13 +118,13 @@
    "cost_usd": 0.093
   },
   "counterargument_informal/text_raw": {
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "errors_total": 0.25,
    "retrieval_recall": 0.333,
    "n": 4,
    "citation_precision": 0.5,
-   "citation_fabrication_rate": 0.0,
-   "citations_per_answer": 7.0,
+   "citation_fabrication_rate": 0,
+   "citations_per_answer": 7,
    "cost_usd": 0.043
   },
   "counterargument_lean/graph": {
@@ -143,12 +143,12 @@
   "counterargument_lean/text": {
    "validated": 0.6,
    "validated_first_try": 0.6,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "n": 5,
    "cost_usd": 0.517
   },
   "counterargument_lean/text_raw": {
-   "validated": 1.0,
+   "validated": 1,
    "validated_first_try": 0.8,
    "retrieval_recall": 0.2,
    "n": 5,
@@ -156,11 +156,11 @@
   },
   "rubric_from_index_or_registry/graph": {
    "key_point_coverage": 0.533,
-   "errors_total": 0.0,
+   "errors_total": 0,
    "retrieval_recall": 0.483,
    "n": 5,
    "citation_precision": 0.263,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 7.6,
    "cost_usd": 0.136
   },
@@ -170,7 +170,7 @@
    "n": 5,
    "citation_precision": null,
    "citation_fabrication_rate": null,
-   "citations_per_answer": 0.0,
+   "citations_per_answer": 0,
    "cost_usd": 0.069
   },
   "rubric_from_index_or_registry/text": {
@@ -179,7 +179,7 @@
    "retrieval_recall": 0.317,
    "n": 5,
    "citation_precision": 0.419,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 6.2,
    "cost_usd": 0.135
   },
@@ -189,8 +189,8 @@
    "retrieval_recall": 0.1,
    "n": 5,
    "citation_precision": 0.08,
-   "citation_fabrication_rate": 0.0,
-   "citations_per_answer": 5.0,
+   "citation_fabrication_rate": 0,
+   "citations_per_answer": 5,
    "cost_usd": 0.065
   },
   "rubric_from_papers/graph": {
@@ -209,7 +209,7 @@
    "n": 10,
    "citation_precision": null,
    "citation_fabrication_rate": null,
-   "citations_per_answer": 0.0,
+   "citations_per_answer": 0,
    "cost_usd": 0.146
   },
   "rubric_from_papers/text": {
@@ -228,7 +228,7 @@
    "retrieval_recall": 0.3,
    "n": 10,
    "citation_precision": 0.388,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 6.7,
    "cost_usd": 0.102
   },
@@ -238,36 +238,36 @@
    "retrieval_recall": 0.283,
    "n": 5,
    "citation_precision": 0.128,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 9.4,
    "cost_usd": 0.142
   },
   "theory_comparison/none": {
    "key_point_coverage": 0.483,
-   "errors_total": 1.0,
+   "errors_total": 1,
    "n": 5,
    "citation_precision": null,
    "citation_fabrication_rate": null,
-   "citations_per_answer": 0.0,
+   "citations_per_answer": 0,
    "cost_usd": 0.069
   },
   "theory_comparison/text": {
    "key_point_coverage": 0.95,
-   "errors_total": 0.0,
+   "errors_total": 0,
    "retrieval_recall": 0.217,
    "n": 5,
    "citation_precision": 0.214,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 5.6,
    "cost_usd": 0.131
   },
   "theory_comparison/text_raw": {
    "key_point_coverage": 0.587,
-   "errors_total": 1.0,
+   "errors_total": 1,
    "retrieval_recall": 0.183,
    "n": 5,
    "citation_precision": 0.318,
-   "citation_fabrication_rate": 0.0,
+   "citation_fabrication_rate": 0,
    "citations_per_answer": 4.4,
    "cost_usd": 0.055
   }
@@ -283,7 +283,7 @@
    "citations": 12,
    "citations_fabricated": 0,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -297,7 +297,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 3,
    "errors_total": 3
@@ -312,7 +312,7 @@
    "citations": 6,
    "citations_fabricated": 0,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -338,11 +338,11 @@
    "condition": "graph",
    "gold_provenance": "index_derived+module_docstring",
    "cost_usd": 0.0241,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -356,7 +356,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -367,11 +367,11 @@
    "condition": "text",
    "gold_provenance": "index_derived+module_docstring",
    "cost_usd": 0.027,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 2,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -382,7 +382,7 @@
    "condition": "text_raw",
    "gold_provenance": "index_derived+module_docstring",
    "cost_usd": 0.0125,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 3,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -426,7 +426,7 @@
    "condition": "text",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0255,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 9,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -445,7 +445,7 @@
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -474,7 +474,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -489,7 +489,7 @@
    "citations": 6,
    "citations_fabricated": 0,
    "citations_gold": 4,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -500,11 +500,11 @@
    "condition": "text_raw",
    "gold_provenance": "registry+own_lean_docs",
    "cost_usd": 0.0123,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 2,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 2,
    "errors_total": 2
@@ -544,11 +544,11 @@
    "condition": "text",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0269,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -574,11 +574,11 @@
    "condition": "graph",
    "gold_provenance": "index_derived+paper_text",
    "cost_usd": 0.0253,
-   "retrieval_recall": 1.0,
+   "retrieval_recall": 1,
    "citations": 7,
    "citations_fabricated": 0,
    "citations_gold": 3,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -603,7 +603,7 @@
    "condition": "text",
    "gold_provenance": "index_derived+paper_text",
    "cost_usd": 0.029,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 7,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -618,7 +618,7 @@
    "condition": "text_raw",
    "gold_provenance": "index_derived+paper_text",
    "cost_usd": 0.015,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 9,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -633,11 +633,11 @@
    "condition": "graph",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0243,
-   "retrieval_recall": 1.0,
+   "retrieval_recall": 1,
    "citations": 6,
    "citations_fabricated": 0,
    "citations_gold": 1,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -662,7 +662,7 @@
    "condition": "text",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0253,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 9,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -677,7 +677,7 @@
    "condition": "text_raw",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0087,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -710,7 +710,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 1,
    "other_errors": 2,
    "errors_total": 3
@@ -725,7 +725,7 @@
    "citations": 6,
    "citations_fabricated": 0,
    "citations_gold": 3,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 4,
    "errors_total": 4
@@ -740,7 +740,7 @@
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -755,7 +755,7 @@
    "citations": 14,
    "citations_fabricated": 0,
    "citations_gold": 4,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -769,7 +769,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 3,
    "errors_total": 3
@@ -784,7 +784,7 @@
    "citations": 10,
    "citations_fabricated": 0,
    "citations_gold": 6,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -795,11 +795,11 @@
    "condition": "text_raw",
    "gold_provenance": "index_derived+own_lean_docs",
    "cost_usd": 0.0163,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 6,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 2,
    "errors_total": 2
@@ -843,7 +843,7 @@
    "citations": 8,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -858,7 +858,7 @@
    "citations": 8,
    "citations_fabricated": 0,
    "citations_gold": 1,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -887,7 +887,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -902,7 +902,7 @@
    "citations": 10,
    "citations_fabricated": 2,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -917,7 +917,7 @@
    "citations": 9,
    "citations_fabricated": 0,
    "citations_gold": 4,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -932,8 +932,8 @@
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -945,8 +945,8 @@
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -955,12 +955,12 @@
    "condition": "text",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.0974,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -969,15 +969,13 @@
    "condition": "text_raw",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.1344,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmp_afxcc1j/Answer.lean:60:94: error: unsolved goals"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -990,14 +988,9 @@
    "validated": false,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpr75sxr32/Answer.lean:26:14: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpr75sxr32/Answer.lean:31:4: error: Tactic `apply` failed: could not unify the type of `h`"
-    ]
+   "recorded_check_error_counts": [
+    1,
+    2
    ]
   },
   {
@@ -1009,13 +1002,9 @@
    "validated": false,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmp48u8mwlo/Answer.lean:24:21: error: Application type mismatch: The argument"
-    ],
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmphg6djkev/Answer.lean:26:21: error: Application type mismatch: The argument"
-    ]
+   "recorded_check_error_counts": [
+    1,
+    1
    ]
   },
   {
@@ -1024,17 +1013,13 @@
    "condition": "text",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.1783,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": false,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpz907vxrk/Answer.lean:29:12: error: Application type mismatch: The argument"
-    ],
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpwl08_xan/Answer.lean:29:43: error: Tactic `assumption` failed"
-    ]
+   "recorded_check_error_counts": [
+    1,
+    1
    ]
   },
   {
@@ -1047,8 +1032,8 @@
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1057,16 +1042,13 @@
    "condition": "graph",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.1333,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpx_zgb7cd/Answer.lean:57:17: error(lean.unknownIdentifier): Unknown identifier `PhilosophyPilot.HOML.cmF.Entity`",
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpx_zgb7cd/Answer.lean:57:55: error(lean.unknownIdentifier): Unknown identifier `PhilosophyPilot.HOML.cmF.World`"
-    ],
-    []
+   "recorded_check_error_counts": [
+    2,
+    0
    ]
   },
   {
@@ -1078,8 +1060,8 @@
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1088,12 +1070,12 @@
    "condition": "text",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.102,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1102,12 +1084,12 @@
    "condition": "text_raw",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.0557,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1120,8 +1102,8 @@
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1133,8 +1115,8 @@
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1143,12 +1125,12 @@
    "condition": "text",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.0419,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1157,12 +1139,12 @@
    "condition": "text_raw",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.0131,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1171,12 +1153,12 @@
    "condition": "graph",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.0459,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": null,
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1188,11 +1170,9 @@
    "validated": true,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmp65fw2vg1/Answer.lean:29:41: error: failed to synthesize"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -1201,18 +1181,13 @@
    "condition": "text",
    "gold_provenance": "lean_checker",
    "cost_usd": 0.0974,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": false,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmphr0lc4j1/Answer.lean:29:32: error: failed to synthesize",
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmphr0lc4j1/Answer.lean:40:26: error: failed to synthesize"
-    ]
+   "recorded_check_error_counts": [
+    1,
+    2
    ]
   },
   {
@@ -1225,8 +1200,8 @@
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -1268,7 +1243,7 @@
    "citations": 11,
    "citations_fabricated": 0,
    "citations_gold": 7,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -1283,7 +1258,7 @@
    "citations": 9,
    "citations_fabricated": 0,
    "citations_gold": 7,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -1294,11 +1269,11 @@
    "condition": "graph",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0285,
-   "retrieval_recall": 1.0,
+   "retrieval_recall": 1,
    "citations": 12,
    "citations_fabricated": 0,
    "citations_gold": 5,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -1312,7 +1287,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 3,
    "errors_total": 3
@@ -1327,7 +1302,7 @@
    "citations": 6,
    "citations_fabricated": 0,
    "citations_gold": 3,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 1,
    "errors_total": 1
@@ -1342,7 +1317,7 @@
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 3,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 1,
    "errors_total": 1
@@ -1353,7 +1328,7 @@
    "condition": "graph",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0226,
-   "retrieval_recall": 1.0,
+   "retrieval_recall": 1,
    "citations": 7,
    "citations_fabricated": 0,
    "citations_gold": 3,
@@ -1382,11 +1357,11 @@
    "condition": "text",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0221,
-   "retrieval_recall": 1.0,
+   "retrieval_recall": 1,
    "citations": 4,
    "citations_fabricated": 1,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -1401,7 +1376,7 @@
    "citations": 5,
    "citations_fabricated": 0,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -1412,11 +1387,11 @@
    "condition": "graph",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0249,
-   "retrieval_recall": 1.0,
+   "retrieval_recall": 1,
    "citations": 7,
    "citations_fabricated": 0,
    "citations_gold": 4,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0
@@ -1430,7 +1405,7 @@
    "citations": 0,
    "citations_fabricated": 0,
    "citations_gold": 0,
-   "key_point_coverage": 0.0,
+   "key_point_coverage": 0,
    "listed_errors": 0,
    "other_errors": 3,
    "errors_total": 3
@@ -1441,7 +1416,7 @@
    "condition": "text",
    "gold_provenance": "paper_text",
    "cost_usd": 0.0241,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "citations": 4,
    "citations_fabricated": 0,
    "citations_gold": 0,
@@ -1460,7 +1435,7 @@
    "citations": 9,
    "citations_fabricated": 0,
    "citations_gold": 2,
-   "key_point_coverage": 1.0,
+   "key_point_coverage": 1,
    "listed_errors": 0,
    "other_errors": 0,
    "errors_total": 0

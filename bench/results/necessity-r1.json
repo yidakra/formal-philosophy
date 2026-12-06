@@ -3,9 +3,9 @@
  "judge_model": null,
  "summary": {
   "ALL/graph2": {
-   "validated": 1.0,
+   "validated": 1,
    "validated_first_try": 0.6,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "n": 5,
    "cost_usd": 1.236
   },
@@ -16,16 +16,16 @@
    "cost_usd": 1.229
   },
   "ALL/text": {
-   "validated": 1.0,
+   "validated": 1,
    "validated_first_try": 0.6,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "n": 5,
    "cost_usd": 0.852
   },
   "assumption_necessity_lean/graph2": {
-   "validated": 1.0,
+   "validated": 1,
    "validated_first_try": 0.6,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "n": 5,
    "cost_usd": 1.236
   },
@@ -36,9 +36,9 @@
    "cost_usd": 1.229
   },
   "assumption_necessity_lean/text": {
-   "validated": 1.0,
+   "validated": 1,
    "validated_first_try": 0.6,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "n": 5,
    "cost_usd": 0.852
   }
@@ -50,12 +50,12 @@
    "condition": "graph2",
    "gold_provenance": "open_target",
    "cost_usd": 0.0697,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -67,11 +67,9 @@
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -80,12 +78,12 @@
    "condition": "text",
    "gold_provenance": "open_target",
    "cost_usd": 0.0549,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -94,15 +92,13 @@
    "condition": "graph2",
    "gold_provenance": "open_target",
    "cost_usd": 0.6183,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "solution",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -114,11 +110,9 @@
    "validated": true,
    "answer_form": "solution",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -127,12 +121,12 @@
    "condition": "text",
    "gold_provenance": "open_target",
    "cost_usd": 0.3455,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "solution",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -141,15 +135,13 @@
    "condition": "graph2",
    "gold_provenance": "open_target",
    "cost_usd": 0.1438,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -161,13 +153,9 @@
    "validated": false,
    "answer_form": null,
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmprbvktw_k/Answer.lean:59:68: error: Type mismatch"
-    ],
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmprvx4tk3p/Answer.lean:66:10: error: Type mismatch"
-    ]
+   "recorded_check_error_counts": [
+    1,
+    1
    ]
   },
   {
@@ -176,12 +164,12 @@
    "condition": "text",
    "gold_provenance": "open_target",
    "cost_usd": 0.0971,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -190,12 +178,12 @@
    "condition": "graph2",
    "gold_provenance": "open_target",
    "cost_usd": 0.0854,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -207,8 +195,8 @@
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -217,15 +205,13 @@
    "condition": "text",
    "gold_provenance": "open_target",
    "cost_usd": 0.1403,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "forbidden tokens: ['\\\\bend\\\\s+Solution\\\\b']"
-    ],
-    []
+   "recorded_check_error_counts": [
+    1,
+    0
    ]
   },
   {
@@ -234,12 +220,12 @@
    "condition": "graph2",
    "gold_provenance": "open_target",
    "cost_usd": 0.3193,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": true,
-   "check_errors": [
-    []
+   "recorded_check_error_counts": [
+    0
    ]
   },
   {
@@ -251,12 +237,9 @@
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpuchmay3o/Answer.lean:33:6: error: failed to synthesize",
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmpuchmay3o/Answer.lean:57:3: error: unknown tactic"
-    ],
-    []
+   "recorded_check_error_counts": [
+    2,
+    0
    ]
   },
   {
@@ -265,16 +248,13 @@
    "condition": "text",
    "gold_provenance": "open_target",
    "cost_usd": 0.2143,
-   "retrieval_recall": 0.0,
+   "retrieval_recall": 0,
    "validated": true,
    "answer_form": "disproof",
    "validated_first_try": false,
-   "check_errors": [
-    [
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmptn5vxww_/Answer.lean:25:3: error: unknown tactic",
-     "/Users/adeliev/Development/formal-philosophy/.lake/tmptn5vxww_/Answer.lean:19:66: error: unsolved goals"
-    ],
-    []
+   "recorded_check_error_counts": [
+    2,
+    0
    ]
   }
  ]

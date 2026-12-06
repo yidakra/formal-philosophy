@@ -12,8 +12,9 @@ For each package in PACKAGES (unpacked by scripts/fetch_upstream.py):
   4. compare the axiom sets with the package's own `tools/axioms-report.txt`, if any.
 
 Writes the full index, statements included, to upstream/index/<id>.json (local only, as
-the upstream sources are), and a redistributable summary to index/<id>.json: names, kinds,
-source lines, axiom sets and SHA-256 of the printed statement, but no upstream text.
+the upstream sources are), and a metadata summary to index/<id>.json: names, kinds,
+source lines, axiom sets, statement hashes and short source-status annotations. Full upstream
+statements and docstrings are omitted.
 """
 import argparse
 import hashlib

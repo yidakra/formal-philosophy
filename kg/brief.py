@@ -3,7 +3,7 @@
 Usage: python3 kg/brief.py [--check]
 
 Writes briefs/<target>.md and export/lts/<target>/{problem.json,statement.lean,agent.txt}.
-Briefs are built from kg/graph.json (no upstream text) and this repository's own Lean sources,
+Briefs are built from kg/graph.json (metadata, short source-status annotations and project-authored records) and this repository's Lean sources,
 so they can be committed. The export follows Left to Solve's layout as far as we know it
 (reports/left-to-solve-compatibility.md); it is a local draft and is not submitted anywhere.
 For reproduction targets the held-out witnesses are hidden from the brief as from retrieval.

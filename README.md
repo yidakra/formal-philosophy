@@ -1,60 +1,111 @@
-# Formal Philosophy Pilot
+# Formal Philosophy
 
-An experimental research infrastructure for source-grounded philosophical formalization, argument analysis and collaborative human-AI research. The initial pilot focuses on computational metaphysics and explores philosophy as a proposed additional discipline within Left to Solve. The project is currently independent, and the integration is a proposal.
+A research project investigating how humans and AI agents can develop, challenge and extend philosophical knowledge through source-grounded argument reconstruction, formal verification and collaborative research.
 
-- [Project proposal](PROPOSAL.md)
-- [Long-term research roadmap](docs/long-term-roadmap.md)
+Philosophical progress depends on understanding the assumptions of a theory, its historical context, competing interpretations and existing objections. Formal Philosophy aims to make that knowledge accessible to researchers and agents, with a record of what has been verified, what remains disputed and what new questions arise.
 
-The pilot includes reproductions of established results and preliminary machine-checked investigations whose novelty and philosophical significance remain unreviewed.
+**[Proposal: a philosophy research discipline for Left to Solve](PROPOSAL.md)**
 
-## Run locally
+The project proposes philosophy as an additional discipline within [Left to Solve](https://lefttosolve.com/), alongside mathematics and physics. The repository is an independent experimental prototype; integration and scholarly collaboration remain proposals.
 
-Requires elan and Python 3.9+ (standard library only). The toolchain is pinned to Lean 4.33.1, the version both upstream packages use.
+## Initial pilot: computational metaphysics
+
+The initial corpus draws on formal studies of Gödel's and Scott's ontological arguments. This domain provides established formalizations, competing axiom systems and precise proof and countermodel targets.
+
+| Component | Preliminary results |
+|---|---:|
+| Corresponding upstream formal statements reproduced and compared | 548 |
+| Agreement with upstream theorem axiom reports | 294/294 |
+| Previously reported refutations with checked countermodels | 35/35 |
+| Knowledge graph nodes | 3,162 |
+| Knowledge graph edges | 14,480 |
+| Frozen formal research targets | 10 |
+
+Five of the targets investigate the necessity of the assumptions in one variant of Gödel's ontological argument. Checked answers establish that one assumption can be removed and the remaining four are necessary relative to the retained assumptions. Two countermodels rely on empty actual domains at particular worlds. All candidate research contributions await independent review.
+
+An exploratory retrieval experiment on eight held-out questions found that BM25 over the source papers outperformed graph retrieval (0.84 vs 0.53 key-point coverage with full paragraph coverage). The structured corpus nevertheless enabled dependency analysis, frozen research targets and a formal verification loop. Future experiments will test combining ordinary literature retrieval with on-demand graph queries.
+
+See the [baseline report](reports/stage1-baseline.md), [knowledge graph and evaluation report](reports/stage3-knowledge-graph.md) and [preliminary technical report on variant 3′](reports/ax1genboxtwo-note.md). These are local experimental results, not independently reviewed findings.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Source literature and formal libraries"] --> B["Source-grounded reconstructions"]
+    B --> C["Lean proofs and countermodels"]
+    B --> D["Versioned philosophical knowledge graph"]
+    C --> D
+    D --> E["Research briefs and structural queries"]
+    A --> F["Literature retrieval"]
+    F --> G["Human and AI researchers"]
+    E --> G
+    G --> H["Formal verification and scholarly review"]
+    H --> D
+```
+
+The formal library records conditional claims and explicit hypotheses. The graph links theory versions, formal dependencies, sources, objections and interpretations. Machine-derived relations are distinguished from heuristic and curated relations. Researchers can query the corpus through Python, CLI or a read-only MCP interface.
+
+The [compatibility study](reports/left-to-solve-compatibility.md) describes how existing Left to Solve coordination and verification mechanisms might support this research workflow. [Draft problem exports](export/lts/) demonstrate a proposed format, not a deployed integration or a list of unsolved problems.
+
+| Directory | Purpose |
+|---|---|
+| `PhilosophyPilot/` | Parameterized higher-order modal logic, theories and checked results |
+| `Targets/` | Frozen statements and checked answers |
+| `bridge/`, `companion/` | Fidelity checks and proof reproductions against locally fetched upstream libraries |
+| `index/`, `registry/` | Declaration metadata, assumptions and result records |
+| `kg/` | Graph generation, schema, query interface, MCP server and text search |
+| `bench/` | Retrieval benchmark, scoring tools and quantitative results |
+| `briefs/`, `export/lts/` | Generated research briefs and draft task exports |
+| `provenance/`, `scripts/`, `tests/` | Source locks, reproduction, checking and tests |
+
+## Reproduce the pilot
+
+Requires elan and Python 3.9+ (standard library only). The Lean toolchain is pinned to 4.33.1.
 
 ```sh
 lake build
-lake env lean Audit.lean                  # axiom dependencies of the accepted results
-python3 scripts/check_registry.py --lean  # registry structure + #print axioms per result
+lake env lean Audit.lean
+python3 scripts/check_registry.py --lean
 python3 -m unittest discover -s tests
 ```
 
-Full baseline (fetch and verify upstream, build it as shipped, index it, check source fidelity):
+The complete baseline fetches checksum-pinned upstream archives, reproduces their builds, indexes declarations and checks fidelity:
 
 ```sh
 ./scripts/reproduce.sh
 ```
 
-Results and versions are recorded in [reports/stage1-baseline.md](reports/stage1-baseline.md).
+Check the generated graph and research briefs:
 
-## Layout
+```sh
+python3 kg/build.py --check
+python3 kg/brief.py --check
+```
 
-- `PhilosophyPilot/HOML.lean`: parameterized embedding of higher-order modal logic. Frame, domains and frame conditions are hypotheses, never postulates.
-- `PhilosophyPilot/Scott.lean`: Scott's variant. `T3` is proved on symmetric frames and refuted over S4 and K by a checked two-world witness.
-- `PhilosophyPilot/ScottPoss.lean`: the possibilist version of Scott's variant, a separate theory version.
-- `PhilosophyPilot/BaseTests.lean`: countermodels for the base-logic tests (Barcan formulas, existential import, B and 5 in S4, ...).
-- `PhilosophyPilot/ScottAQ.lean`, `GoedelV2.lean`, `Evil.lean`: the mixed-quantifier Scott version, Gödel variant 2 (actualist, mixed, possibilist) and the Evil variant, each with a checked S5 countermodel to `UniqueEss2`.
-- `PhilosophyPilot/GoedelV3Plain.lean`: variant 3′ under `Ax1GenBoxTwo`, a hypothesis bundle over arbitrary frames. It derives `G_ex` and modal collapse in K; the proof passes the companion paper's hybrid audit, but its hybrid-free status requires independent review. arXiv:2609.36279v5 states that `G_ex` there is open hybrid-free, and derives the collapse only with a nominal. The proof also shows that every model has a single world (`one_world`). It is a candidate nominal-free route to a known collapse, with limited philosophical significance. Independent review remains outstanding.
-- `PhilosophyPilot/GoedelV3PlainNecessity.lean`: which hypotheses of `GoedelV3Plain.g_ex` are needed. `Ax2b` is not; the other four are, relative to the rest, by checked countermodels. Not reviewed.
-- `companion/`: checks against the companion paper's Lean package (arXiv:2609.36279v5). It has proofs of its six `openproblem` examples, the upstream-setting copy of the `Ax1GenBoxTwo` result, and a fidelity bridge for `GoedelV3Plain`. Run `scripts/companion_check.sh`; it needs the local upstream copy.
-- `bridge/`: a separate lake package that checks our statements are definitionally the upstream ones. Needs `upstream/`.
-- `provenance/upstream.lock.json`: pinned upstream archives (URL, version, sha256, license status).
-- `scripts/fetch_upstream.py`: downloads and verifies the archives into `upstream/` (gitignored, never committed).
-- `scripts/lint_lean.py`: flags build-time code execution, `sorry`/kernel bypasses, postulates and custom syntax.
-- `tools/DeclIndex.lean`, `scripts/index_upstream.py`: declaration index with `collectAxioms` closures. `index/*.json` holds the redistributable view: names, axiom sets, hashes, no upstream text.
-- `registry/tasks.json`: results (schema v2) and unfrozen candidate targets.
-- `kg/`: the knowledge graph (Stage 3). `kg/build.py` builds `kg/graph.json` from the index, the registry and the curated arguments in `kg/curated.json`. Every edge records its basis: machine-checked, textual, registry, heuristic or curated and unreviewed ([kg/schema.md](kg/schema.md)). `kg/query.py` and `kg/mcp_server.py` give agents read-only access; `kg/textsearch.py` is the BM25 baseline.
-- `Targets/`, `registry/targets.json`: frozen research targets. Five ask whether a hypothesis of the `Ax1GenBoxTwo` result is needed (answered, `Targets/Answers.lean`); five reproduce known countermodels for the benchmark. `kg/brief.py` writes an agent brief per target to `briefs/`, and a local Left to Solve draft to `export/lts/` (not submitted). `scripts/check_solution.py TARGET FILE` checks an answer.
-- `bench/`: the retrieval benchmark: development items (`items.json`), held-out items (`heldout.json`), the open necessity targets (`necessity.json`), runner, scorer and per-run scores in `bench/results/`. Raw answers stay in `upstream/bench-runs/`.
-- `reports/`: [Stage 1 baseline](reports/stage1-baseline.md), [Stage 3 knowledge graph and benchmark](reports/stage3-knowledge-graph.md), [Left to Solve compatibility](reports/left-to-solve-compatibility.md) and the unreviewed [note on the `Ax1GenBoxTwo` result](reports/ax1genboxtwo-note.md).
+The benchmark additionally requires a configured model CLI, local source archives and potentially paid model calls. See the [experiment report](reports/stage3-knowledge-graph.md) for reproduction commands and evaluation limitations.
 
-`scripts/check_registry.py --lean` rejects `sorryAx` and nonstandard axioms for machine-checked results. Still missing from a production checker: freezing reviewed statement types against solver edits, sandboxed builds, and the hybrid-witness audit the companion paper uses for anything outside `companion/` (`scripts/companion_check.sh` runs it there).
+The current checker is a research prototype. It pins the submitted answer to the frozen statement and audits dependencies, but production isolation and a trusted, immutable target environment remain necessary for accepting arbitrary external submissions. Do not execute untrusted Lean code outside an appropriate sandbox.
 
-## Sources
+## Long-term research directions
 
-- Benzmüller, arXiv:2609.26806 v3 (Lean 4 port of the Notes): https://arxiv.org/abs/2609.26806. The ancillary code has no separate license; it is kept local pending clarification.
-- Benzmüller, arXiv:2609.36279 v5 (companion; settles the Notes' ten open statements): https://arxiv.org/abs/2609.36279
-- Original Isabelle dataset (BSD): https://www.isa-afp.org/entries/Notes_On_Goedels_Ontological_Argument.html, release 2026-02-06.
-- Formal Papers and PaperLib: https://github.com/google-deepmind/formal-papers
-- Left to Solve: https://github.com/lefttosolve2/open-math-agents and https://lefttosolve.com/physics/verify
+The [research roadmap](docs/long-term-roadmap.md) describes extensions into epistemology, decision theory, the philosophy of intelligence and computation, mathematical ontology and continental philosophy. It also explores automated research-question discovery, adversarial research roles, versioned theories and a PubMed-inspired search infrastructure for philosophical arguments and literature.
 
-See [AGENTS.md](AGENTS.md) for contributor and verification guidance. Claims of novelty and upstream research submissions require appropriate scholarly review.
+## Contribution and verification standards
+
+Contributions should identify source passages, theory versions, explicit assumptions and the status of their claims. A machine-checked proof establishes a formal consequence; source fidelity, philosophical relevance and originality require separate assessment. Alternative interpretations can coexist, and countermodels establish limitations relative to their retained assumptions.
+
+See [contributor guidelines](AGENTS.md), the [graph schema](kg/schema.md) and the [research proposal](PROPOSAL.md). The project welcomes scholarly feedback on the proposed methodology and candidate results.
+
+## Sources and licensing
+
+The repository includes an [Apache-2.0 license](LICENSE). Third-party works and derived material remain subject to their own licenses and attribution requirements. The primary sources for the pilot are:
+
+- [Benzmüller, arXiv:2609.26806 v3](https://arxiv.org/abs/2609.26806), Lean 4 port of the Notes on Gödel's ontological argument.
+- [Benzmüller, arXiv:2609.36279 v5](https://arxiv.org/abs/2609.36279), companion study.
+- [Original Isabelle dataset](https://www.isa-afp.org/entries/Notes_On_Goedels_Ontological_Argument.html), Archive of Formal Proofs, release 2026-02-06 (BSD).
+- [Lindheim, Zenodo 23795772](https://zenodo.org/records/23795772), nominal-free proof methods (CC BY 4.0 as recorded in the technical report); adaptations are identified in the relevant files and report.
+- [Formal Papers and PaperLib](https://github.com/google-deepmind/formal-papers).
+- [Left to Solve](https://github.com/lefttosolve2/open-math-agents).
+
+The upstream source archives and full extracted statement indexes are fetched locally into the gitignored `upstream/` directory. Redistribution permissions for the ancillary Lean and Python sources remain unresolved. The committed index and graph contain declaration metadata, hashes, short factual source-status annotations and project-authored material; they omit full upstream source files, statement indexes and paper passages. The bridge and companion packages include formal statements and reconstructions referencing the upstream work. See the [source manifest](provenance/upstream.lock.json) and baseline report for details. The project's license does not override third-party rights.
+

@@ -3,7 +3,7 @@
 Usage: python3 kg/build.py [--check]
 
 Inputs (all committed): index/*.json (scripts/index_upstream.py), registry/tasks.json,
-kg/curated.json. Writes kg/graph.json (committed: names, hashes, locations, no upstream text)
+kg/curated.json. Writes kg/graph.json (committed: metadata, hashes, locations and short source-status annotations)
 and, when the local upstream copy exists, upstream/kg/graph_full.json (the same graph with
 statement text, docstrings and cited passages; never committed).
 
@@ -476,7 +476,7 @@ def attach_text(g, cur):
         d = by_id.get(nid)
         pos = (d or {}).get('pos') or {}
         # Source text: every declaration of ours, and upstream definitions, whose printed type
-        # alone does not show what they define (local only, like all upstream text).
+        # alone does not show what they define (local only, like full upstream passages).
         if d and pos.get('line') and (n.get('package') in OWN or n.get('role') == 'definition'):
             f = ROOT / SOURCE_DIR[n['package']] / (n['module'].replace('.', '/') + '.lean')
             lines = f.read_text(encoding='utf-8').splitlines()

@@ -1,8 +1,6 @@
-# Note: variant 3′ under `Ax1GenBoxTwo` has only one-world models
+# Preliminary technical report: variant 3′ under `Ax1GenBoxTwo` has only one-world models
 
-Status: machine-checked, **not reviewed**. Novelty, source fidelity of the informal reading and
-hybrid-freeness in the companion article's sense have not been reviewed by anyone but us. This
-note claims no novelty and is not for circulation; contacting the authors is the owner's decision.
+**Status:** Preliminary, machine-checked results awaiting independent scholarly review. This report documents a conditional formal derivation and its limitations. It makes no claim of novelty or of satisfaction of the companion article's hybrid-free criterion.
 
 ## The statement
 
@@ -66,16 +64,16 @@ v5 is the latest version, checked on 2026-12-06 (v1 28 Sep 2026, v5 1 Nov 2026).
 - The assessment (lines 1585–1595) repeats that the combined reading leaves `G_ex` open in
   variant 3′.
 
-What our proof adds, if anything:
+Candidate technical contribution:
 - `G_ex` and the collapse in variant 3′ under `Ax1GenBoxTwo` in K, without reflexivity.
 - A proof term whose witnesses are `λ_. q` and `λ_. ¬q` for the proposition at hand. v5's own
   detector, run on the upstream-setting copy (`companion/Companion/BoxTwoV3Plain.lean`, both
   modes), flags nothing. A negative control with a nominal witness is flagged.
 
-What it does not add:
+Relation to established results:
 - v5 already shows that variant 3′ has a single world under this reading, with a nominal and
   reflexivity. `one_world` reaches the same single world.
-- The open question is answered only by showing the models are trivial.
+- The derivation exploits the restriction to trivial models. Whether it meets the companion article's hybrid-free criterion remains unresolved.
 
 ## Relation to other work
 
@@ -111,7 +109,7 @@ What it does not add:
   a proof that the formula is a theorem of the modal logic. `one_world` itself uses a nominal;
   only `g_ex` and `mc` are candidates for the hybrid-free claim.
 - **Size.** The proof is short and assembles known lemmas. Experts may consider it immediate.
-  The expected credit is at most minor.
+  Its contribution beyond existing proofs remains to be assessed.
 - **Necessity of the hypotheses.** Five frozen targets ask whether `Ax2a`, `Ax2b`, `Ax3`, `Ax4`
   or `Ax1GenBoxTwo` can be dropped (`registry/targets.json`). All five now have checked answers
   (`PhilosophyPilot/GoedelV3PlainNecessity.lean`, unreviewed).
@@ -120,7 +118,7 @@ What it does not add:
     and `Ax4` use a world with no actual individual.
   - Details: [stage3-knowledge-graph.md](stage3-knowledge-graph.md).
 
-## Before anyone calls it new
+## Independent review requirements
 
 1. A literature check by a person, including v5's Isabelle sessions L and F and anything after
    November 2026.
@@ -128,5 +126,4 @@ What it does not add:
    checks the upstream Lean, not the formula in the paper.
 3. A decision whether the whole-term criterion of v5 (lines 1995–2040) is met, beyond the
    detector pass.
-4. If it holds up, the owner decides whether to tell the authors. No upstream contribution is made
-   from this repository.
+4. Expert assessment of the contribution in relation to existing results, including consultation with the relevant authors where appropriate.

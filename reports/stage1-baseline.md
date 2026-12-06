@@ -25,7 +25,7 @@ The AFP checksum equals the one recorded upstream in `anc/tools/afp-sources.sha2
 refuses an archive whose checksum differs, and refuses archive entries that are links or
 that escape the target directory. Nothing under `upstream/` is committed. The committed
 `index/*.json` files hold declaration names, kinds, line numbers, axiom sets and statement
-hashes, but no upstream text.
+hashes and short source-status annotations. Full upstream statements and source files are omitted.
 
 **Licensing question:** whether arXiv's CC BY 4.0 grant covers the ancillary Lean and Python
 code remains unresolved. Until redistribution permissions are clarified, these sources are fetched locally.

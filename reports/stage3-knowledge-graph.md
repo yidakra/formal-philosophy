@@ -40,7 +40,7 @@ Status: preliminary local experiment, pending independent review. The results ha
 | retrieval | `kg/query.py`, `kg/mcp_server.py`, `kg/textsearch.py` | search, neighbours, `claim_status`, `compare_theories`, `assumptions`, `countermodels`, `objections`, `context`; the same over MCP (stdio); a BM25 baseline |
 | targets | `Targets/*.lean`, `registry/targets.json`, `scripts/check_solution.py` | ten frozen statements (five necessity questions, five reproductions); the checker pins the statement as Left to Solve does with `type_of%`, allows only standard axioms, and bans held-out constants transitively |
 | briefs | `kg/brief.py`, `briefs/`, `export/lts/` | an agent brief per target from the graph: related results with their machine assumptions, the same claim across theories, curated objections, prior results, the contract |
-| benchmark | `bench/` | items, runner, scorer, results; raw answers stay in `upstream/bench-runs/` |
+| benchmark | `bench/` | items, runner, scorer, results; raw answers and diagnostic text stay in `upstream/bench-runs/` |
 
 **Graph contents.**
 - **Nodes:**
@@ -223,7 +223,7 @@ not tested. It would need a tool-using solver and a matched budget of tool calls
   them. The held-out items favour retrievers with full paper coverage. Neither set measures objection
   discovery beyond the papers' own objections.
 - **graph3's paragraph layer** uses heuristic `mentions` edges and lives only in the local graph,
-  because it carries upstream text. The committed graph stays text-free.
+  because it carries full source passages. The committed graph retains metadata and short source-status annotations, with full upstream passages omitted.
 - **Retrieval recall** counts gold line ranges present in the context. A passage cited through a
   curated argument summary does not count.
 - **Cost.** The solver cost about $11 in total, plus judge calls.

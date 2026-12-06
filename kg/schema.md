@@ -6,7 +6,7 @@
 - `registry/tasks.json`: our results, theories and premises;
 - `kg/curated.json`: concepts, informal arguments and dialectical relations, written by hand.
 
-It writes `kg/graph.json` (committed; no upstream text) and, where the local upstream copy
+It writes `kg/graph.json` (committed; metadata and short source-status annotations, with full upstream statements and passages omitted) and, where the local upstream copy
 exists, `upstream/kg/graph_full.json` (statement text, docstrings, cited passages, source of our
 own declarations; never committed). `kg/citations.lock.json` holds the SHA-256 of every cited
 line range, so that a changed source is noticed (`kg/build.py --check`).

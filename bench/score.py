@@ -13,7 +13,7 @@ Metrics, per item and condition, aggregated by category:
 - retrieval recall: the share of the item's gold references present in the context. This
   measures the retriever and not the model.
 
-Writes bench/results/RUN_ID.json (scores only, no answer text) and, locally,
+Writes bench/results/RUN_ID.json (scores and diagnostic counts, no raw answers or diagnostic text) and, locally,
 upstream/bench-runs/RUN_ID/blind_review.md with a shuffled, unlabelled answer sheet for a
 human reviewer (key in blind_review_key.json).
 """
@@ -136,7 +136,7 @@ def main(argv=None):
         row = {'item': rec['item'], 'category': it['category'], 'condition': rec['condition'],
                'gold_provenance': it['gold_provenance']}
         if 'error' in rec:
-            row['run_error'] = rec['error']
+            row['run_error'] = True  # Raw diagnostics remain in the local run record.
             rows.append(row)
             continue
         row['cost_usd'] = round(rec.get('cost_usd', 0.0), 4)
@@ -149,7 +149,7 @@ def main(argv=None):
             row['validated'] = rec['validated']
             row['answer_form'] = rec.get('answer_form')
             row['validated_first_try'] = rec['validated_first_try']
-            row['check_errors'] = [x['check']['errors'][:2] for x in rec['attempts']]
+            row['recorded_check_error_counts'] = [len(x['check']['errors'][:2]) for x in rec['attempts']]
         else:
             cites = cited_ids(rec['answer'])
             in_ctx = [c for c in cites if c in ctx_ids]
